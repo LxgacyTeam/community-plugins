@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 1,
+  "type": "vehicle",
+  "name": "Mazda RX7 FD",
+  "guid": "vehicle.Mazda_RX7_FD",
+  "prefab": "Mazda_RX7_FD",
+  "fallback": "Supra",
+  "version": "1.1.0",
+  "author": "",
+  "website": "",
+  "platforms": [
+    "win"
+  ],
+  "github": {
+    "win": "vehicles/Mazda_RX7_FD/Mazda_RX7_FD-win.zip"
+  },
+  "codeberg": {
+    "win": "vehicles/Mazda_RX7_FD/Mazda_RX7_FD-win.zip"
+  },
+  "size": 12078455,
+  "updatedAt": 315532800,
+  "preview": "",
+  "readmeRu": "",
+  "readmeEn": ""
+}

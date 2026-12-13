@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 1,
+  "name": "EnhancedChaseCamera",
+  "guid": "com.madout.enhancedcamera",
+  "version": "2.3.1",
+  "author": "LegacyTeam",
+  "size": 36536,
+  "updatedAt": 1796026112,
+  "website": "https://github.com/LxgacyTeam/community-plugins/tree/main/plugins/EnhancedChaseCamera",
+  "readmeRu": "plugins/EnhancedChaseCamera/manager/readme-ru.md",
+  "readmeEn": "plugins/EnhancedChaseCamera/manager/readme-en.md",
+  "preview": "",
+  "platforms": [
+    "universal"
+  ],
+  "github": {
+    "universal": "https://raw.githubusercontent.com/LxgacyTeam/community-plugins/refs/heads/main/plugins/EnhancedChaseCamera/releases/EnhancedChaseCamera-2.3.1.zip",
+    "win": "",
+    "linux": "",
+    "macos": ""
+  },
+  "codeberg": {
+    "universal": "https://codeberg.org/LxgacyTeam/community-plugins/raw/branch/main/plugins/EnhancedChaseCamera/releases/EnhancedChaseCamera-2.3.1.zip",
+    "win": "",
+    "linux": "",
+    "macos": ""
+  }
+}

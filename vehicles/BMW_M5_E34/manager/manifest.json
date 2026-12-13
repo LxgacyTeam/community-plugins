@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 1,
+  "type": "vehicle",
+  "name": "BMW M5 E34",
+  "guid": "vehicle.BMW_M5_E34",
+  "prefab": "BMW_M5_E34",
+  "fallback": "BMW_M4",
+  "version": "1.1.0",
+  "author": "",
+  "website": "",
+  "platforms": [
+    "win"
+  ],
+  "github": {
+    "win": "vehicles/BMW_M5_E34/BMW_M5_E34-win.zip"
+  },
+  "codeberg": {
+    "win": "vehicles/BMW_M5_E34/BMW_M5_E34-win.zip"
+  },
+  "size": 20308522,
+  "updatedAt": 315532800,
+  "preview": "",
+  "readmeRu": "",
+  "readmeEn": ""
+}

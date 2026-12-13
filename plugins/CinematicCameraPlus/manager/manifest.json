@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 1,
+  "name": "CinematicCameraPlus",
+  "guid": "com.mrdodep.cinematiccameraplus",
+  "version": "5.0.0",
+  "author": "Mr_Dodep",
+  "size": 10184,
+  "updatedAt": 1796026112,
+  "website": "https://github.com/LxgacyTeam/community-plugins/tree/main/plugins/CinematicCameraPlus",
+  "readmeRu": "plugins/CinematicCameraPlus/manager/readme-ru.md",
+  "readmeEn": "plugins/CinematicCameraPlus/manager/readme-en.md",
+  "preview": "",
+  "platforms": [
+    "universal"
+  ],
+  "github": {
+    "universal": "https://raw.githubusercontent.com/LxgacyTeam/community-plugins/refs/heads/main/plugins/CinematicCameraPlus/releases/CinematicCameraPlus_5.0.0.zip",
+    "win": "",
+    "linux": "",
+    "macos": ""
+  },
+  "codeberg": {
+    "universal": "https://codeberg.org/LxgacyTeam/community-plugins/raw/branch/main/plugins/CinematicCameraPlus/releases/CinematicCameraPlus_5.0.0.zip",
+    "win": "",
+    "linux": "",
+    "macos": ""
+  }
+}

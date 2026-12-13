@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 1,
+  "type": "vehicle",
+  "name": "ВАЗ 2101",
+  "guid": "vehicle.VAZ_2101",
+  "prefab": "VAZ_2101",
+  "fallback": "Vaz2106",
+  "version": "1.0.0",
+  "author": "",
+  "website": "",
+  "platforms": [
+    "win",
+    "linux"
+  ],
+  "github": {
+    "win": "vehicles/VAZ_2101/VAZ_2101-win.zip",
+    "linux": "vehicles/VAZ_2101/VAZ_2101-linux.zip"
+  },
+  "codeberg": {
+    "win": "vehicles/VAZ_2101/VAZ_2101-win.zip",
+    "linux": "vehicles/VAZ_2101/VAZ_2101-linux.zip"
+  },
+  "size": 89121225,
+  "updatedAt": 315532800,
+  "preview": "",
+  "readmeRu": "",
+  "readmeEn": ""
+}

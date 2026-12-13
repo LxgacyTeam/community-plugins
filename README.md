@@ -1,4 +1,4 @@
-# Community Plugins for BigCityLegacy
+﻿# Community Plugins for BigCityLegacy
 
 This is a official repository of community created plugins for [BigCityLegacy](https://github.com/LxgacyTeam/BigCityLegacy)
 
@@ -35,3 +35,8 @@ Download plugin zip and extract it to root game folder (MadOut2 PC 9.4 with BigC
 Minimal plugin templates with pre-configured dependencies and varying sets of features are available in `templates`.
 
 ### [See template plugins README](./templates/README.md)
+
+
+## In-game manager catalog
+
+Each plugin has a `manager/manifest.json`, localized `readme-ru.md` / `readme-en.md`, and optional `preview.png`. Download URLs may refer to external repositories. The root `pluginsdb.json` is generated with `python tools/build_pluginsdb.py`; CI regenerates it after manager metadata changes. `python tools/build_pluginsdb.py --check` validates freshness. GUID/version must match the actual plugin DLL, rather than the archive filename.

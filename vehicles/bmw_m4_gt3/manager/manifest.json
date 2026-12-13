@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 1,
+  "type": "vehicle",
+  "name": "bmw m4 gt3",
+  "guid": "vehicle.bmw_m4_gt3",
+  "prefab": "bmw_m4_gt3",
+  "fallback": "BMW_M4",
+  "version": "1.0.0",
+  "author": "",
+  "website": "",
+  "platforms": [
+    "win"
+  ],
+  "github": {
+    "win": "vehicles/bmw_m4_gt3/bmw_m4_gt3-win.zip"
+  },
+  "codeberg": {
+    "win": "vehicles/bmw_m4_gt3/bmw_m4_gt3-win.zip"
+  },
+  "size": 7152174,
+  "updatedAt": 315532800,
+  "preview": "vehicles/bmw_m4_gt3/manager/preview.png",
+  "readmeRu": "",
+  "readmeEn": ""
+}

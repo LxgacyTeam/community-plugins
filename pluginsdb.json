@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "plugins": [
+    {
+      "name": "AdvancedHUD",
+      "guid": "com.mods.advancedhud",
+      "author": "Mr_Dodep",
+      "version": "1.6.6",
+      "platforms": [
+        "universal"
+      ],
+      "manifest": "plugins/AdvancedHUD/manager/manifest.json",
+      "type": "plugin",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "CinematicCameraPlus",
+      "guid": "com.mrdodep.cinematiccameraplus",
+      "author": "Mr_Dodep",
+      "version": "5.0.0",
+      "platforms": [
+        "universal"
+      ],
+      "manifest": "plugins/CinematicCameraPlus/manager/manifest.json",
+      "type": "plugin",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "DriftConsole",
+      "guid": "com.yizhicar.madoutdrift",
+      "author": "一只 car",
+      "version": "1.2.2",
+      "platforms": [
+        "universal"
+      ],
+      "manifest": "plugins/DriftConsole/manager/manifest.json",
+      "type": "plugin",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "EnhancedCarTuning",
+      "guid": "com.bigcitylegacy.enhancedcartuning",
+      "author": "LegacyTeam",
+      "version": "1.1.1",
+      "platforms": [
+        "win",
+        "linux"
+      ],
+      "manifest": "plugins/EnhancedCarTuning/manager/manifest.json",
+      "type": "plugin",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "EnhancedChaseCamera",
+      "guid": "com.madout.enhancedcamera",
+      "author": "LegacyTeam",
+      "version": "2.3.1",
+      "platforms": [
+        "universal"
+      ],
+      "manifest": "plugins/EnhancedChaseCamera/manager/manifest.json",
+      "type": "plugin",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "LegacyMapExpansion",
+      "guid": "com.bigcitylegacy.map1018",
+      "author": "zzest()",
+      "version": "1.0.1",
+      "platforms": [
+        "win",
+        "linux"
+      ],
+      "manifest": "plugins/LegacyMapExpansion/manager/manifest.json",
+      "type": "plugin",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "RadioReplacer",
+      "guid": "com.mrdodep.radioreplacer",
+      "author": "Mr_Dodep",
+      "version": "3.0.0",
+      "platforms": [
+        "universal"
+      ],
+      "manifest": "plugins/RadioReplacer/manager/manifest.json",
+      "type": "plugin",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "SpeedometerMod",
+      "guid": "com.user_rp.speedometer",
+      "author": "UserRP, 一只 car",
+      "version": "1.3.1",
+      "platforms": [
+        "universal"
+      ],
+      "manifest": "plugins/SpeedometerMod/manager/manifest.json",
+      "type": "plugin",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "WinterPack",
+      "guid": "com.dvwhrf.winterpack",
+      "author": "dvwhrf",
+      "version": "1.0.3",
+      "platforms": [
+        "win"
+      ],
+      "manifest": "plugins/WinterPack/manager/manifest.json",
+      "type": "plugin",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "Porsche 918 Spyder",
+      "guid": "vehicle.918_Spyder",
+      "author": "LegacyTeam",
+      "version": "1.0.2",
+      "platforms": [
+        "win"
+      ],
+      "manifest": "vehicles/918_Spyder/manager/manifest.json",
+      "type": "vehicle",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "BMW M5 E34",
+      "guid": "vehicle.BMW_M5_E34",
+      "author": "",
+      "version": "1.1.0",
+      "platforms": [
+        "win"
+      ],
+      "manifest": "vehicles/BMW_M5_E34/manager/manifest.json",
+      "type": "vehicle",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "Mazda RX7 FD",
+      "guid": "vehicle.Mazda_RX7_FD",
+      "author": "",
+      "version": "1.1.0",
+      "platforms": [
+        "win"
+      ],
+      "manifest": "vehicles/Mazda_RX7_FD/manager/manifest.json",
+      "type": "vehicle",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "W210 E50 AMG",
+      "guid": "vehicle.Mercedes_W210_E50_LOD0",
+      "author": "",
+      "version": "1.0.0",
+      "platforms": [
+        "win"
+      ],
+      "manifest": "vehicles/Mercedes_W210_E50/manager/manifest.json",
+      "type": "vehicle",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "Mercedes-Benz S-Class W220",
+      "guid": "vehicle.Mercedes_W220",
+      "author": "",
+      "version": "1.1.0",
+      "platforms": [
+        "win"
+      ],
+      "manifest": "vehicles/Mercedes_W220/manager/manifest.json",
+      "type": "vehicle",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "Lamborghini Murcielago LP640",
+      "guid": "vehicle.Murcielago_LP640_LOD0",
+      "author": "",
+      "version": "1.1.0",
+      "platforms": [
+        "win"
+      ],
+      "manifest": "vehicles/Murcielago_LP640/manager/manifest.json",
+      "type": "vehicle",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "Toyota Supra A80",
+      "guid": "vehicle.Supra_A80",
+      "author": "LegacyTeam",
+      "version": "1.0.2",
+      "platforms": [
+        "win"
+      ],
+      "manifest": "vehicles/Supra_A80/manager/manifest.json",
+      "type": "vehicle",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "ВАЗ 2101",
+      "guid": "vehicle.VAZ_2101",
+      "author": "",
+      "version": "1.0.0",
+      "platforms": [
+        "win",
+        "linux"
+      ],
+      "manifest": "vehicles/VAZ_2101/manager/manifest.json",
+      "type": "vehicle",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "bmw m4 gt3",
+      "guid": "vehicle.bmw_m4_gt3",
+      "author": "",
+      "version": "1.0.0",
+      "platforms": [
+        "win"
+      ],
+      "manifest": "vehicles/bmw_m4_gt3/manager/manifest.json",
+      "type": "vehicle",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "koenigsegg-agera-2011",
+      "guid": "vehicle.koenigsegg-agera-201",
+      "author": "",
+      "version": "1.0.0",
+      "platforms": [
+        "win"
+      ],
+      "manifest": "vehicles/koenigsegg-agera-201/manager/manifest.json",
+      "type": "vehicle",
+      "minimumBclVersion": ""
+    }
+  ]
+}

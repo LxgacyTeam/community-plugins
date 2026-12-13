@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 1,
+  "name": "AdvancedHUD",
+  "guid": "com.mods.advancedhud",
+  "version": "1.6.6",
+  "author": "Mr_Dodep",
+  "size": 13650,
+  "updatedAt": 1797182592,
+  "website": "https://github.com/LxgacyTeam/community-plugins/tree/main/plugins/AdvancedHUD",
+  "readmeRu": "plugins/AdvancedHUD/manager/readme-ru.md",
+  "readmeEn": "plugins/AdvancedHUD/manager/readme-en.md",
+  "preview": "",
+  "platforms": [
+    "universal"
+  ],
+  "github": {
+    "universal": "https://raw.githubusercontent.com/LxgacyTeam/community-plugins/refs/heads/main/plugins/AdvancedHUD/releases/AdvancedHUD-1.6.6.zip",
+    "win": "",
+    "linux": "",
+    "macos": ""
+  },
+  "codeberg": {
+    "universal": "https://codeberg.org/LxgacyTeam/community-plugins/raw/branch/main/plugins/AdvancedHUD/releases/AdvancedHUD-1.6.6.zip",
+    "win": "",
+    "linux": "",
+    "macos": ""
+  }
+}

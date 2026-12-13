@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 1,
+  "name": "DriftConsole",
+  "guid": "com.yizhicar.madoutdrift",
+  "version": "1.2.2",
+  "author": "一只 car",
+  "size": 31386,
+  "updatedAt": 1796026112,
+  "website": "https://github.com/LxgacyTeam/community-plugins/tree/main/plugins/DriftConsole",
+  "readmeRu": "plugins/DriftConsole/manager/readme-ru.md",
+  "readmeEn": "plugins/DriftConsole/manager/readme-en.md",
+  "preview": "",
+  "platforms": [
+    "universal"
+  ],
+  "github": {
+    "universal": "https://raw.githubusercontent.com/LxgacyTeam/community-plugins/refs/heads/main/plugins/DriftConsole/releases/DriftConsole-1.2.2.zip",
+    "win": "",
+    "linux": "",
+    "macos": ""
+  },
+  "codeberg": {
+    "universal": "https://codeberg.org/LxgacyTeam/community-plugins/raw/branch/main/plugins/DriftConsole/releases/DriftConsole-1.2.2.zip",
+    "win": "",
+    "linux": "",
+    "macos": ""
+  }
+}

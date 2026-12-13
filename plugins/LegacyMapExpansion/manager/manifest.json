@@ -1,0 +1,29 @@
+{
+  "manifestVersion": 1,
+  "name": "LegacyMapExpansion",
+  "guid": "com.bigcitylegacy.map1018",
+  "version": "1.0.1",
+  "author": "zzest()",
+  "size": 186536448,
+  "updatedAt": 1796026112,
+  "website": "https://github.com/zzest-dev/LegacyMapExpansion",
+  "readmeRu": "plugins/LegacyMapExpansion/manager/readme-ru.md",
+  "readmeEn": "plugins/LegacyMapExpansion/manager/readme-en.md",
+  "preview": "plugins/LegacyMapExpansion/manager/preview.png",
+  "platforms": [
+    "win",
+    "linux"
+  ],
+  "github": {
+    "universal": "",
+    "win": "https://github.com/zzest-dev/LegacyMapExpansion/releases/download/1.0.1/LegacyMapExpansion-1.0.1-windows.zip",
+    "linux": "https://github.com/zzest-dev/LegacyMapExpansion/releases/download/1.0.1/LegacyMapExpansion-1.0.1-linux.zip",
+    "macos": ""
+  },
+  "codeberg": {
+    "universal": "",
+    "win": "",
+    "linux": "",
+    "macos": ""
+  }
+}

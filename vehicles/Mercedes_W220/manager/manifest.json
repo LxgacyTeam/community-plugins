@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 1,
+  "type": "vehicle",
+  "name": "Mercedes-Benz S-Class W220",
+  "guid": "vehicle.Mercedes_W220",
+  "prefab": "Mercedes_W220",
+  "fallback": "Mercedes_600",
+  "version": "1.1.0",
+  "author": "",
+  "website": "",
+  "platforms": [
+    "win"
+  ],
+  "github": {
+    "win": "vehicles/Mercedes_W220/releases/Mercedes_W220-win.zip"
+  },
+  "codeberg": {
+    "win": "vehicles/Mercedes_W220/releases/Mercedes_W220-win.zip"
+  },
+  "size": 7585965,
+  "updatedAt": 315532800,
+  "preview": "",
+  "readmeRu": "",
+  "readmeEn": ""
+}

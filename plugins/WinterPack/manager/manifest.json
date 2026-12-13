@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 1,
+  "name": "WinterPack",
+  "guid": "com.dvwhrf.winterpack",
+  "version": "1.0.3",
+  "author": "dvwhrf",
+  "size": 26184354,
+  "updatedAt": 1796026112,
+  "website": "https://github.com/LxgacyTeam/community-plugins/tree/main/plugins/WinterPack",
+  "readmeRu": "plugins/WinterPack/manager/readme-ru.md",
+  "readmeEn": "plugins/WinterPack/manager/readme-en.md",
+  "preview": "plugins/WinterPack/manager/preview.png",
+  "platforms": [
+    "win"
+  ],
+  "github": {
+    "universal": "",
+    "win": "https://raw.githubusercontent.com/LxgacyTeam/community-plugins/refs/heads/main/plugins/WinterPack/releases/WinterPack-1.0.1.zip",
+    "linux": "",
+    "macos": ""
+  },
+  "codeberg": {
+    "universal": "",
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/raw/branch/main/plugins/WinterPack/releases/WinterPack-1.0.1.zip",
+    "linux": "",
+    "macos": ""
+  }
+}

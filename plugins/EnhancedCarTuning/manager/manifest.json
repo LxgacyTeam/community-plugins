@@ -1,0 +1,29 @@
+{
+  "manifestVersion": 1,
+  "name": "EnhancedCarTuning",
+  "guid": "com.bigcitylegacy.enhancedcartuning",
+  "version": "1.1.1",
+  "author": "LegacyTeam",
+  "size": 0,
+  "updatedAt": 1796026112,
+  "website": "https://github.com/LxgacyTeam/EnhancedCarTuning",
+  "readmeRu": "plugins/EnhancedCarTuning/manager/readme-ru.md",
+  "readmeEn": "plugins/EnhancedCarTuning/manager/readme-en.md",
+  "preview": "",
+  "platforms": [
+    "win",
+    "linux"
+  ],
+  "github": {
+    "universal": "",
+    "win": "https://github.com/LxgacyTeam/EnhancedCarTuning/releases/download/1.1.1/EnhancedCarTuning-1.1.1-windows.zip",
+    "linux": "https://github.com/LxgacyTeam/EnhancedCarTuning/releases/download/1.1.1/EnhancedCarTuning-1.1.1-linux.zip",
+    "macos": ""
+  },
+  "codeberg": {
+    "universal": "",
+    "win": "https://codeberg.org/LxgacyTeam/EnhancedCarTuning/releases/download/1.1.1/EnhancedCarTuning-1.1.1-windows.zip",
+    "linux": "https://codeberg.org/LxgacyTeam/EnhancedCarTuning/releases/download/1.1.1/EnhancedCarTuning-1.1.1-linux.zip",
+    "macos": ""
+  }
+}

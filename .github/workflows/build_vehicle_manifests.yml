@@ -1,0 +1,69 @@
+name: Vehicle manifests
+on:
+  push:
+    branches: [main]
+    paths: &vehicle_paths
+      - 'vehicles/**/*-win.zip'
+      - 'vehicles/**/*-linux.zip'
+      - 'vehicles/**/*-macos.zip'
+      - 'tools/build_vehicle_manifests.py'
+      - '.github/workflows/build_vehicle_manifests.yml'
+  pull_request:
+    paths: *vehicle_paths
+  workflow_dispatch:
+    inputs:
+      model:
+        description: 'Folder name under vehicles/ (empty for all models)'
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+env:
+  VEHICLE_MODEL: ${{ inputs.model }}
+
+jobs:
+  validate:
+    if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: &generate |
+          args=()
+          if [[ -n "$VEHICLE_MODEL" ]]; then
+            args+=("--model=$VEHICLE_MODEL")
+          fi
+          python tools/build_vehicle_manifests.py "${args[@]}"
+      - run: python tools/build_pluginsdb.py
+
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: plugin-database-main
+      queue: max
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: *generate
+      - run: python tools/build_pluginsdb.py
+      - run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -A -- pluginsdb.json vehicles
+          if ! git diff --cached --quiet; then
+            git commit -m "Update vehicle manager manifests"
+            git push origin HEAD:main
+          fi

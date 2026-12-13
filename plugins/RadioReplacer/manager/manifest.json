@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 1,
+  "name": "RadioReplacer",
+  "guid": "com.mrdodep.radioreplacer",
+  "version": "3.0.0",
+  "author": "Mr_Dodep",
+  "size": 10443,
+  "updatedAt": 1796026112,
+  "website": "https://github.com/LxgacyTeam/community-plugins/tree/main/plugins/RadioReplacer",
+  "readmeRu": "plugins/RadioReplacer/manager/readme-ru.md",
+  "readmeEn": "plugins/RadioReplacer/manager/readme-en.md",
+  "preview": "",
+  "platforms": [
+    "universal"
+  ],
+  "github": {
+    "universal": "https://raw.githubusercontent.com/LxgacyTeam/community-plugins/refs/heads/main/plugins/RadioReplacer/releases/RadioReplacer-3.0.0.zip",
+    "win": "",
+    "linux": "",
+    "macos": ""
+  },
+  "codeberg": {
+    "universal": "https://codeberg.org/LxgacyTeam/community-plugins/raw/branch/main/plugins/RadioReplacer/releases/RadioReplacer-3.0.0.zip",
+    "win": "",
+    "linux": "",
+    "macos": ""
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 1,
+  "type": "vehicle",
+  "name": "Toyota Supra A80",
+  "guid": "vehicle.Supra_A80",
+  "prefab": "Supra_A80",
+  "fallback": "Supra",
+  "version": "1.0.2",
+  "author": "LegacyTeam",
+  "website": "",
+  "platforms": [
+    "win"
+  ],
+  "github": {
+    "win": "vehicles/Supra_A80/Supra_A80-win.zip"
+  },
+  "codeberg": {
+    "win": "vehicles/Supra_A80/Supra_A80-win.zip"
+  },
+  "size": 44931301,
+  "updatedAt": 315532800,
+  "preview": "vehicles/Supra_A80/manager/preview.png",
+  "readmeRu": "",
+  "readmeEn": ""
+}

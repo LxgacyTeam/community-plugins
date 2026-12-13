@@ -1,0 +1,54 @@
+name: Plugin database
+on:
+  push:
+    branches: [main]
+    paths: &catalog_paths
+      - 'plugins/**/manager/**'
+      - 'vehicles/**/manager/manifest.json'
+      - 'tools/build_pluginsdb.py'
+      - 'pluginsdb.json'
+      - '.github/workflows/pluginsdb.yml'
+  pull_request:
+    paths: *catalog_paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: python tools/build_pluginsdb.py
+
+  database:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: plugin-database-main
+      queue: max
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: python tools/build_pluginsdb.py
+      - run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add -- pluginsdb.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update plugin manager database"
+            git push origin HEAD:main
+          fi

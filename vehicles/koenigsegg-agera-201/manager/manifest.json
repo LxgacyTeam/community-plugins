@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 1,
+  "type": "vehicle",
+  "name": "koenigsegg-agera-2011",
+  "guid": "vehicle.koenigsegg-agera-201",
+  "prefab": "koenigsegg-agera-201",
+  "fallback": "Supra",
+  "version": "1.0.0",
+  "author": "",
+  "website": "",
+  "platforms": [
+    "win"
+  ],
+  "github": {
+    "win": "vehicles/koenigsegg-agera-201/koenigsegg-agera-201-win.zip"
+  },
+  "codeberg": {
+    "win": "vehicles/koenigsegg-agera-201/koenigsegg-agera-201-win.zip"
+  },
+  "size": 7810599,
+  "updatedAt": 315532800,
+  "preview": "vehicles/koenigsegg-agera-201/manager/preview.png",
+  "readmeRu": "",
+  "readmeEn": ""
+}

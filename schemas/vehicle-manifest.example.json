@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 1,
+  "type": "vehicle",
+  "name": "YetAnotherCar",
+  "prefab": "YetAnotherCar",
+  "guid": "vehicle.YetAnotherCar",
+  "fallback": "BMW_X5",
+  "version": "1.0.0",
+  "author": "Author",
+  "platforms": [
+    "win",
+    "linux"
+  ],
+  "github": {
+    "win": "vehicles/YetAnotherCar/releases/YetAnotherCar-win.zip",
+    "linux": "vehicles/YetAnotherCar/releases/YetAnotherCar-linux.zip"
+  },
+  "codeberg": {
+    "win": "vehicles/YetAnotherCar/releases/YetAnotherCar-win.zip",
+    "linux": "vehicles/YetAnotherCar/releases/YetAnotherCar-linux.zip"
+  },
+  "preview": "vehicles/YetAnotherCar/manager/preview.png",
+  "readmeRu": "vehicles/YetAnotherCar/manager/readme-ru.md",
+  "readmeEn": "vehicles/YetAnotherCar/manager/readme-en.md",
+  "website": "",
+  "size": 0,
+  "updatedAt": 0
+}

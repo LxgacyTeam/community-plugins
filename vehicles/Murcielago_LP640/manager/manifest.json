@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 1,
+  "type": "vehicle",
+  "name": "Lamborghini Murcielago LP640",
+  "guid": "vehicle.Murcielago_LP640_LOD0",
+  "prefab": "Murcielago_LP640_LOD0",
+  "fallback": "BMW_X5",
+  "version": "1.1.0",
+  "author": "",
+  "website": "",
+  "platforms": [
+    "win"
+  ],
+  "github": {
+    "win": "vehicles/Murcielago_LP640/Murcielago_LP640-win.zip"
+  },
+  "codeberg": {
+    "win": "vehicles/Murcielago_LP640/Murcielago_LP640-win.zip"
+  },
+  "size": 11753384,
+  "updatedAt": 315532800,
+  "preview": "",
+  "readmeRu": "",
+  "readmeEn": ""
+}

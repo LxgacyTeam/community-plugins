@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 1,
+  "type": "vehicle",
+  "name": "Porsche 918 Spyder",
+  "guid": "vehicle.918_Spyder",
+  "prefab": "918_Spyder",
+  "fallback": "MercedesSLS2011",
+  "version": "1.0.2",
+  "author": "LegacyTeam",
+  "website": "",
+  "platforms": [
+    "win"
+  ],
+  "github": {
+    "win": "vehicles/918_Spyder/918_Spyder-win.zip"
+  },
+  "codeberg": {
+    "win": "vehicles/918_Spyder/918_Spyder-win.zip"
+  },
+  "size": 17694372,
+  "updatedAt": 315532800,
+  "preview": "vehicles/918_Spyder/manager/preview.png",
+  "readmeRu": "",
+  "readmeEn": ""
+}
