@@ -1,3 +1,4 @@
+import argparse
 import json
 import re
 from pathlib import Path
@@ -21,7 +22,18 @@ def link(label, url):
     return f"[{label}]({url})"
 
 
-def table(folder, name_column):
+def about_link(manifest, provider):
+    readme = manifest.get("readmeEn") or manifest.get("readmeRu")
+    website = manifest.get("website")
+    if provider == "codeberg":
+        github = "https://github.com/LxgacyTeam/"
+        if website and website.startswith(github):
+            return ("https://codeberg.org/LxgacyTeam/" + website[len(github):]
+                    .replace("/tree/", "/src/branch/", 1).replace("/blob/", "/src/branch/", 1))
+    return website or readme
+
+
+def table(folder, name_column, provider):
     manifests = [
         json.loads(path.read_text(encoding="utf-8-sig"))
         for path in (ROOT / folder).glob("*/manager/manifest.json")
@@ -34,13 +46,12 @@ def table(folder, name_column):
     for manifest in manifests:
         platforms = manifest["platforms"]
         downloads = []
+        urls = manifest.get(provider, {})
         for platform in platforms:
-            for provider, label in PROVIDERS.items():
-                urls = manifest.get(provider, {})
-                path = urls.get(platform) or (urls.get("universal") if folder == "vehicles" else None)
-                if path:
-                    downloads.append(link(f"{PLATFORMS[platform]} ({label})", media_url(path, provider)))
-        about = manifest.get("website") or manifest.get("readmeEn") or manifest.get("readmeRu")
+            path = urls.get(platform) or (urls.get("universal") if folder == "vehicles" else None)
+            if path:
+                downloads.append(link(PLATFORMS[platform], media_url(path, provider)))
+        about = about_link(manifest, provider)
         columns = (
             cell(manifest["name"]), cell(manifest.get("author")), cell(manifest["version"]),
             ", ".join(PLATFORMS[platform] for platform in platforms),
@@ -101,11 +112,14 @@ def update_sections(readme, tables):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Generate README catalog tables for one host.")
+    parser.add_argument("--provider", choices=PROVIDERS, default="github")
+    provider = parser.parse_args().provider
     path = ROOT / "README.md"
     original = path.read_bytes()
     updated = update_sections(original.decode("utf-8"), {
-        "Plugins list": table("plugins", "Plugin name"),
-        "Vehicles list": table("vehicles", "Vehicle name"),
+        "Plugins list": table("plugins", "Plugin name", provider),
+        "Vehicles list": table("vehicles", "Vehicle name", provider),
     }).encode("utf-8")
     if original != updated:
         path.write_bytes(updated)
