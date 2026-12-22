@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>Template.Basic</AssemblyName>
+    <Version>1.0.0</Version>
+    <Authors>YourName</Authors>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <ManagedDir Condition="'$(ManagedDir)' == ''">$(GameDir)/game_Data/Managed</ManagedDir>
+    <BepInExDir Condition="'$(BepInExDir)' == ''">$(GameDir)/BepInEx/core</BepInExDir>
+    <BigCityLegacyDll Condition="'$(BigCityLegacyDll)' == ''">$(GameDir)/BepInEx/plugins/BigCityLegacy/BigCityLegacy.dll</BigCityLegacyDll>
+    <CopyToPlugins Condition="'$(CopyToPlugins)' == ''">false</CopyToPlugins>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx" HintPath="$(BepInExDir)/BepInEx.dll" Private="false" />
+    <Reference Include="BigCityLegacy" HintPath="$(BigCityLegacyDll)" Private="false" />
+    <Reference Include="UnityEngine" HintPath="$(ManagedDir)/UnityEngine.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(ManagedDir)/UnityEngine.CoreModule.dll" Private="false" />
+  </ItemGroup>
+
+  <Target Name="ValidatePluginReferences" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <MissingPluginReference Include="%(Reference.HintPath)"
+                              Condition="'%(Reference.HintPath)' != '' and !Exists('%(Reference.HintPath)')" />
+    </ItemGroup>
+    <Error Condition="'$(GameDir)' == ''" Text="Set GameDir to the game directory in Directory.Build.props or pass -p:GameDir=absolute/path." />
+    <Error Condition="'@(MissingPluginReference)' != ''"
+           Text="Missing dependency: %(MissingPluginReference.Identity). Check your game installation and configured reference paths." />
+  </Target>
+
+  <Target Name="CopyPluginToGame" AfterTargets="Build" Condition="'$(CopyToPlugins)' == 'true'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GameDir)/BepInEx/plugins/$(AssemblyName)" />
+  </Target>
+</Project>

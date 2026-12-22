@@ -19,6 +19,9 @@
     "codeberg"
   ],
   "properties": {
+    "$schema": {
+      "type": "string"
+    },
     "name": {
       "type": "string"
     },
@@ -118,6 +121,25 @@
     },
     "minimumBclVersion": {
       "type": "string"
+    },
+    "dependencies": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "featureLevel": {
+      "enum": ["ServerOnly", "ClientOptional", "ClientRequired", "ClientOnly"]
+    },
+    "apiProtocolVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "pluginProtocolVersion": {
+      "type": "integer",
+      "minimum": 1
     }
   },
   "additionalProperties": false

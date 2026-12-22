@@ -2,10 +2,10 @@
   "manifestVersion": 1,
   "name": "EnhancedCarTuning",
   "guid": "com.bigcitylegacy.enhancedcartuning",
-  "version": "1.1.1",
+  "version": "1.2.1",
   "author": "LegacyTeam",
   "size": 0,
-  "updatedAt": 1796026112,
+  "updatedAt": 1797721913,
   "website": "https://github.com/LxgacyTeam/EnhancedCarTuning",
   "readmeRu": "plugins/EnhancedCarTuning/manager/readme-ru.md",
   "readmeEn": "plugins/EnhancedCarTuning/manager/readme-en.md",
@@ -15,15 +15,18 @@
     "linux"
   ],
   "github": {
-    "universal": "",
-    "win": "https://github.com/LxgacyTeam/EnhancedCarTuning/releases/download/1.1.1/EnhancedCarTuning-1.1.1-windows.zip",
-    "linux": "https://github.com/LxgacyTeam/EnhancedCarTuning/releases/download/1.1.1/EnhancedCarTuning-1.1.1-linux.zip",
-    "macos": ""
+    "win": "https://github.com/LxgacyTeam/EnhancedCarTuning/releases/download/1.2.1/EnhancedCarTuning-1.2.1-windows.zip",
+    "linux": "https://github.com/LxgacyTeam/EnhancedCarTuning/releases/download/1.2.1/EnhancedCarTuning-1.2.1-linux.zip"
   },
   "codeberg": {
-    "universal": "",
-    "win": "https://codeberg.org/LxgacyTeam/EnhancedCarTuning/releases/download/1.1.1/EnhancedCarTuning-1.1.1-windows.zip",
-    "linux": "https://codeberg.org/LxgacyTeam/EnhancedCarTuning/releases/download/1.1.1/EnhancedCarTuning-1.1.1-linux.zip",
-    "macos": ""
-  }
+    "win": "https://codeberg.org/LxgacyTeam/EnhancedCarTuning/releases/download/1.2.1/EnhancedCarTuning-1.2.1-windows.zip",
+    "linux": "https://codeberg.org/LxgacyTeam/EnhancedCarTuning/releases/download/1.2.1/EnhancedCarTuning-1.2.1-linux.zip"
+  },
+  "type": "plugin",
+  "minimumBclVersion": "1.5.0",
+  "dependencies": [
+    "com.bigcitylegacy.baseplugin"
+  ],
+  "featureLevel": "ClientOptional",
+  "apiProtocolVersion": 1
 }

@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <!-- MadOut2 PC 9.4 / Unity 2019.1.8f1 / BepInEx 5. No game DLLs are redistributed. -->
   <PropertyGroup>
     <TargetFramework>net472</TargetFramework>
@@ -6,7 +6,7 @@
     <Nullable>disable</Nullable>
     <AssemblyName>DriftConsole</AssemblyName>
     <RootNamespace>MadOutDrift</RootNamespace>
-    <Version>1.2.2</Version>
+    <Version>1.2.3</Version>
     <Authors>一只 car</Authors>
     <OutputPath>bin\$(Configuration)\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>

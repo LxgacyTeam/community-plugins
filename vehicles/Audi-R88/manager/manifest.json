@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 1,
+  "type": "vehicle",
+  "name": "Audi-R8",
+  "guid": "vehicle.Audi-R88",
+  "prefab": "Audi-R88",
+  "fallback": "R8",
+  "version": "1.0.0",
+  "author": "UserRP",
+  "website": "",
+  "platforms": [
+    "win",
+    "linux"
+  ],
+  "github": {
+    "win": "vehicles/Audi-R88/Audi-R88-win.zip",
+    "linux": "vehicles/Audi-R88/Audi-R88-linux.zip"
+  },
+  "codeberg": {
+    "win": "vehicles/Audi-R88/Audi-R88-win.zip",
+    "linux": "vehicles/Audi-R88/Audi-R88-linux.zip"
+  },
+  "size": 4993982,
+  "updatedAt": 315532800,
+  "preview": "vehicles/Audi-R88/manager/preview.png",
+  "readmeRu": "",
+  "readmeEn": ""
+}

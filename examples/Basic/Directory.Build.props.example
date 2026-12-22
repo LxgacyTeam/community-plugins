@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <GameDir>D:/Games/MadOut2</GameDir>
+    <!-- Optional reference overrides for a matching development build. -->
+    <!-- <BigCityLegacyDll>D:/Sources/BigCityLegacy/bin/Release/BigCityLegacy.dll</BigCityLegacyDll> -->
+  </PropertyGroup>
+</Project>

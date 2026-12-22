@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../schemas/manifest.schema.json",
+  "manifestVersion": 1,
+  "type": "plugin",
+  "name": "Game Events and Transport Plugin Template",
+  "guid": "com.example.template.network",
+  "version": "1.0.0",
+  "author": "YourName",
+  "minimumBclVersion": "1.5.0",
+  "dependencies": [
+    "com.bigcitylegacy.baseplugin"
+  ],
+  "featureLevel": "ClientOptional",
+  "apiProtocolVersion": 1,
+  "pluginProtocolVersion": 1,
+  "size": 0,
+  "updatedAt": 0,
+  "website": "https://github.com/LxgacyTeam/community-plugins/tree/main/templates/Network",
+  "readmeRu": "plugins/Template.Network/manager/readme-ru.md",
+  "readmeEn": "plugins/Template.Network/manager/readme-en.md",
+  "preview": "",
+  "platforms": [
+    "universal"
+  ],
+  "github": {
+    "universal": "plugins/Template.Network/releases/Template.Network-1.0.0.zip"
+  },
+  "codeberg": {}
+}

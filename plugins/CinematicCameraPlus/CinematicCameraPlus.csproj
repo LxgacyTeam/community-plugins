@@ -1,7 +1,8 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net472</TargetFramework>
     <LangVersion>latest</LangVersion>
+    <Version>5.0.1</Version>
     <Nullable>disable</Nullable>
     <AssemblyName>CinematicCameraPlus</AssemblyName>
     <RootNamespace>CinematicCameraPlus</RootNamespace>
@@ -11,7 +12,9 @@
     <GameDir Condition="'$(GameDir)' == ''">..\..\..\prod_game</GameDir>
     <ManagedDir>$(GameDir)\game_Data\Managed</ManagedDir>
     <BepInExDir>$(GameDir)\BepInEx\core</BepInExDir>
-    <BCLDir>$(GameDir)\BepInEx\plugins\BigCityLegacy</BCLDir>  
+    <BCLDir>$(GameDir)\BepInEx\plugins\BigCityLegacy</BCLDir>
+    <BigCityLegacyDll Condition="'$(BigCityLegacyDll)' == ''">$(BCLDir)\BigCityLegacy.dll</BigCityLegacyDll>
+    <LegacyUIFrameworkDll Condition="'$(LegacyUIFrameworkDll)' == ''">$(BCLDir)\LegacyUIFramework.dll</LegacyUIFrameworkDll>
     <CopyToPlugins Condition="'$(CopyToPlugins)' == ''">false</CopyToPlugins>
   </PropertyGroup>
 
@@ -55,8 +58,12 @@
       <HintPath>$(ManagedDir)\Assembly-CSharp-firstpass.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="BigCityLegacy">
+      <HintPath>$(BigCityLegacyDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="LegacyUIFramework">
-      <HintPath>$(BCLDir)\LegacyUIFramework.dll</HintPath>
+      <HintPath>$(LegacyUIFrameworkDll)</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>

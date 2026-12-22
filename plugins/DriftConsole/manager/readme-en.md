@@ -10,7 +10,6 @@ Drift mode with flexible settings (power, steering, tire grip) and a scoring sys
 
 ## Controls
 
-`Alt+D` — open / close settings.
 
 ## Features
 
@@ -31,3 +30,9 @@ Applied values are saved automatically to `BigCityLegacy/config/Drift config.txt
 ## Compatibility
 
 Requires MadOut2 PC 9.4 with BigCityLegacy 1.4.0+.
+
+## BigCityLegacy 1.5.0
+
+Requires BigCityLegacy 1.5.0 or later. Enabling or disabling takes effect immediately.
+
+Alt+D opens settings. Rebind shortcuts in the plugin’s settings in Plugin Manager.

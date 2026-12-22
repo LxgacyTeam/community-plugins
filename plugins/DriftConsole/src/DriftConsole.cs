@@ -1,4 +1,5 @@
-﻿using System;
+using BigCityLegacy.Api;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
@@ -13,10 +14,35 @@ namespace MadOutDrift
 {
     public enum DriftScoreStyle { Flat, Classic }
 
-    [BepInPlugin(PluginGUID, "MadOut Drift Console", "1.2.2")]
-    [BepInDependency("com.bigcitylegacy.baseplugin", "1.4.0")]
-    public class Plugin : BaseUnityPlugin
+    [BepInPlugin(PluginGUID, "MadOut Drift Console", "1.2.3")]
+    [BepInDependency("com.bigcitylegacy.baseplugin", "1.5.0")]
+    [LegacyPluginApi(1, LegacyPluginFeatureLevel.ClientOnly)]
+    [LegacyPluginActivation(RequiresRestart = false)]
+    public class Plugin : BaseUnityPlugin, ILegacyPluginActivation
     {
+        private ILegacyPluginContext api;
+        private BepInEx.Configuration.ConfigEntry<bool> activation;
+        private bool active;
+        public bool IsEnabled => active;
+        private bool initialized;
+        public void Enable() => SetActivation(true);
+        public void Disable() => SetActivation(false);
+
+        private void SetActivation(bool value)
+        {
+            if (!initialized || active == value) return;
+            ApplyActivation(value);
+            activation.Value = value;
+        }
+
+        private void ApplyActivation(bool value)
+        {
+            bool previous = active;
+            active = value;
+            try { OnActivationChanged(value); }
+            catch { active = previous; throw; }
+        }
+
         private const string PluginGUID = "com.yizhicar.madoutdrift";
 
         // ================= 核心参数区（默认值与图三一致） =================
@@ -61,12 +87,16 @@ namespace MadOutDrift
 
         private void Awake()
         {
+            api = LegacyPluginApi.CreateContext(this);
+            activation = api.Settings.Bind("Activation", "Enabled", true);
+            if (api.IsDedicatedServer) return;
+
             var harmony = new Harmony(PluginGUID);
             harmony.PatchAll();
 
             LegacyInput.Init();
             window = new LegacyUIWindow("Drift Console", new Rect(200f, 65f, 520f, 620f),
-                new LegacyUIWindowOptions { ShowCloseButton = true, RightHint = "[Alt+D]",
+                new LegacyUIWindowOptions { ShowCloseButton = true,
                     InputBlockMode = LegacyUIInputBlockMode.Window, PlayerPrefsKey = "DriftConsole.Window" });
             window.Visible = false;
             window.Closed += () => { showUI = false; languages.IsOpen = scoreStyles.IsOpen = false; };
@@ -86,13 +116,17 @@ namespace MadOutDrift
             if (!File.Exists(ConfigPath)) SaveConfig();
 
             gameObject.AddComponent<DriftScoreManager>();
+
+            api.UI.RegisterHotkey("menu", "DriftConsole controls", ToggleMenu, KeyCode.LeftAlt, KeyCode.D);
+            api.UI.RegisterLauncher("DriftConsole", ToggleMenu);
+            initialized = true;
+            ApplyActivation(activation.Value);
         }
 
         private void Update()
         {
+            if (!active) return;
             bool gameplay = LegacyHelpers.IsGameplayRunning;
-            if (gameplay && (Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt)) && Input.GetKeyDown(KeyCode.D))
-                showUI = !showUI;
             window.Visible = showUI;
             if (!gameplay || !showUI) languages.IsOpen = scoreStyles.IsOpen = false;
             uiSupport.SetCursor(this, gameplay && showUI);
@@ -100,10 +134,14 @@ namespace MadOutDrift
 
         private void OnDisable() { uiSupport.Dispose(); SaveConfig(); }
         private void OnApplicationQuit() { SaveConfig(); }
-        private void OnDestroy() { uiSupport.Dispose(); }
+        private void OnDestroy() {
+            api?.Dispose();
+            FeatureActive = false;
+ uiSupport.Dispose(); }
 
         private void OnGUI()
         {
+            if (!active) return;
             if (!LegacyHelpers.IsGameplayRunning || !window.IsRendered) return;
             using (new LegacyUIGuiScope(-10000, scale, null, uiSupport.Backdrop))
             {
@@ -224,7 +262,19 @@ namespace MadOutDrift
             catch (Exception e) { Logger.LogError("Failed to save drift settings: " + e.Message); }
         }
 
-    }
+
+        internal static bool FeatureActive { get; private set; }
+        private void ToggleMenu() { if (active && LegacyHelpers.IsGameplayRunning) showUI = !showUI; }
+        private void OnActivationChanged(bool value)
+        {
+            FeatureActive = value;
+            if (value) return;
+            showUI = false;
+            if (window != null) window.Visible = false;
+            uiSupport.Dispose();
+        }
+
+}
 
     // ==========================================
     // CarX 同款漂移计分系统
@@ -291,7 +341,7 @@ namespace MadOutDrift
 
         private void Update()
         {
-            if (!Plugin.EnableAll || !Plugin.EnableDriftScore)
+            if (!Plugin.FeatureActive || !Plugin.EnableAll || !Plugin.EnableDriftScore)
             {
                 currentScore = 0f;
                 comboProgress = 0f;
@@ -460,7 +510,7 @@ namespace MadOutDrift
 
         private void OnGUI()
         {
-            if (!LegacyHelpers.IsGameplayRunning || !Plugin.EnableAll || !Plugin.EnableDriftScore ||
+            if (!LegacyHelpers.IsGameplayRunning || !Plugin.FeatureActive || !Plugin.EnableAll || !Plugin.EnableDriftScore ||
                 (currentScore < 1f && activeRewards.Count == 0)) return;
             if (Plugin.ScoreStyle == DriftScoreStyle.Classic)
             {
@@ -693,14 +743,14 @@ namespace MadOutDrift
         [HarmonyPrefix]
         public static bool Prefix(ref float __result)
         {
-            if (!Plugin.EnableAll) return true;
+            if (!Plugin.FeatureActive || !Plugin.EnableAll) return true;
             return true;
         }
 
         [HarmonyPostfix]
         public static void Postfix(ref float __result)
         {
-            if (!Plugin.EnableAll) return;
+            if (!Plugin.FeatureActive || !Plugin.EnableAll) return;
             if (__result > 0f) __result *= Plugin.PowerMultiplier;
         }
     }
@@ -716,14 +766,14 @@ namespace MadOutDrift
         [HarmonyPrefix]
         public static bool Prefix(ref Vector3 __result)
         {
-            if (!Plugin.EnableAll) return true;
+            if (!Plugin.FeatureActive || !Plugin.EnableAll) return true;
             return true;
         }
 
         [HarmonyPostfix]
         public static void Postfix(CarPhWheel __instance, ref Vector3 __result)
         {
-            if (!Plugin.EnableAll) return;
+            if (!Plugin.FeatureActive || !Plugin.EnableAll) return;
             if (isBackRef(__instance))
             {
                 __result.x *= Plugin.RearLatGrip;
@@ -753,7 +803,7 @@ namespace MadOutDrift
         [HarmonyPrefix]
         public static bool Prefix(CarPh __instance)
         {
-            if (!Plugin.EnableAll) return true;
+            if (!Plugin.FeatureActive || !Plugin.EnableAll) return true;
 
             object userInput = userInputField.GetValue(__instance);
             if (userInput == null) return true;

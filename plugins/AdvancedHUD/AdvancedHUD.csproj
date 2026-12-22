@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <!-- MadOut2 PC 9.4 / Unity 2019.1.8f1 / BepInEx 5. No game DLLs are redistributed. -->
   <PropertyGroup>
     <TargetFramework>net472</TargetFramework>
@@ -6,7 +6,7 @@
     <Nullable>disable</Nullable>
     <AssemblyName>AdvancedHUD</AssemblyName>
     <RootNamespace>AdvancedHUD</RootNamespace>
-    <Version>1.4.0</Version>
+    <Version>1.6.7</Version>
     <Authors>Mr_Dodep</Authors>
     <OutputPath>bin\$(Configuration)\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -19,6 +19,7 @@
     <LegacyUIFrameworkDll Condition="'$(LegacyUIFrameworkDll)' == '' and Exists('$(GameDir)\BepInEx\plugins\BigCityLegacy\LegacyUIFramework.dll')">$(GameDir)\BepInEx\plugins\BigCityLegacy\LegacyUIFramework.dll</LegacyUIFrameworkDll>
     <LegacyUIFrameworkDll Condition="'$(LegacyUIFrameworkDll)' == ''">$(GameDir)\BepInEx\plugins\LegacyUIFramework.dll</LegacyUIFrameworkDll>
     <BigCityLegacyDll Condition="'$(BigCityLegacyDll)' == ''">$(GameDir)\BepInEx\plugins\BigCityLegacy\BigCityLegacy.dll</BigCityLegacyDll>
+    <LegacyUIFrameworkBlurDll Condition="'$(LegacyUIFrameworkBlurDll)' == ''">$(GameDir)\BepInEx\plugins\BigCityLegacy\LegacyUIFramework.Blur.dll</LegacyUIFrameworkBlurDll>
     <CopyToPlugins Condition="'$(CopyToPlugins)' == ''">false</CopyToPlugins>
   </PropertyGroup>
 
@@ -79,6 +80,10 @@
     </Reference>
     <Reference Include="BigCityLegacy">
       <HintPath>$(BigCityLegacyDll)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="LegacyUIFramework.Blur">
+      <HintPath>$(LegacyUIFrameworkBlurDll)</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="LegacyUIFramework">

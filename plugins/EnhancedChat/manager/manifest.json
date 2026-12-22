@@ -1,0 +1,29 @@
+{
+  "manifestVersion": 1,
+  "type": "plugin",
+  "name": "Enhanced Chat",
+  "guid": "com.you.madout2.newchat",
+  "version": "0.4.1",
+  "author": "一只 car",
+  "minimumBclVersion": "1.5.0",
+  "dependencies": [
+    "com.bigcitylegacy.baseplugin"
+  ],
+  "featureLevel": "ClientOnly",
+  "apiProtocolVersion": 1,
+  "size": 45265,
+  "updatedAt": 1797721913,
+  "website": "https://github.com/LxgacyTeam/community-plugins/tree/main/plugins/EnhancedChat",
+  "readmeRu": "plugins/EnhancedChat/manager/readme-ru.md",
+  "readmeEn": "plugins/EnhancedChat/manager/readme-en.md",
+  "preview": "",
+  "platforms": [
+    "universal"
+  ],
+  "github": {
+    "universal": "plugins/EnhancedChat/releases/EnhancedChat-0.4.1.zip"
+  },
+  "codeberg": {
+    "universal": "plugins/EnhancedChat/releases/EnhancedChat-0.4.1.zip"
+  }
+}

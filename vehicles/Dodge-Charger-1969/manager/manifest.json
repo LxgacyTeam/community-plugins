@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 1,
+  "type": "vehicle",
+  "name": "Dodge-Charger-1969",
+  "guid": "vehicle.Dodge-Charger-1969",
+  "prefab": "Dodge-Charger-1969",
+  "fallback": "BMW_X5",
+  "version": "1.0.0",
+  "author": "UserRP",
+  "website": "",
+  "platforms": [
+    "win",
+    "linux"
+  ],
+  "github": {
+    "win": "vehicles/Dodge-Charger-1969/Dodge-Charger-1969-win.zip",
+    "linux": "vehicles/Dodge-Charger-1969/Dodge-Charger-1969-linux.zip"
+  },
+  "codeberg": {
+    "win": "vehicles/Dodge-Charger-1969/Dodge-Charger-1969-win.zip",
+    "linux": "vehicles/Dodge-Charger-1969/Dodge-Charger-1969-linux.zip"
+  },
+  "size": 4553889,
+  "updatedAt": 315532800,
+  "preview": "vehicles/Dodge-Charger-1969/manager/preview.png",
+  "readmeRu": "",
+  "readmeEn": ""
+}

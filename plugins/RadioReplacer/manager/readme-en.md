@@ -41,7 +41,6 @@ Place your music files in the appropriate folder; the mod detects them automatic
 
 1. Add tracks to `tracks_1` through `tracks_5`.
 2. Enter the game and get into a vehicle.
-3. Press **Alt + M** to open RadioReplacer.
 4. Select a radio station and replace its tracks with your own.
 5. Close the menu. The music changes immediately.
 
@@ -56,3 +55,9 @@ Place your music files in the appropriate folder; the mod detects them automatic
 - An empty folder leaves the station's original music playing.
 
 - Long tracks are supported without a file-size limit.
+
+## BigCityLegacy 1.5.0
+
+Requires BigCityLegacy 1.5.0 or later. Restart the game after enabling or disabling this plugin.
+
+Alt+M opens the station editor. Rebind shortcuts in the plugin’s settings in Plugin Manager.

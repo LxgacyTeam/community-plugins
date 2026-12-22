@@ -27,6 +27,15 @@ internal static class EnhancedCameraMode
         cam.slots.Add(enhanced);
     }
 
+    internal static void RemoveSlot(Cam cam)
+    {
+        if (!cam) return;
+        if (cam.cur_slot != null && cam.cur_slot.type == SlotType)
+            cam.SelectSlotByType(Cam.Type.Cam_BackLow);
+        cam.slots.RemoveAll(slot => slot.type == SlotType);
+        CamRuntime.Reset();
+    }
+
     internal static bool NextSlot(Cam cam)
     {
         // Do not replace the native cycle on foot or before the vehicle slots exist.

@@ -1,4 +1,5 @@
-﻿using BepInEx;
+using BigCityLegacy.Api;
+using BepInEx;
 using BepInEx.Configuration;
 using BigCityLegacy.UI;
 using UnityEngine;
@@ -7,11 +8,36 @@ using System.Reflection;
 
 namespace SpeedometerMod
 {
-    [BepInPlugin("com.user_rp.speedometer", "Speedometer Mod", "1.3.1")]
-    [BepInDependency("com.bigcitylegacy.baseplugin", "1.4.0")]
+    [BepInPlugin("com.user_rp.speedometer", "Speedometer Mod", "1.3.2")]
 
-    public class SpeedometerPlugin : BaseUnityPlugin
+    [BepInDependency("com.bigcitylegacy.baseplugin", "1.5.0")]
+    [LegacyPluginApi(1, LegacyPluginFeatureLevel.ClientOnly)]
+    [LegacyPluginActivation(RequiresRestart = false)]
+    public class SpeedometerPlugin : BaseUnityPlugin, ILegacyPluginActivation
     {
+        private ILegacyPluginContext api;
+        private BepInEx.Configuration.ConfigEntry<bool> activation;
+        private bool active;
+        public bool IsEnabled => active;
+        private bool initialized;
+        public void Enable() => SetActivation(true);
+        public void Disable() => SetActivation(false);
+
+        private void SetActivation(bool value)
+        {
+            if (!initialized || active == value) return;
+            ApplyActivation(value);
+            activation.Value = value;
+        }
+
+        private void ApplyActivation(bool value)
+        {
+            bool previous = active;
+            active = value;
+            try { OnActivationChanged(value); }
+            catch { active = previous; throw; }
+        }
+
         private const float SettingsWindowHeight = 320f;
         private const string SettingsWindowPrefsKey = "SpeedometerMod.Window";
         private float displaySpeed = 0f;
@@ -21,15 +47,11 @@ namespace SpeedometerMod
         private int positionMode = 1;
         private int languageMode = 0;
 
-        private bool isRebinding = false;
         private bool isActuallyInCar = false;
 
-        private ConfigEntry<KeyboardShortcut> menuKeyConfig;
         private ConfigEntry<int> displayModeConfig;
         private ConfigEntry<int> positionModeConfig;
         private ConfigEntry<int> languageModeConfig;
-        private KeyboardShortcut menuKey;
-        private int rebindAfterFrame;
         private readonly PluginUiSupport uiSupport = new PluginUiSupport();
         private LegacyUIDropdown positionDropdown, displayDropdown, languageDropdown;
 
@@ -47,16 +69,18 @@ namespace SpeedometerMod
 
         private void Awake()
         {
+            api = LegacyPluginApi.CreateContext(this);
+            activation = api.Settings.Bind("Activation", "Enabled", true);
+            if (api.IsDedicatedServer) return;
+
             whiteTex = MakeTex(1, 1, Color.white);
             redTex = MakeTex(1, 1, new Color(0.9f, 0.1f, 0.1f));
             gradientBgTex = CreateGradientTex(184, 138);
 
-            menuKeyConfig = Config.Bind("Settings", "MenuShortcut", new KeyboardShortcut(KeyCode.S, KeyCode.LeftAlt), "Комбинация открытия меню. Escape отменяет переназначение.");
             displayModeConfig = Config.Bind("Settings", "DisplayMode", 0, "Режим");
             positionModeConfig = Config.Bind("Settings", "PositionMode", 1, "Позиция");
             languageModeConfig = Config.Bind("Settings", "LanguageMode", 0, "Язык (0-RU, 1-EN, 2-CN)");
 
-            menuKey = menuKeyConfig.Value;
             displayMode = Mathf.Clamp(displayModeConfig.Value, 0, 4);
             positionMode = Mathf.Clamp(positionModeConfig.Value, 0, 2);
             languageMode = Mathf.Clamp(languageModeConfig.Value, 0, 2);
@@ -79,20 +103,26 @@ namespace SpeedometerMod
                 new LegacyUIWindowOptions
                 {
                     ShowCloseButton = true,
-                    RightHint = "[" + menuKey + "]",
                     PlayerPrefsKey = SettingsWindowPrefsKey,
                     FadeWhileDragging = true,
                     DragAlpha = 0.65f,
                     InputBlockMode = LegacyUIInputBlockMode.Window
                 });
             window.Visible = false;
-            window.Closed += () => { isRebinding = false; CloseDropdowns(); };
+            window.Closed += () => { CloseDropdowns(); };
             positionDropdown = new LegacyUIDropdown(new string[3], positionMode);
             displayDropdown = new LegacyUIDropdown(new string[5], displayMode);
             languageDropdown = new LegacyUIDropdown(new[] { "Русский", "English", "中文" }, languageMode);
             positionDropdown.SelectionChanged += index => { positionMode = index; positionModeConfig.Value = index; };
             displayDropdown.SelectionChanged += index => { displayMode = index; displayModeConfig.Value = index; };
             languageDropdown.SelectionChanged += index => { languageMode = index; languageModeConfig.Value = index; };
+
+            var shortcut = Config.Bind("Settings", "MenuShortcut", new KeyboardShortcut(KeyCode.S, KeyCode.LeftAlt)).Value;
+            var keys = new System.Collections.Generic.List<KeyCode>(shortcut.Modifiers) { shortcut.MainKey };
+            api.UI.RegisterHotkey("menu", "Speedometer settings", ToggleMenu, keys.Count <= 3 && !keys.Contains(KeyCode.None) ? keys.ToArray() : new[] { KeyCode.LeftAlt, KeyCode.S });
+            api.UI.RegisterLauncher("Speedometer Mod", ToggleMenu);
+            initialized = true;
+            ApplyActivation(activation.Value);
         }
 
         private void CloseDropdowns()
@@ -102,38 +132,16 @@ namespace SpeedometerMod
         }
 
         private void OnDisable() { uiSupport.Dispose(); }
-        private void OnDestroy() { uiSupport.Dispose(); }
+        private void OnDestroy() {
+            api?.Dispose();
+ uiSupport.Dispose(); }
 
         private void Update()
         {
+            if (!active) return;
             bool gameplay = LegacyHelpers.IsGameplayRunning;
             uiSupport.SetCursor(this, gameplay && window.Visible);
-            if (!gameplay) { isRebinding = false; CloseDropdowns(); return; }
-
-            if (isRebinding)
-            {
-                if (Time.frameCount > rebindAfterFrame && Input.anyKeyDown)
-                    foreach (KeyCode key in Enum.GetValues(typeof(KeyCode)))
-                    {
-                        if (!Input.GetKeyDown(key)) continue;
-                        if (key == KeyCode.Escape) { isRebinding = false; break; }
-                        if (key == KeyCode.None || MenuShortcut.IsModifier(key) || (int)key >= (int)KeyCode.Mouse0) continue;
-                        menuKey = MenuShortcut.Capture(key);
-                        menuKeyConfig.Value = menuKey;
-                        window.Options.RightHint = "[" + menuKey + "]";
-                        Config.Save();
-                        isRebinding = false;
-                        break;
-                    }
-                return;
-            }
-
-            if (MenuShortcut.IsDown(menuKey))
-            {
-                window.Visible = !window.Visible;
-                if (!window.Visible) CloseDropdowns();
-                uiSupport.SetCursor(this, window.Visible);
-            }
+            if (!gameplay) { CloseDropdowns(); return; }
 
             Rigidbody body = GetPlayerCarBody();
             isActuallyInCar = (body != null);
@@ -180,6 +188,7 @@ namespace SpeedometerMod
 
         private void OnGUI()
         {
+            if (!active) return;
             if (!LegacyHelpers.IsGameplayRunning) return;
             if (isActuallyInCar)
             {
@@ -218,9 +227,7 @@ namespace SpeedometerMod
             DrawDropdown(displayDropdown, ui.Row(30f));
             LegacyUI.Label(ui.Row(18f), GetText("Язык", "Language", "语言"));
             DrawDropdown(languageDropdown, ui.Row(30f));
-            string bindText = isRebinding ? GetText("Нажмите комбинацию (Esc: отмена)", "Press shortcut (Esc: cancel)", "请按组合键 (Esc: 取消)") : GetText("Клавиши меню: ", "Menu shortcut: ", "菜单快捷键: ") + menuKey;
-            if (LegacyUI.Button(ui.Row(30f), bindText))
-            { CloseDropdowns(); isRebinding = true; rebindAfterFrame = Time.frameCount; }
+
 
             ui.Space(5f);
             LegacyUI.DangerButton(ui.Row(28f), "by UserRP / 一只car");
@@ -606,5 +613,21 @@ namespace SpeedometerMod
             result.Apply();
             return result;
         }
-    }
+
+        private void ToggleMenu()
+        {
+            if (!active || !LegacyHelpers.IsGameplayRunning) return;
+            window.Visible = !window.Visible;
+            if (!window.Visible) CloseDropdowns();
+        }
+        private void OnActivationChanged(bool value)
+        {
+            if (value) return;
+            window.Visible = false;
+            isActuallyInCar = false;
+            CloseDropdowns();
+            uiSupport.Dispose();
+        }
+
+}
 }

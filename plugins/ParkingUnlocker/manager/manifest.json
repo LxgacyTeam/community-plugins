@@ -1,0 +1,29 @@
+{
+  "manifestVersion": 1,
+  "type": "plugin",
+  "name": "ParkingUnlocker",
+  "guid": "com.bigcitylegacy.parkingunlocker",
+  "version": "1.0.1",
+  "author": "LegacyTeam",
+  "minimumBclVersion": "1.5.0",
+  "dependencies": [
+    "com.bigcitylegacy.baseplugin"
+  ],
+  "featureLevel": "ClientOnly",
+  "apiProtocolVersion": 1,
+  "size": 7339,
+  "updatedAt": 1797721922,
+  "website": "https://github.com/LxgacyTeam/community-plugins/tree/main/plugins/ParkingUnlocker",
+  "readmeRu": "plugins/ParkingUnlocker/manager/readme-ru.md",
+  "readmeEn": "plugins/ParkingUnlocker/manager/readme-en.md",
+  "preview": "",
+  "platforms": [
+    "universal"
+  ],
+  "github": {
+    "universal": "plugins/ParkingUnlocker/releases/ParkingUnlocker-1.0.1.zip"
+  },
+  "codeberg": {
+    "universal": "plugins/ParkingUnlocker/releases/ParkingUnlocker-1.0.1.zip"
+  }
+}

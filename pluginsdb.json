@@ -5,111 +5,256 @@
       "name": "AdvancedHUD",
       "guid": "com.mods.advancedhud",
       "author": "Mr_Dodep",
-      "version": "1.6.6",
+      "version": "1.6.7",
       "platforms": [
         "universal"
       ],
       "manifest": "plugins/AdvancedHUD/manager/manifest.json",
       "type": "plugin",
-      "minimumBclVersion": ""
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOnly",
+      "apiProtocolVersion": 1
     },
     {
       "name": "CinematicCameraPlus",
       "guid": "com.mrdodep.cinematiccameraplus",
       "author": "Mr_Dodep",
-      "version": "5.0.0",
+      "version": "5.0.1",
       "platforms": [
         "universal"
       ],
       "manifest": "plugins/CinematicCameraPlus/manager/manifest.json",
       "type": "plugin",
-      "minimumBclVersion": ""
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOnly",
+      "apiProtocolVersion": 1
     },
     {
       "name": "DriftConsole",
       "guid": "com.yizhicar.madoutdrift",
       "author": "一只 car",
-      "version": "1.2.2",
+      "version": "1.2.3",
       "platforms": [
         "universal"
       ],
       "manifest": "plugins/DriftConsole/manager/manifest.json",
       "type": "plugin",
-      "minimumBclVersion": ""
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOnly",
+      "apiProtocolVersion": 1
     },
     {
       "name": "EnhancedCarTuning",
       "guid": "com.bigcitylegacy.enhancedcartuning",
       "author": "LegacyTeam",
-      "version": "1.1.1",
+      "version": "1.2.1",
       "platforms": [
         "win",
         "linux"
       ],
       "manifest": "plugins/EnhancedCarTuning/manager/manifest.json",
       "type": "plugin",
-      "minimumBclVersion": ""
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOptional",
+      "apiProtocolVersion": 1
     },
     {
       "name": "EnhancedChaseCamera",
       "guid": "com.madout.enhancedcamera",
       "author": "LegacyTeam",
-      "version": "2.3.1",
+      "version": "2.3.2",
       "platforms": [
         "universal"
       ],
       "manifest": "plugins/EnhancedChaseCamera/manager/manifest.json",
       "type": "plugin",
-      "minimumBclVersion": ""
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOnly",
+      "apiProtocolVersion": 1
     },
     {
       "name": "LegacyMapExpansion",
       "guid": "com.bigcitylegacy.map1018",
       "author": "zzest()",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "platforms": [
         "win",
         "linux"
       ],
       "manifest": "plugins/LegacyMapExpansion/manager/manifest.json",
       "type": "plugin",
-      "minimumBclVersion": ""
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOptional",
+      "apiProtocolVersion": 1
     },
     {
       "name": "RadioReplacer",
       "guid": "com.mrdodep.radioreplacer",
       "author": "Mr_Dodep",
-      "version": "3.0.0",
+      "version": "3.0.1",
       "platforms": [
         "universal"
       ],
       "manifest": "plugins/RadioReplacer/manager/manifest.json",
       "type": "plugin",
-      "minimumBclVersion": ""
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOnly",
+      "apiProtocolVersion": 1
     },
     {
       "name": "SpeedometerMod",
       "guid": "com.user_rp.speedometer",
       "author": "UserRP, 一只 car",
-      "version": "1.3.1",
+      "version": "1.3.2",
       "platforms": [
         "universal"
       ],
       "manifest": "plugins/SpeedometerMod/manager/manifest.json",
       "type": "plugin",
-      "minimumBclVersion": ""
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOnly",
+      "apiProtocolVersion": 1
     },
     {
       "name": "WinterPack",
       "guid": "com.dvwhrf.winterpack",
       "author": "dvwhrf",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "platforms": [
         "win"
       ],
       "manifest": "plugins/WinterPack/manager/manifest.json",
       "type": "plugin",
-      "minimumBclVersion": ""
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOnly",
+      "apiProtocolVersion": 1
+    },
+    {
+      "name": "ADS",
+      "guid": "com.mcnb1.mdmp.adssystem",
+      "author": "一只 car",
+      "version": "1.0.1",
+      "platforms": [
+        "universal"
+      ],
+      "type": "plugin",
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOnly",
+      "apiProtocolVersion": 1,
+      "manifest": "plugins/ADS/manager/manifest.json"
+    },
+    {
+      "name": "Car Livery Studio",
+      "guid": "com.yourname.imageoverlay",
+      "author": "一只 car",
+      "version": "22.0.10",
+      "platforms": [
+        "universal"
+      ],
+      "type": "plugin",
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOnly",
+      "apiProtocolVersion": 1,
+      "manifest": "plugins/CarLiveryStudio/manager/manifest.json"
+    },
+    {
+      "name": "Enhanced Chat",
+      "guid": "com.you.madout2.newchat",
+      "author": "一只 car",
+      "version": "0.4.1",
+      "platforms": [
+        "universal"
+      ],
+      "type": "plugin",
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOnly",
+      "apiProtocolVersion": 1,
+      "manifest": "plugins/EnhancedChat/manager/manifest.json"
+    },
+    {
+      "name": "Follow the camera",
+      "guid": "com.mdmp.freecam",
+      "author": "一只 car",
+      "version": "1.0.1",
+      "platforms": [
+        "universal"
+      ],
+      "type": "plugin",
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOnly",
+      "apiProtocolVersion": 1,
+      "manifest": "plugins/Followthecamera/manager/manifest.json"
+    },
+    {
+      "name": "FusionSky",
+      "guid": "com.bigcitylegacy.fusionsky",
+      "author": "LegacyTeam",
+      "version": "0.7.2",
+      "platforms": [
+        "win",
+        "linux"
+      ],
+      "type": "plugin",
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOnly",
+      "apiProtocolVersion": 1,
+      "manifest": "plugins/FusionSky/manager/manifest.json"
+    },
+    {
+      "name": "LegacyEventEditor",
+      "guid": "com.bigcitylegacy.eventeditor",
+      "author": "LegacyTeam",
+      "version": "1.0.1",
+      "platforms": [
+        "universal"
+      ],
+      "type": "plugin",
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOnly",
+      "apiProtocolVersion": 1,
+      "manifest": "plugins/LegacyEventEditor/manager/manifest.json"
+    },
+    {
+      "name": "ParkingUnlocker",
+      "guid": "com.bigcitylegacy.parkingunlocker",
+      "author": "LegacyTeam",
+      "version": "1.0.1",
+      "platforms": [
+        "universal"
+      ],
+      "type": "plugin",
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOnly",
+      "apiProtocolVersion": 1,
+      "manifest": "plugins/ParkingUnlocker/manager/manifest.json"
+    },
+    {
+      "name": "SkyBalance",
+      "guid": "com.yourname.airbornevehiclecontrol",
+      "author": "一只 car",
+      "version": "1.0.1",
+      "platforms": [
+        "universal"
+      ],
+      "type": "plugin",
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOnly",
+      "apiProtocolVersion": 1,
+      "manifest": "plugins/SkyBalance/manager/manifest.json"
+    },
+    {
+      "name": "Wheel Speed Repair",
+      "guid": "com.mcnb1.mdmp.wheelspeedfix",
+      "author": "一只 car",
+      "version": "1.2.1",
+      "platforms": [
+        "universal"
+      ],
+      "type": "plugin",
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOnly",
+      "apiProtocolVersion": 1,
+      "manifest": "plugins/Wheel_speed_repair/manager/manifest.json"
     },
     {
       "name": "Porsche 918 Spyder",

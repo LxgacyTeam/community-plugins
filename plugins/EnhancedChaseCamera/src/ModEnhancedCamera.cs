@@ -1,23 +1,10 @@
-﻿using System;
+using System;
 using System.Reflection;
 using UnityEngine;
 using HarmonyLib;
 using BigCityLegacy.UI;
 
-public static class ModEnhancedCameraBootstrap
-{
-    private static bool _applied;
-    public static void Apply()
-    {
-        if (_applied) return; _applied = true;
-        try { new Harmony("com.madout.enhancedcamera").PatchAll(typeof(ModEnhancedCameraBootstrap).Assembly); }
-        catch (Exception ex) { Debug.LogError("[ECC] " + ex); }
-        var go = new GameObject("ECC_GUI");
-        UnityEngine.Object.DontDestroyOnLoad(go);
-        go.AddComponent<ModEnhancedCameraGUI>();
-        Debug.Log("[ECC] Ready. Shift+C to open. Select Enhanced Chase using the game camera cycle.");
-    }
-}
+
 
 public static class CamSettings
 {
@@ -409,7 +396,7 @@ public class ModEnhancedCameraGUI : MonoBehaviour
         CamSettings.Load();
         LegacyInput.Init();
         window = new LegacyUIWindow(CameraText.WindowTitle.Get(), new Rect(CamSettings.WindowX, CamSettings.WindowY, 520f, 600f),
-            new LegacyUIWindowOptions { ShowCloseButton = true, RightHint = "[Shift+C]",
+            new LegacyUIWindowOptions { ShowCloseButton = true,
                 PlayerPrefsKey = "EnhancedChaseCamera.Window", InputBlockMode = LegacyUIInputBlockMode.Window });
         window.Visible = false;
         window.Closed += () => presets.IsOpen = false;
@@ -427,13 +414,20 @@ public class ModEnhancedCameraGUI : MonoBehaviour
     private void Update()
     {
         bool gameplay = LegacyHelpers.IsGameplayRunning;
-        if (gameplay && (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift)) && Input.GetKeyDown(KeyCode.C))
-            window.Visible = !window.Visible;
         if (!gameplay || !window.Visible) presets.IsOpen = false;
         uiSupport.SetCursor(this, gameplay && window.Visible);
     }
-    private void OnDisable() { uiSupport.Dispose(); }
-    private void OnDestroy() { uiSupport.Dispose(); }
+    internal void ToggleMenu()
+    {
+        if (LegacyHelpers.IsGameplayRunning) window.Visible = !window.Visible;
+    }
+
+    private void OnDisable()
+    {
+        if (window != null) window.Visible = false;
+        presets.IsOpen = false;
+        uiSupport.Dispose();
+    }
 
     private void OnGUI()
     {
@@ -490,7 +484,7 @@ public class ModEnhancedCameraGUI : MonoBehaviour
                 LegacyUI.Label(body.Row(24f), string.Format(CameraText.LiveSpeed.Get(), CamRuntime.SpeedKmh.ToString("0")));
             }
         });
-        
+
         if (LegacyUI.GreenButton(new Rect(footer.x, footer.y, 140f, 30f), CameraText.Save.Get())) CamSettings.Save();
         if (LegacyUI.Button(new Rect(footer.x + 148f, footer.y, 140f, 30f), CameraText.Reset.Get())) CamSettings.ResetDefaults();
     }
@@ -666,10 +660,4 @@ public static class Patch_Apply_Postfix
         }
         catch (Exception ex) { Debug.LogError("[ECC] Apply Postfix: " + ex.Message); }
     }
-}
-
-[HarmonyPatch(typeof(FirstScene), "Start")]
-public static class Patch_FirstScene
-{
-    static void Postfix() => ModEnhancedCameraBootstrap.Apply();
 }

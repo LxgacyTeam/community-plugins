@@ -14,7 +14,6 @@ A mod for cinematic camera adjustments and visual effects. All changes are local
 
 1. Copy `CinematicCameraPlus.dll` to `BepInEx/plugins/`.
 2. Launch the game.
-3. Press **Alt + C** to open the mod menu.
 
 ---
 
@@ -83,4 +82,8 @@ Built-in presets change FOV, color and effects together:
 
 - All effects can be disabled with the "Disable all effects" button.
 
-- Press **Alt + C** again or right-click to close the menu.
+## BigCityLegacy 1.5.0
+
+Requires BigCityLegacy 1.5.0 or later. Enabling or disabling takes effect immediately.
+
+Alt+C opens settings. Rebind shortcuts in the plugin’s settings in Plugin Manager.

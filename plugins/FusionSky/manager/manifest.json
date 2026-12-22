@@ -1,0 +1,29 @@
+{
+  "manifestVersion": 1,
+  "type": "plugin",
+  "name": "FusionSky",
+  "guid": "com.bigcitylegacy.fusionsky",
+  "version": "0.7.2",
+  "author": "LegacyTeam",
+  "minimumBclVersion": "1.5.0",
+  "dependencies": [
+    "com.bigcitylegacy.baseplugin"
+  ],
+  "featureLevel": "ClientOnly",
+  "apiProtocolVersion": 1,
+  "size": 0,
+  "updatedAt": 1797721913,
+  "website": "https://github.com/LxgacyTeam/FusionSky",
+  "readmeRu": "plugins/FusionSky/manager/readme-ru.md",
+  "readmeEn": "plugins/FusionSky/manager/readme-en.md",
+  "preview": "",
+  "platforms": [
+    "win",
+    "linux"
+  ],
+  "github": {
+    "win": "https://github.com/LxgacyTeam/FusionSky/releases/download/0.7.2/FusionSky-0.7.2-windows.zip",
+    "linux": "https://github.com/LxgacyTeam/FusionSky/releases/download/0.7.2/FusionSky-0.7.2-linux.zip"
+  },
+  "codeberg": {}
+}

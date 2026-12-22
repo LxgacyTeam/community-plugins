@@ -1,0 +1,29 @@
+{
+  "manifestVersion": 1,
+  "type": "plugin",
+  "name": "Follow the camera",
+  "guid": "com.mdmp.freecam",
+  "version": "1.0.1",
+  "author": "一只 car",
+  "minimumBclVersion": "1.5.0",
+  "dependencies": [
+    "com.bigcitylegacy.baseplugin"
+  ],
+  "featureLevel": "ClientOnly",
+  "apiProtocolVersion": 1,
+  "size": 9054,
+  "updatedAt": 1797721913,
+  "website": "https://github.com/LxgacyTeam/community-plugins/tree/main/plugins/Followthecamera",
+  "readmeRu": "plugins/Followthecamera/manager/readme-ru.md",
+  "readmeEn": "plugins/Followthecamera/manager/readme-en.md",
+  "preview": "",
+  "platforms": [
+    "universal"
+  ],
+  "github": {
+    "universal": "plugins/Followthecamera/releases/Followthecamera-1.0.1.zip"
+  },
+  "codeberg": {
+    "universal": "plugins/Followthecamera/releases/Followthecamera-1.0.1.zip"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "../../../schemas/manifest.schema.json",
+  "manifestVersion": 1,
+  "type": "plugin",
+  "name": "API and UI Plugin Template",
+  "guid": "com.example.template.apiui",
+  "version": "1.0.0",
+  "author": "YourName",
+  "minimumBclVersion": "1.5.0",
+  "dependencies": [
+    "com.bigcitylegacy.baseplugin"
+  ],
+  "featureLevel": "ClientOnly",
+  "apiProtocolVersion": 1,
+  "pluginProtocolVersion": 1,
+  "size": 0,
+  "updatedAt": 0,
+  "website": "https://github.com/LxgacyTeam/community-plugins/tree/main/templates/ApiUI",
+  "readmeRu": "plugins/Template.ApiUI/manager/readme-ru.md",
+  "readmeEn": "plugins/Template.ApiUI/manager/readme-en.md",
+  "preview": "",
+  "platforms": [
+    "universal"
+  ],
+  "github": {
+    "universal": "plugins/Template.ApiUI/releases/Template.ApiUI-1.0.0.zip"
+  },
+  "codeberg": {}
+}

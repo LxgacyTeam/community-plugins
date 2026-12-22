@@ -1,3 +1,4 @@
+using BigCityLegacy.Api;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -9,10 +10,35 @@ using Object=UnityEngine.Object;
 
 namespace WinterPack
 {
-    [BepInPlugin(Guid, "WinterPack", "1.0.1")]
-    [BepInDependency("com.bigcitylegacy.baseplugin", "1.4.0")]
-    public sealed class Plugin : BaseUnityPlugin
+    [BepInPlugin(Guid, "WinterPack", "1.0.2")]
+    [BepInDependency("com.bigcitylegacy.baseplugin", "1.5.0")]
+    [LegacyPluginApi(1, LegacyPluginFeatureLevel.ClientOnly)]
+    [LegacyPluginActivation(RequiresRestart = false)]
+    public sealed class Plugin : BaseUnityPlugin, ILegacyPluginActivation
     {
+        private ILegacyPluginContext api;
+        private BepInEx.Configuration.ConfigEntry<bool> activation;
+        private bool active;
+        public bool IsEnabled => active;
+        private bool initialized;
+        public void Enable() => SetActivation(true);
+        public void Disable() => SetActivation(false);
+
+        private void SetActivation(bool value)
+        {
+            if (!initialized || active == value) return;
+            ApplyActivation(value);
+            activation.Value = value;
+        }
+
+        private void ApplyActivation(bool value)
+        {
+            bool previous = active;
+            active = value;
+            try { OnActivationChanged(value); }
+            catch { active = previous; throw; }
+        }
+
         public const string Guid="com.dvwhrf.winterpack";
         private const string SettingId=Guid+".season", PrefKey=Guid+".Season";
         private const string BundleResourceName="WinterPack.Resources.winterpack.bundle";
@@ -33,6 +59,10 @@ namespace WinterPack
 
         private void Start()
         {
+            api = LegacyPluginApi.CreateContext(this);
+            activation = api.Settings.Bind("Activation", "Enabled", true);
+            if (api.IsDedicatedServer) return;
+
             var item=LegacySettingsMenuHelper.RegisterTextChoice(SettingId,"TODO",Vector2.zero,
                 new LegacyLocalizedText("Season","Время года"),
                 LegacyTextChoiceSettingBinding.PlayerPrefs(PrefKey,1,new[] {
@@ -40,18 +70,11 @@ namespace WinterPack
                 },index=>SetSeason(index==0)));
             item.UseAnchoredPosition=false;
             item.OnCreated=PlaceSeason;
-            SetSeason(PlayerPrefs.GetInt(PrefKey,1)==0);
-            StartCoroutine(WatchResources());
             Logger.LogInfo("WinterPack ready; default season: Summer. GUID: "+Guid);
-        }
-        private void Update()
-        {
-            if (LegacyHelpers.IsGameplayRunning && Input.GetKeyDown(KeyCode.F7))
-            {
-                bool pref = Convert.ToBoolean(PlayerPrefs.GetInt(PrefKey));
-                SetSeason(!pref);
-                PlayerPrefs.SetInt(PrefKey, Convert.ToInt32(!pref));
-            }
+
+            api.UI.RegisterHotkey("season", "Change season", ToggleSeason, KeyCode.LeftAlt, KeyCode.F7);
+            initialized = true;
+            ApplyActivation(activation.Value);
         }
 
         private static void PlaceSeason(GameObject clone)
@@ -115,6 +138,7 @@ namespace WinterPack
 
         private void SetSeason(bool value)
         {
+            if(value && !active) return;
             if(value && !LoadBundle())
             {
                 PlayerPrefs.SetInt(PrefKey,1);PlayerPrefs.Save();value=false;
@@ -251,11 +275,35 @@ namespace WinterPack
             sprites.Clear();
         }
         private void OnDisable() { winter=false;Restore(); }
+
         private void OnDestroy()
         {
+            api?.Dispose();
+
             LegacySettingsMenuHelper.Unregister(SettingId);
             Restore();if(tileComposer!=null) tileComposer.Dispose();
             if(bundle) bundle.Unload(true);
         }
-    }
+
+        private void ToggleSeason()
+        {
+            if (!active || !LegacyHelpers.IsGameplayRunning) return;
+            ChooseSeason(winter ? 1 : 0);
+        }
+
+        private void ChooseSeason(int index)
+        {
+            SetSeason(index == 0);
+            PlayerPrefs.SetInt(PrefKey, winter ? 0 : 1);
+            PlayerPrefs.Save();
+        }
+
+        private void OnActivationChanged(bool value)
+        {
+            StopAllCoroutines();
+            SetSeason(value && PlayerPrefs.GetInt(PrefKey, 1) == 0);
+            if (value) StartCoroutine(WatchResources());
+        }
+
+}
 }

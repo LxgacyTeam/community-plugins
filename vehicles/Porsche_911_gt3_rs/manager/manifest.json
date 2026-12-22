@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 1,
+  "type": "vehicle",
+  "name": "Porsche 911 gt3 rs",
+  "guid": "vehicle.Porsche_911_gt3_rs",
+  "prefab": "Porsche_911_gt3_rs",
+  "fallback": "R8",
+  "version": "1.0.0",
+  "author": "一只car",
+  "website": "https://sketchfab.com/3d-models/porsche-911-gt3-rs-73a595bff7d5498fa1891c4a78787d26",
+  "platforms": [
+    "win",
+    "linux"
+  ],
+  "github": {
+    "win": "vehicles/Porsche_911_gt3_rs/Porsche_911_gt3_rs-win.zip",
+    "linux": "vehicles/Porsche_911_gt3_rs/Porsche_911_gt3_rs-linux.zip"
+  },
+  "codeberg": {
+    "win": "vehicles/Porsche_911_gt3_rs/Porsche_911_gt3_rs-win.zip",
+    "linux": "vehicles/Porsche_911_gt3_rs/Porsche_911_gt3_rs-linux.zip"
+  },
+  "size": 20686542,
+  "updatedAt": 315532800,
+  "preview": "vehicles/Porsche_911_gt3_rs/manager/preview.png",
+  "readmeRu": "vehicles/Porsche_911_gt3_rs/manager/readme-ru.md",
+  "readmeEn": "vehicles/Porsche_911_gt3_rs/manager/readme-en.md"
+}

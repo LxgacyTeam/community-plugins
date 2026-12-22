@@ -42,3 +42,9 @@ dotnet build -c Release -p:GameDir="path\to\game\dir" -p:CopyToPlugins=true
 ```
 
 Override the bundle path with `-p:AssetBundlePath=...`.
+
+## BigCityLegacy 1.5.0
+
+Requires BigCityLegacy 1.5.0 or later. Enabling or disabling takes effect immediately.
+
+F7 switches between winter and summer. The season can also be selected from Plugin Launcher. Rebind shortcuts in the plugin’s settings in Plugin Manager.

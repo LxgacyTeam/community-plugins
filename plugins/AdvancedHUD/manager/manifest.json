@@ -2,27 +2,28 @@
   "manifestVersion": 1,
   "name": "AdvancedHUD",
   "guid": "com.mods.advancedhud",
-  "version": "1.6.6",
+  "version": "1.6.7",
   "author": "Mr_Dodep",
-  "size": 13650,
-  "updatedAt": 1797182592,
+  "size": 29801,
+  "updatedAt": 1797721912,
   "website": "https://github.com/LxgacyTeam/community-plugins/tree/main/plugins/AdvancedHUD",
   "readmeRu": "plugins/AdvancedHUD/manager/readme-ru.md",
   "readmeEn": "plugins/AdvancedHUD/manager/readme-en.md",
-  "preview": "",
+  "preview": "plugins/AdvancedHUD/manager/preview.png",
   "platforms": [
     "universal"
   ],
   "github": {
-    "universal": "https://raw.githubusercontent.com/LxgacyTeam/community-plugins/refs/heads/main/plugins/AdvancedHUD/releases/AdvancedHUD-1.6.6.zip",
-    "win": "",
-    "linux": "",
-    "macos": ""
+    "universal": "plugins/AdvancedHUD/releases/AdvancedHUD-1.6.7.zip"
   },
   "codeberg": {
-    "universal": "https://codeberg.org/LxgacyTeam/community-plugins/raw/branch/main/plugins/AdvancedHUD/releases/AdvancedHUD-1.6.6.zip",
-    "win": "",
-    "linux": "",
-    "macos": ""
-  }
+    "universal": "plugins/AdvancedHUD/releases/AdvancedHUD-1.6.7.zip"
+  },
+  "type": "plugin",
+  "minimumBclVersion": "1.5.0",
+  "dependencies": [
+    "com.bigcitylegacy.baseplugin"
+  ],
+  "featureLevel": "ClientOnly",
+  "apiProtocolVersion": 1
 }

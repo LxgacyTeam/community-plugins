@@ -12,10 +12,15 @@ Speedometer Mod adds an attractive, customizable speedometer to the game. Choose
 
 Choose a position on the left, in the center or on the right of the screen, and select your preferred style. The settings menu supports Russian, English and Chinese.
 
-The menu opens with `Alt+S` by default. You can rebind the shortcut in a few clicks.
 
 ## Compatibility
 
 Requires MadOut2 PC 9.4 with BigCityLegacy 1.4.0+.
 
 **Enjoy the game!**
+
+## BigCityLegacy 1.5.0
+
+Requires BigCityLegacy 1.5.0 or later. Enabling or disabling takes effect immediately.
+
+Alt+S opens settings. Rebind shortcuts in the plugin’s settings in Plugin Manager.

@@ -2,10 +2,10 @@
   "manifestVersion": 1,
   "name": "LegacyMapExpansion",
   "guid": "com.bigcitylegacy.map1018",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "zzest()",
-  "size": 186536448,
-  "updatedAt": 1796026112,
+  "size": 0,
+  "updatedAt": 1797721922,
   "website": "https://github.com/zzest-dev/LegacyMapExpansion",
   "readmeRu": "plugins/LegacyMapExpansion/manager/readme-ru.md",
   "readmeEn": "plugins/LegacyMapExpansion/manager/readme-en.md",
@@ -15,15 +15,15 @@
     "linux"
   ],
   "github": {
-    "universal": "",
-    "win": "https://github.com/zzest-dev/LegacyMapExpansion/releases/download/1.0.1/LegacyMapExpansion-1.0.1-windows.zip",
-    "linux": "https://github.com/zzest-dev/LegacyMapExpansion/releases/download/1.0.1/LegacyMapExpansion-1.0.1-linux.zip",
-    "macos": ""
+    "win": "https://github.com/zzest-dev/LegacyMapExpansion/releases/download/1.0.2/LegacyMapExpansion-1.0.2-windows.zip",
+    "linux": "https://github.com/zzest-dev/LegacyMapExpansion/releases/download/1.0.2/LegacyMapExpansion-1.0.2-linux.zip"
   },
-  "codeberg": {
-    "universal": "",
-    "win": "",
-    "linux": "",
-    "macos": ""
-  }
+  "codeberg": {},
+  "type": "plugin",
+  "minimumBclVersion": "1.5.0",
+  "dependencies": [
+    "com.bigcitylegacy.baseplugin"
+  ],
+  "featureLevel": "ClientOptional",
+  "apiProtocolVersion": 1
 }

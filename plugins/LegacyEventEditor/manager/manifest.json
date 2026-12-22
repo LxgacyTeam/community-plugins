@@ -1,0 +1,27 @@
+{
+  "manifestVersion": 1,
+  "type": "plugin",
+  "name": "LegacyEventEditor",
+  "guid": "com.bigcitylegacy.eventeditor",
+  "version": "1.0.1",
+  "author": "LegacyTeam",
+  "minimumBclVersion": "1.5.0",
+  "dependencies": [
+    "com.bigcitylegacy.baseplugin"
+  ],
+  "featureLevel": "ClientOnly",
+  "apiProtocolVersion": 1,
+  "size": 757829,
+  "updatedAt": 1797721913,
+  "website": "https://github.com/LxgacyTeam/community-plugins/tree/main/plugins/LegacyEventEditor",
+  "readmeRu": "plugins/LegacyEventEditor/manager/readme-ru.md",
+  "readmeEn": "plugins/LegacyEventEditor/manager/readme-en.md",
+  "preview": "",
+  "platforms": [
+    "universal"
+  ],
+  "github": {
+    "universal": "https://github.com/LxgacyTeam/LegacyEventEditor/releases/download/1.0.1/LegacyEventEditor-1.0.1.zip"
+  },
+  "codeberg": {}
+}

@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 1,
+  "type": "vehicle",
+  "name": "FORD-GT40",
+  "guid": "vehicle.FORD-GT40",
+  "prefab": "FORD-GT40",
+  "fallback": "Ford",
+  "version": "1.0.0",
+  "author": "UserRP",
+  "website": "",
+  "platforms": [
+    "win",
+    "linux"
+  ],
+  "github": {
+    "win": "vehicles/FORD-GT40/FORD-GT40-win.zip",
+    "linux": "vehicles/FORD-GT40/FORD-GT40-linux.zip"
+  },
+  "codeberg": {
+    "win": "vehicles/FORD-GT40/FORD-GT40-win.zip",
+    "linux": "vehicles/FORD-GT40/FORD-GT40-linux.zip"
+  },
+  "size": 10070730,
+  "updatedAt": 315532800,
+  "preview": "vehicles/FORD-GT40/manager/preview.png",
+  "readmeRu": "",
+  "readmeEn": ""
+}

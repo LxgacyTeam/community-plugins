@@ -12,7 +12,6 @@ Customizable HUD widgets.
 
 | Shortcut | Action |
 |---|---|
-| Alt+X | Open / close settings |
 
 ## Features
 
@@ -46,7 +45,6 @@ Seven independent floating windows: each can be **dragged**, has a **translucent
 | **Session** | Time elapsed since the game started (`HH:MM:SS`) |
 | **Clock** | Current local time on your PC (`HH:MM:SS`) |
 
-### Settings window (Alt+X)
 
 A scrollable settings panel provides:
 
@@ -65,3 +63,9 @@ A scrollable settings panel provides:
 - RGB sliders for each compass element
 
 - **Reset Positions** to return all widgets to their default locations
+
+## BigCityLegacy 1.5.0
+
+Requires BigCityLegacy 1.5.0 or later. Enabling or disabling takes effect immediately.
+
+Alt+X opens settings. All widgets start hidden on a fresh configuration. Changes to visibility, position and appearance are saved automatically. Rebind shortcuts in the plugin’s settings in Plugin Manager.

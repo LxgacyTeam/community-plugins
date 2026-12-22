@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 1,
+  "type": "vehicle",
+  "name": "Cobra-Nitro",
+  "guid": "vehicle.cobra3x1",
+  "prefab": "cobra3x1",
+  "fallback": "BMW_X5",
+  "version": "1.0.0",
+  "author": "UserRP",
+  "website": "",
+  "platforms": [
+    "win",
+    "linux"
+  ],
+  "github": {
+    "win": "vehicles/cobra/cobra-win.zip",
+    "linux": "vehicles/cobra/cobra-linux.zip"
+  },
+  "codeberg": {
+    "win": "vehicles/cobra/cobra-win.zip",
+    "linux": "vehicles/cobra/cobra-linux.zip"
+  },
+  "size": 5143491,
+  "updatedAt": 315532800,
+  "preview": "vehicles/cobra/manager/preview.png",
+  "readmeRu": "",
+  "readmeEn": ""
+}

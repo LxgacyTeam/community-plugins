@@ -31,10 +31,19 @@ Download plugin zip and extract it to root game folder (MadOut2 PC 9.4 with BigC
 
 ---
 
-## Plugin templates
-Minimal plugin templates with pre-configured dependencies and varying sets of features are available in `templates`.
+## Plugin development
 
-### [See template plugins README](./templates/README.md)
+Start with [Basic](./templates/Basic/README.md) for a plugin without UI, [ApiUI](./templates/ApiUI/README.md) for a window with Native UI registration, or [Network](./templates/Network/README.md) for GEAPI events and PTAPI synchronization. Each template includes a Plugin Manager manifest.
+
+### Publication requirements
+
+- Declare the BepInEx dependency on BCL and the Plugin API contract in your plugin class. Keep the manager manifest in sync with those declarations.
+- Implement the Activation API so the manager can enable and disable the feature.
+- Use LegacyUIFramework for plugin interfaces.
+- Register gameplay hotkeys through Native UI's `RegisterHotkey` when they open the plugin UI or change plugin state. Shortcuts scoped to an already open plugin interface, such as editor commands, may be handled locally.
+- Use PTAPI for plugins that synchronize data over the network.
+
+Use the other BCL APIs where they fit your plugin. See the [template setup and packaging guide](./templates/README.md).
 
 
 ## In-game manager catalog

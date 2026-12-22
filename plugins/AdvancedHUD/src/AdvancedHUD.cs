@@ -1,4 +1,6 @@
-﻿using BepInEx;
+using BigCityLegacy.UI.Blur;
+using BigCityLegacy.Api;
+using BepInEx;
 using BepInEx.Logging;
 using BepInEx.Configuration;
 using BigCityLegacy.UI;
@@ -13,8 +15,10 @@ namespace AdvancedHUD
     [Serializable]
     public class SaveData
     {
+        public bool[] widgetVisible;
+        public float[] widgetPositions;
         // Компас
-        public bool compassVisible = true;
+        public bool compassVisible = false;
         public bool showDegrees = true;
         public bool showCardinals = true;
         public bool showMarkerLine = true;
@@ -41,7 +45,7 @@ namespace AdvancedHUD
         public float[] colorTickSmall = { 1, 1, 1, 0.35f };
         public float[] colorCurrentDeg = { 1, 1, 1, 1 };
         // Спидометр
-        public bool speedoVisible = true;
+        public bool speedoVisible = false;
         public bool speedoHideOnFoot = true;
         public bool speedoUseMph = false;
         public bool speedoArcadeMode = false;
@@ -73,7 +77,7 @@ namespace AdvancedHUD
         public float[] speedoGearBg = { 0.2f, 0.5f, 1, 1 };
         public float[] speedoGearText = { 0, 0, 0, 1 };
         // RPM-дуга
-        public bool rpmArcVisible = true;
+        public bool rpmArcVisible = false;
         public float rpmArcStartOffset = 0f;
         public float rpmArcSweep = 320f;
         public float rpmArcThickness = 7f;
@@ -95,9 +99,35 @@ namespace AdvancedHUD
         public float[] crosshairColor = { 0f, 1f, 0f, 1f };
     }
 
-    [BepInPlugin("com.mods.advancedhud", "AdvancedHUD", "1.6.6")]
-    public class AdvancedHUDPlugin : BaseUnityPlugin
+    [BepInPlugin("com.mods.advancedhud", "AdvancedHUD", "1.6.7")]
+    [BepInDependency("com.bigcitylegacy.baseplugin", "1.5.0")]
+    [LegacyPluginApi(1, LegacyPluginFeatureLevel.ClientOnly)]
+    [LegacyPluginActivation(RequiresRestart = false)]
+    public class AdvancedHUDPlugin : BaseUnityPlugin, ILegacyPluginActivation
     {
+        private ILegacyPluginContext api;
+        private BepInEx.Configuration.ConfigEntry<bool> activation;
+        private bool active;
+        public bool IsEnabled => active;
+        private bool initialized;
+        public void Enable() => SetActivation(true);
+        public void Disable() => SetActivation(false);
+
+        private void SetActivation(bool value)
+        {
+            if (!initialized || active == value) return;
+            ApplyActivation(value);
+            activation.Value = value;
+        }
+
+        private void ApplyActivation(bool value)
+        {
+            bool previous = active;
+            active = value;
+            try { OnActivationChanged(value); }
+            catch { active = previous; throw; }
+        }
+
         internal static ManualLogSource Log;
         internal static ConfigFile Settings;
         internal static string SettingsPath;
@@ -105,6 +135,10 @@ namespace AdvancedHUD
 
         private void Awake()
         {
+            api = LegacyPluginApi.CreateContext(this);
+            activation = api.Settings.Bind("Activation", "Enabled", true);
+            if (api.IsDedicatedServer) return;
+
             Log = Logger;
             Settings = Config;
             try
@@ -121,12 +155,37 @@ namespace AdvancedHUD
             }
             Log.LogInfo("[AdvancedHUD] Settings path: " + SettingsPath);
             LegacyInput.Init();
-            var go = guiObject = new GameObject("AdvancedHUDGui");
-            DontDestroyOnLoad(go);
-            go.AddComponent<AdvancedHUDGui>();
+
+
+            api.UI.RegisterHotkey("menu", "AdvancedHUD controls", ToggleMenu, KeyCode.LeftAlt, KeyCode.X);
+            api.UI.RegisterLauncher("AdvancedHUD", ToggleMenu);
+            initialized = true;
+            ApplyActivation(activation.Value);
         }
 
-        private void OnDestroy() { if (guiObject) Destroy(guiObject); }
+        private AdvancedHUDGui gui;
+
+        private void ToggleMenu()
+        {
+            if (active && gui) gui.ToggleMenu();
+        }
+
+        private void OnActivationChanged(bool value)
+        {
+            if (value)
+            {
+                guiObject = new GameObject("AdvancedHUDGui");
+                DontDestroyOnLoad(guiObject);
+                gui = guiObject.AddComponent<AdvancedHUDGui>();
+            }
+            else if (guiObject)
+            {
+                guiObject.SetActive(false);
+                Destroy(guiObject);
+                guiObject = null;
+                gui = null;
+            }
+        }
 
         // ─────────────────────────────────────────────────────────────────────
         public class AdvancedHUDGui : MonoBehaviour
@@ -200,7 +259,13 @@ namespace AdvancedHUD
             bool _crosshairDumpDone = false;
             float _crosshairDumpTimer = 0f;
             GameObject _gamePointer = null; // WeaponePointer_UI — прицел игры
-            // bool _gamePointerLastState = true; // последнее состояние до нашего вмешательства
+            bool _ownsPointerVisibility;
+            LegacyBclBlur _backdrop;
+            GameObject _cursorOwner;
+            static readonly System.Xml.Serialization.XmlSerializer SettingsSerializer =
+                new System.Xml.Serialization.XmlSerializer(typeof(SaveData));
+            string _lastSnapshot;
+            float _saveAt = float.PositiveInfinity;
             int _crosshairStyle = 0;
             float _crosshairSize = 20f;
             float _crosshairThickness = 2f;
@@ -213,7 +278,7 @@ namespace AdvancedHUD
             bool _crosshairSettingsExpanded = false;
 
             // ── Компас ───────────────────────────────────────────────────────
-            bool _compassVisible = true;
+            bool _compassVisible = false;
             bool _showDegrees = true;
             bool _showCardinals = true;
             bool _showMarkerLine = true;
@@ -245,7 +310,7 @@ namespace AdvancedHUD
             float _cCachedBig = -1f, _cCachedSmall = -1f, _cCachedDeg = -1f;
 
             // ── Спидометр ─────────────────────────────────────────────────────
-            bool _speedoVisible = true;
+            bool _speedoVisible = false;
             bool _speedoHideOnFoot = true;
             bool _speedoUseMph = false;
             bool _speedoArcadeMode = false;
@@ -284,7 +349,7 @@ namespace AdvancedHUD
             float _speedoCachedSize = -1f;
 
             // ── RPM-дуга ──────────────────────────────────────────────────────
-            bool _rpmArcVisible = true;
+            bool _rpmArcVisible = false;
             float _rpmArcStartOffset = 0f;
             float _rpmArcSweep = 320f;
             float _rpmArcThickness = 7f;
@@ -370,92 +435,124 @@ namespace AdvancedHUD
             // ═════════════════════════════════════════════════════════════════
             void SaveSettings()
             {
+                _saveAt = float.PositiveInfinity;
                 try
                 {
-                    var d = new SaveData
-                    {
-                        compassVisible = _compassVisible,
-                        showDegrees = _showDegrees,
-                        showCardinals = _showCardinals,
-                        showMarkerLine = _showMarkerLine,
-                        showCurrentDeg = _showCurrentDeg,
-                        showTickLines = _showTickLines,
-                        showBorder = _showBorder,
-                        compassY = _compassY,
-                        compassX = _compassX,
-                        compassWidth = _compassWidth,
-                        compassHeight = _compassHeight,
-                        fontSizeBig = _fontSizeBig,
-                        fontSizeSmall = _fontSizeSmall,
-                        fontSizeDeg = _fontSizeDeg,
-                        fieldOfView = _fieldOfView,
-                        degreeStep = _degreeStep,
-                        borderThickness = _borderThickness,
-                        colorNorth = A(_colorNorth),
-                        colorCardinal = A(_colorCardinal),
-                        colorDegree = A(_colorDegree),
-                        colorBar = A(_colorBar),
-                        colorMarker = A(_colorMarker),
-                        colorBorder = A(_colorBorder),
-                        colorTickBig = A(_colorTickBig),
-                        colorTickSmall = A(_colorTickSmall),
-                        colorCurrentDeg = A(_colorCurrentDeg),
-                        speedoVisible = _speedoVisible,
-                        speedoHideOnFoot = _speedoHideOnFoot,
-                        speedoUseMph = _speedoUseMph,
-                        speedoArcadeMode = _speedoArcadeMode,
-                        speedoShowRedZone = _speedoShowRedZone,
-                        speedoShowGear = _speedoShowGear,
-                        speedoShowUnit = _speedoShowUnit,
-                        speedoShowTicks = _speedoShowTicks,
-                        speedoShowNumbers = _speedoShowNumbers,
-                        speedoX = _speedoX,
-                        speedoY = _speedoY,
-                        speedoSize = _speedoSize,
-                        speedoMaxSpeed = _speedoMaxSpeed,
-                        speedoArcStart = _speedoArcStart,
-                        speedoArcEnd = _speedoArcEnd,
-                        speedoThickness = _speedoThickness,
-                        speedoArcadeBoost = _speedoArcadeBoost,
-                        speedoBg = A(_speedoBg),
-                        speedoRingOuter = A(_speedoRingOuter),
-                        speedoTrackBg = A(_speedoTrackBg),
-                        speedoTrackFill = A(_speedoTrackFill),
-                        speedoRedZone = A(_speedoRedZone),
-                        speedoNeedle = A(_speedoNeedle),
-                        speedoNeedleBase = A(_speedoNeedleBase),
-                        speedoTickMaj = A(_speedoTickMaj),
-                        speedoTickMin = A(_speedoTickMin),
-                        speedoNumbers = A(_speedoNumbers),
-                        speedoUnit = A(_speedoUnit),
-                        speedoGearBg = A(_speedoGearBg),
-                        speedoGearText = A(_speedoGearText),
-                        rpmArcVisible = _rpmArcVisible,
-                        rpmArcStartOffset = _rpmArcStartOffset,
-                        rpmArcSweep = _rpmArcSweep,
-                        rpmArcThickness = _rpmArcThickness,
-                        rpmArcGap = _rpmArcGap,
-                        rpmArcShowRedZone = _rpmArcShowRedZone,
-                        rpmMax = _rpmMax,
-                        rpmArcBg = A(_rpmArcBg),
-                        rpmArcFill = A(_rpmArcFill),
-                        rpmArcRedZone = A(_rpmArcRedZone),
-                        crosshairEnabled = _crosshairEnabled,
-                        crosshairHideWhenUnarmed = _crosshairHideWhenUnarmed,
-                        crosshairPreset = _crosshairPreset,
-                        crosshairStyle = _crosshairStyle,
-                        crosshairSize = _crosshairSize,
-                        crosshairThickness = _crosshairThickness,
-                        crosshairGap = _crosshairGap,
-                        crosshairDot = _crosshairDot,
-                        crosshairColor = A(_crosshairColor),
-                    };
-                    var xs = new System.Xml.Serialization.XmlSerializer(typeof(SaveData));
-                    using (var sw = new StreamWriter(AdvancedHUDPlugin.SettingsPath))
-                        xs.Serialize(sw, d);
-                    AdvancedHUDPlugin.Log.LogInfo("[AdvancedHUD] Settings saved → " + AdvancedHUDPlugin.SettingsPath);
+                    var d = CaptureSettings();
+                    string snapshot = SerializeSettings(d);
+                    if (snapshot == _lastSnapshot) return;
+                    string path = AdvancedHUDPlugin.SettingsPath;
+                    string tempPath = path + ".tmp";
+                    File.WriteAllText(tempPath, snapshot);
+                    if (File.Exists(path)) File.Replace(tempPath, path, null);
+                    else File.Move(tempPath, path);
+                    _lastSnapshot = snapshot;
                 }
-                catch (Exception e) { AdvancedHUDPlugin.Log.LogError("[AdvancedHUD] Save error: " + e.Message); }
+                catch (Exception e)
+                {
+                    _saveAt = Time.unscaledTime + 5f;
+                    AdvancedHUDPlugin.Log.LogError("[AdvancedHUD] Save error: " + e.Message);
+                }
+            }
+
+            static string SerializeSettings(SaveData data)
+            {
+                using (var writer = new MemoryStream())
+                {
+                    SettingsSerializer.Serialize(writer, data);
+                    return System.Text.Encoding.UTF8.GetString(writer.ToArray());
+                }
+            }
+
+            SaveData CaptureSettings()
+            {
+                var data = new SaveData
+                {
+                    compassVisible = _compassVisible,
+                    showDegrees = _showDegrees,
+                    showCardinals = _showCardinals,
+                    showMarkerLine = _showMarkerLine,
+                    showCurrentDeg = _showCurrentDeg,
+                    showTickLines = _showTickLines,
+                    showBorder = _showBorder,
+                    compassY = _compassY,
+                    compassX = _compassX,
+                    compassWidth = _compassWidth,
+                    compassHeight = _compassHeight,
+                    fontSizeBig = _fontSizeBig,
+                    fontSizeSmall = _fontSizeSmall,
+                    fontSizeDeg = _fontSizeDeg,
+                    fieldOfView = _fieldOfView,
+                    degreeStep = _degreeStep,
+                    borderThickness = _borderThickness,
+                    colorNorth = A(_colorNorth),
+                    colorCardinal = A(_colorCardinal),
+                    colorDegree = A(_colorDegree),
+                    colorBar = A(_colorBar),
+                    colorMarker = A(_colorMarker),
+                    colorBorder = A(_colorBorder),
+                    colorTickBig = A(_colorTickBig),
+                    colorTickSmall = A(_colorTickSmall),
+                    colorCurrentDeg = A(_colorCurrentDeg),
+                    speedoVisible = _speedoVisible,
+                    speedoHideOnFoot = _speedoHideOnFoot,
+                    speedoUseMph = _speedoUseMph,
+                    speedoArcadeMode = _speedoArcadeMode,
+                    speedoShowRedZone = _speedoShowRedZone,
+                    speedoShowGear = _speedoShowGear,
+                    speedoShowUnit = _speedoShowUnit,
+                    speedoShowTicks = _speedoShowTicks,
+                    speedoShowNumbers = _speedoShowNumbers,
+                    speedoX = _speedoX,
+                    speedoY = _speedoY,
+                    speedoSize = _speedoSize,
+                    speedoMaxSpeed = _speedoMaxSpeed,
+                    speedoArcStart = _speedoArcStart,
+                    speedoArcEnd = _speedoArcEnd,
+                    speedoThickness = _speedoThickness,
+                    speedoArcadeBoost = _speedoArcadeBoost,
+                    speedoBg = A(_speedoBg),
+                    speedoRingOuter = A(_speedoRingOuter),
+                    speedoTrackBg = A(_speedoTrackBg),
+                    speedoTrackFill = A(_speedoTrackFill),
+                    speedoRedZone = A(_speedoRedZone),
+                    speedoNeedle = A(_speedoNeedle),
+                    speedoNeedleBase = A(_speedoNeedleBase),
+                    speedoTickMaj = A(_speedoTickMaj),
+                    speedoTickMin = A(_speedoTickMin),
+                    speedoNumbers = A(_speedoNumbers),
+                    speedoUnit = A(_speedoUnit),
+                    speedoGearBg = A(_speedoGearBg),
+                    speedoGearText = A(_speedoGearText),
+                    rpmArcVisible = _rpmArcVisible,
+                    rpmArcStartOffset = _rpmArcStartOffset,
+                    rpmArcSweep = _rpmArcSweep,
+                    rpmArcThickness = _rpmArcThickness,
+                    rpmArcGap = _rpmArcGap,
+                    rpmArcShowRedZone = _rpmArcShowRedZone,
+                    rpmMax = _rpmMax,
+                    rpmArcBg = A(_rpmArcBg),
+                    rpmArcFill = A(_rpmArcFill),
+                    rpmArcRedZone = A(_rpmArcRedZone),
+                    crosshairEnabled = _crosshairEnabled,
+                    crosshairHideWhenUnarmed = _crosshairHideWhenUnarmed,
+                    crosshairPreset = _crosshairPreset,
+                    crosshairStyle = _crosshairStyle,
+                    crosshairSize = _crosshairSize,
+                    crosshairThickness = _crosshairThickness,
+                    crosshairGap = _crosshairGap,
+                    crosshairDot = _crosshairDot,
+                    crosshairColor = A(_crosshairColor),
+                };
+                data.widgetVisible = new bool[W_SPEEDO];
+                data.widgetPositions = new float[W_SPEEDO * 2];
+                for (int i = 0; i < W_SPEEDO; i++)
+                {
+                    data.widgetVisible[i] = _windows[i].Visible;
+                    data.widgetPositions[i * 2] = _windows[i].Rect.x;
+                    data.widgetPositions[i * 2 + 1] = _windows[i].Rect.y;
+                }
+                return data;
             }
 
             void LoadSettings()
@@ -463,12 +560,20 @@ namespace AdvancedHUD
                 try
                 {
                     if (!File.Exists(AdvancedHUDPlugin.SettingsPath)) return;
-                    var xs = new System.Xml.Serialization.XmlSerializer(typeof(SaveData));
                     SaveData d;
                     using (var sr = new StreamReader(AdvancedHUDPlugin.SettingsPath))
-                        d = (SaveData)xs.Deserialize(sr);
+                        d = (SaveData)SettingsSerializer.Deserialize(sr);
                     if (d == null) return;
 
+                    for (int i = 0; i < W_SPEEDO; i++)
+                    {
+                        if (d.widgetVisible != null && i < d.widgetVisible.Length)
+                            _windows[i].Visible = d.widgetVisible[i];
+                        if (d.widgetPositions == null || i * 2 + 1 >= d.widgetPositions.Length) continue;
+                        var rect = _windows[i].Rect;
+                        rect.position = new Vector2(d.widgetPositions[i * 2], d.widgetPositions[i * 2 + 1]);
+                        _windows[i].Rect = rect;
+                    }
                     _compassVisible = d.compassVisible;
                     _showDegrees = d.showDegrees;
                     _showCardinals = d.showCardinals;
@@ -556,7 +661,21 @@ namespace AdvancedHUD
 
             void ResetSettingsToDefault()
             {
-                _compassVisible = true; _showDegrees = true; _showCardinals = true;
+                foreach (var window in _windows) window.Visible = false;
+                _crosshairEnabled = false;
+                _crosshairHideWhenUnarmed = true;
+                _crosshairPreset = 0;
+                _crosshairStyle = 0;
+                _crosshairSize = 20f;
+                _crosshairThickness = 2f;
+                _crosshairGap = 4f;
+                _crosshairDot = false;
+                _crosshairColor = Color.green;
+                _blur.Value = false;
+                _plainAlpha.Value = _plainAlpha.DefaultValue is float plain ? plain : 0.75f;
+                _blurAlpha.Value = _blurAlpha.DefaultValue is float blurred ? blurred : 1f;
+                ResetPositions();
+                _compassVisible = false; _showDegrees = true; _showCardinals = true;
                 _showMarkerLine = true; _showCurrentDeg = true; _showTickLines = true; _showBorder = true;
                 _compassY = 10f; _compassX = 0f; _compassWidth = 600f; _compassHeight = 36f;
                 _fontSizeBig = 20f; _fontSizeSmall = 12f; _fontSizeDeg = 14f;
@@ -567,7 +686,7 @@ namespace AdvancedHUD
                 _colorTickBig = new Color(1, 1, 1, 0.8f); _colorTickSmall = new Color(1, 1, 1, 0.35f);
                 _colorCurrentDeg = Color.white;
 
-                _speedoVisible = true; _speedoHideOnFoot = true; _speedoUseMph = false;
+                _speedoVisible = false; _speedoHideOnFoot = true; _speedoUseMph = false;
                 _speedoArcadeMode = false; _speedoShowRedZone = true; _speedoShowGear = true;
                 _speedoShowUnit = true; _speedoShowTicks = true; _speedoShowNumbers = true;
                 _speedoX = -1f; _speedoY = -1f; _speedoSize = 200f; _speedoMaxSpeed = 180f;
@@ -580,7 +699,7 @@ namespace AdvancedHUD
                 _speedoUnit = new Color(0.3f, 0.6f, 1, 0.8f); _speedoGearBg = new Color(0.2f, 0.5f, 1, 1);
                 _speedoGearText = Color.black;
 
-                _rpmArcVisible = true; _rpmArcStartOffset = 0f; _rpmArcSweep = 320f;
+                _rpmArcVisible = false; _rpmArcStartOffset = 0f; _rpmArcSweep = 320f;
                 _rpmArcThickness = 7f; _rpmArcGap = 6f; _rpmArcShowRedZone = true; _rpmMax = 9000f;
                 _rpmArcBg = new Color(0.1f, 0.1f, 0.12f, 1); _rpmArcFill = new Color(0.1f, 0.9f, 0.3f, 1);
                 _rpmArcRedZone = new Color(0.9f, 0.1f, 0.1f, 0.8f);
@@ -634,7 +753,6 @@ namespace AdvancedHUD
                         FadeWhileDragging = true,
                         DragAlpha = 0.6f,
                         BackgroundAlpha = 0.95f,
-                        RightHint = "[Alt+X]",
                         InputBlockMode = LegacyUIInputBlockMode.Window,
                     });
                 _settingsWin.Visible = false;
@@ -644,27 +762,61 @@ namespace AdvancedHUD
 
                 // Загружаем сохранённые настройки при старте
                 LoadSettings();
+                _lastSnapshot = SerializeSettings(CaptureSettings());
+                _backdrop = LegacyBclBlur.Create(gameObject);
+                _settingsWin.Closed += SaveSettings;
+                _cursorOwner = new GameObject("AdvancedHUD.SettingsCursor");
+                _cursorOwner.SetActive(false);
+                _cursorOwner.transform.SetParent(transform, false);
+                _cursorOwner.AddComponent<CursorRequred>();
+            }
+
+            internal void ToggleMenu()
+            {
+                if (!LegacyHelpers.IsGameplayRunning) return;
+                _settingsWin.Visible = !_settingsWin.Visible;
+                if (!_settingsWin.Visible) SaveSettings();
+            }
+
+            void OnDisable()
+            {
+                if (_windows != null) SaveSettings();
+                RestoreGamePointer();
+            }
+
+            void RestoreGamePointer()
+            {
+                if (_ownsPointerVisibility && _gamePointer) _gamePointer.SetActive(true);
+                _ownsPointerVisibility = false;
+                _gamePointer = null;
             }
 
             void Update()
             {
                 bool gameplay = LegacyHelpers.IsGameplayRunning;
-                if (gameplay && (Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt)) && Input.GetKeyDown(KeyCode.X))
-                { _settingsWin.Visible = !_settingsWin.Visible; _settingsWin.SavePrefs(); }
-                if (!gameplay) return;
+                if (_cursorOwner && _cursorOwner.activeSelf != (gameplay && _settingsWin.Visible))
+                    _cursorOwner.SetActive(gameplay && _settingsWin.Visible);
+                if (Time.unscaledTime >= _saveAt) SaveSettings();
+                if (!gameplay)
+                {
+                    RestoreGamePointer();
+                    return;
+                }
 
                 if (_windows[W_POSITION].Visible) UpdatePositionCache(GetPlayer());
                 UpdateYaw();
 
                 // ── Скрытие/показ прицела игры при включении кастомного ──
-                if (_gamePointer == null)
-                    _gamePointer = GameObject.Find("WeaponePointer_UI");
-                if (_gamePointer != null)
+                if (_crosshairEnabled)
                 {
-                    bool shouldHide = _crosshairEnabled;
-                    if (_gamePointer.activeSelf == shouldHide)
-                        _gamePointer.SetActive(!shouldHide);
+                    if (!_gamePointer) _gamePointer = GameObject.Find("WeaponePointer_UI");
+                    if (_gamePointer && _gamePointer.activeSelf)
+                    {
+                        _ownsPointerVisibility = true;
+                        _gamePointer.SetActive(false);
+                    }
                 }
+                else RestoreGamePointer();
 
                 // ── Raycast: смотрим на врага? ───────────────────────
                 _crosshairOnEnemy = false;
@@ -781,9 +933,15 @@ namespace AdvancedHUD
             void OnGUI()
             {
                 if (!LegacyHelpers.IsGameplayRunning) return;
+                var inputEvent = Event.current.type;
+                if (inputEvent == EventType.MouseUp || inputEvent == EventType.MouseDrag ||
+                    inputEvent == EventType.MouseDown || inputEvent == EventType.KeyUp || inputEvent == EventType.ScrollWheel)
+                    _saveAt = Time.unscaledTime + 0.4f;
+                if (_backdrop) _backdrop.EnableBlur = _blur.Value;
+                for (int i = 0; i < W_SPEEDO; i++) _windows[i].Title = T(WIDGET_NAMES[i]);
                 foreach (var window in _windows)
                 { window.Options.BackdropBlur = _blur.Value; window.Options.BlurTintAlpha = 0.75f; window.Options.BackgroundAlpha = _blur.Value ? _blurAlpha.Value : _plainAlpha.Value; }
-                using (new LegacyUIGuiScope(-10000, _scale))
+                using (new LegacyUIGuiScope(-10000, _scale, null, _backdrop))
                 {
                     if (_compassVisible) DrawCompass();
                     object player = GetPlayer();
@@ -794,7 +952,7 @@ namespace AdvancedHUD
                     if (_windows[W_POSITION].Visible) _windows[W_POSITION].Draw(r => DrawPosition(r, player));
                     if (_windows[W_PERF].Visible) _windows[W_PERF].Draw(r => DrawPerf(r));
                     if (_windows[W_SESSION].Visible) _windows[W_SESSION].Draw(r => DrawSession(r));
-                    if (_windows[W_CLOCK].IsRendered) _windows[W_CLOCK].Draw(r => LegacyUI.Title(r, DateTime.Now.ToString("HH:mm:ss")));
+                    if (_windows[W_CLOCK].Visible) _windows[W_CLOCK].Draw(r => LegacyUI.Title(r, DateTime.Now.ToString("HH:mm:ss")));
                     if (_speedoVisible) DrawSpeedometer(car);
                     if (_settingsWin.IsRendered) _settingsWin.Draw(DrawSettings);
                 }
@@ -938,7 +1096,7 @@ namespace AdvancedHUD
 
                 float speedDisplay = _speedoUseMph ? displaySpeed * 0.621371f : displaySpeed;
                 float maxDisp = _speedoUseMph ? _speedoMaxSpeed * 0.621371f : _speedoMaxSpeed;
-                string unitStr = _speedoUseMph ? "mph" : "km/h";
+                string unitStr = _speedoUseMph ? LegacyLocalizer.Text("mph", "миль/ч") : LegacyLocalizer.Text("km/h", "км/ч");
                 float speedFrac = Mathf.Clamp01(speedDisplay / Mathf.Max(1f, maxDisp));
                 float rpmFrac = Mathf.Clamp01(rpm / Mathf.Max(1f, _rpmMax));
 
@@ -1028,9 +1186,11 @@ namespace AdvancedHUD
                 if (_cStyleBig == null || Event.current.type != EventType.Repaint) return;
                 float scale = LegacyUI.Scale > 0f ? LegacyUI.Scale : 1f;
                 float cx = Screen.width / scale / 2f + _compassX, barX = cx - _compassWidth / 2f, barY = _compassY;
-                float alpha = _blur.Value ? _blurAlpha.Value : _plainAlpha.Value;
+                var background = new Rect(barX, barY, _compassWidth, _compassHeight);
+                bool blurred = _blur.Value && _backdrop && _backdrop.Draw(background);
+                float alpha = blurred ? 0.75f * _blurAlpha.Value : _plainAlpha.Value;
                 GUI.color = new Color(_colorBar.r, _colorBar.g, _colorBar.b, alpha);
-                GUI.DrawTexture(new Rect(barX, barY, _compassWidth, _compassHeight), Texture2D.whiteTexture);
+                GUI.DrawTexture(background, Texture2D.whiteTexture);
                 GUI.color = Color.white;
                 if (_showBorder)
                 {
@@ -1051,7 +1211,7 @@ namespace AdvancedHUD
                     bool isBig = wa % Mathf.Max(1, Mathf.RoundToInt(_degreeStep)) == 0, is10 = wa % 10 == 0;
                     if (_showCardinals && (isN || isCard))
                     {
-                        string lbl = isN ? "N" : wa == 90 ? "E" : wa == 180 ? "S" : "W";
+                        string lbl = isN ? LegacyLocalizer.Text("N", "С") : wa == 90 ? LegacyLocalizer.Text("E", "В") : wa == 180 ? LegacyLocalizer.Text("S", "Ю") : LegacyLocalizer.Text("W", "З");
                         _cStyleBig.normal.textColor = isN ? _colorNorth : _colorCardinal;
                         GUI.Label(new Rect(screenX - 20f, barY, 40f, _compassHeight), lbl, _cStyleBig);
                         if (_showTickLines) { GUI.color = isN ? _colorNorth : _colorTickBig; GUI.DrawTexture(new Rect(screenX - 1f, barY, 2f, _compassHeight * 0.55f), Texture2D.whiteTexture); GUI.color = Color.white; }
@@ -1076,7 +1236,7 @@ namespace AdvancedHUD
                 float speed = 0f;
                 if (car != null) { var rb = GetVal(f_body, car) as Rigidbody; if (rb != null) speed = rb.velocity.magnitude * 3.6f; }
                 if (_speedTheme == null) { _speedTheme = new LegacyUITheme(); _speedTheme.Styles.Title.fontSize = 38; _speedTheme.Styles.Title.alignment = TextAnchor.MiddleCenter; }
-                using (LegacyUI.WithTheme(_speedTheme)) LegacyUI.Title(ui.Row(52f), $"{speed:F0} km/h");
+                using (LegacyUI.WithTheme(_speedTheme)) LegacyUI.Title(ui.Row(52f), $"{speed:F0} " + LegacyLocalizer.Text("km/h", "км/ч"));
                 string gear = "N"; float rpm = 0f; string engineStr = "—";
                 if (car != null)
                 {
@@ -1087,27 +1247,27 @@ namespace AdvancedHUD
                         {
                             object rv = GetVal(f_rpm, eng); if (rv != null) try { rpm = Convert.ToSingle(rv); } catch { }
                             object gv = GetVal(f_cur_gear, eng); if (gv != null) { int g = 0; try { g = Convert.ToInt32(gv); } catch { } gear = g < 0 ? "R" : g == 0 ? "N" : g.ToString(); }
-                            object sv = GetVal(f_cur_state, eng); if (sv != null) { int s = 0; try { s = Convert.ToInt32(sv); } catch { } if (s == 0) engineStr = "Off"; else if (s == 1) engineStr = "Starting"; else if (s == 2) engineStr = "On"; }
+                            object sv = GetVal(f_cur_state, eng); if (sv != null) { int s = 0; try { s = Convert.ToInt32(sv); } catch { } if (s == 0) engineStr = T("Off"); else if (s == 1) engineStr = T("Starting"); else if (s == 2) engineStr = T("On"); }
                         }
                     }
                 }
-                LegacyUI.Label(ui.Row(20f), $"Gear:    {gear}");
-                LegacyUI.Label(ui.Row(20f), $"RPM:     {rpm:F0}");
+                LegacyUI.Label(ui.Row(20f), T("Gear") + $":    {gear}");
+                LegacyUI.Label(ui.Row(20f), T("RPM") + $":     {rpm:F0}");
                 LegacyUI.ProgressBar(ui.Row(16f), rpm, 0d, 9000f);
                 float nitro = 1f;
                 if (car != null) { object nv = GetVal(f_azot_mul, car); if (nv != null) try { nitro = Convert.ToSingle(nv); } catch { } }
-                LegacyUI.Label(ui.Row(20f), $"Nitro:   {nitro:F1}x");
-                LegacyUI.Label(ui.Row(20f), $"Engine:  {engineStr}");
+                LegacyUI.Label(ui.Row(20f), T("Nitro") + $":   {nitro:F1}x");
+                LegacyUI.Label(ui.Row(20f), T("Engine") + $":  {engineStr}");
             }
 
             void DrawHealth(Rect content, object player, object car)
             {
                 LegacyUILayout ui = new LegacyUILayout(content, 5f);
                 float pHp = 0f; if (player != null) { object v = GetVal(f_live, player); if (v != null) try { pHp = Convert.ToSingle(v); } catch { } }
-                LegacyUI.Label(ui.Row(20f), $"Player:  {pHp:F0} / 100"); LegacyUI.ProgressBar(ui.Row(16f), pHp, 0d, 100f);
+                LegacyUI.Label(ui.Row(20f), T("Player") + $":  {pHp:F0} / 100"); LegacyUI.ProgressBar(ui.Row(16f), pHp, 0d, 100f);
                 ui.Space(6f);
                 float cHp = 0f; if (car != null) { object v = GetVal(f_live, car); if (v != null) try { cHp = Convert.ToSingle(v); } catch { } }
-                LegacyUI.Label(ui.Row(20f), $"Car:     {cHp:F0} / 100"); LegacyUI.ProgressBar(ui.Row(16f), cHp, 0d, 100f);
+                LegacyUI.Label(ui.Row(20f), T("Car") + $":     {cHp:F0} / 100"); LegacyUI.ProgressBar(ui.Row(16f), cHp, 0d, 100f);
             }
 
             void DrawWeapons(Rect content, object player)
@@ -1116,11 +1276,11 @@ namespace AdvancedHUD
             void DrawWeaponsContent(Rect content, object player)
             {
                 LegacyUILayout ui = new LegacyUILayout(content, 4f);
-                if (player == null) { LegacyUI.MiniHint(ui.Row(20f), "No player"); return; }
+                if (player == null) { LegacyUI.MiniHint(ui.Row(20f), T("No player")); return; }
                 var list = GetVal(f_weapones, player) as System.Collections.IList;
                 object curObj = GetVal(f_selectWeapone, player);
                 int curId = -1; if (curObj is UnityEngine.Object uo) curId = uo.GetInstanceID();
-                if (list == null) { LegacyUI.MiniHint(ui.Row(20f), "No data"); return; }
+                if (list == null) { LegacyUI.MiniHint(ui.Row(20f), T("No data")); return; }
                 for (int i = 0; i < list.Count; i++)
                 {
                     object w = list[i]; if (w == null) continue;
@@ -1175,15 +1335,15 @@ namespace AdvancedHUD
             {
                 LegacyUILayout ui = new LegacyUILayout(content, 5f);
                 Vector3 pos = _cachedIsFly ? _cachedCamPos : _cachedPlayerPos;
-                LegacyUI.MiniHint(ui.Row(16f), _cachedIsFly ? "Free Camera" : "Player");
+                LegacyUI.MiniHint(ui.Row(16f), _cachedIsFly ? T("Free Camera") : T("Player"));
                 LegacyUI.Label(ui.Row(20f), $"X:  {pos.x:F1}");
                 LegacyUI.Label(ui.Row(20f), $"Y:  {pos.y:F1}");
                 LegacyUI.Label(ui.Row(20f), $"Z:  {pos.z:F1}");
                 ui.Space(4f);
-                if (LegacyUI.Button(ui.Row(26f), $"Player  {_cachedPlayerPos.x:F1} {_cachedPlayerPos.y:F1} {_cachedPlayerPos.z:F1}"))
+                if (LegacyUI.Button(ui.Row(26f), T("Player") + $"  {_cachedPlayerPos.x:F1} {_cachedPlayerPos.y:F1} {_cachedPlayerPos.z:F1}"))
                 { string s = $"{_cachedPlayerPos.x:F2}, {_cachedPlayerPos.y:F2}, {_cachedPlayerPos.z:F2}"; GUIUtility.systemCopyBuffer = s; AdvancedHUDPlugin.Log.LogInfo($"[Position] Player: {s}"); }
                 ui.Space(4f);
-                if (LegacyUI.Button(ui.Row(26f), $"Camera  {_cachedCamPos.x:F1} {_cachedCamPos.y:F1} {_cachedCamPos.z:F1}"))
+                if (LegacyUI.Button(ui.Row(26f), T("Camera") + $"  {_cachedCamPos.x:F1} {_cachedCamPos.y:F1} {_cachedCamPos.z:F1}"))
                 { string s = $"{_cachedCamPos.x:F2}, {_cachedCamPos.y:F2}, {_cachedCamPos.z:F2}"; GUIUtility.systemCopyBuffer = s; AdvancedHUDPlugin.Log.LogInfo($"[Position] Camera: {s}"); }
             }
 
@@ -1191,9 +1351,9 @@ namespace AdvancedHUD
             {
                 LegacyUILayout ui = new LegacyUILayout(content, 5f);
                 LegacyUI.Label(ui.Row(20f), $"FPS:       {_fps:F1}");
-                LegacyUI.Label(ui.Row(20f), $"Frame ms:  {_frameTimeMs:F2}");
-                LegacyUI.Label(ui.Row(20f), $"Low FPS%:  {_lowFpsPct:F1}%");
-                LegacyUI.Label(ui.Row(20f), $"Mono MB:   {(System.GC.GetTotalMemory(false) / 1048576f):F0}");
+                LegacyUI.Label(ui.Row(20f), T("Frame ms") + $":  {_frameTimeMs:F2}");
+                LegacyUI.Label(ui.Row(20f), T("Low FPS%") + $":  {_lowFpsPct:F1}%");
+                LegacyUI.Label(ui.Row(20f), T("Mono MB") + $":   {(System.GC.GetTotalMemory(false) / 1048576f):F0}");
                 ui.Space(4f); LegacyUI.ProgressBar(ui.Row(16f), _fps, 0d, 120f);
             }
 
@@ -1205,6 +1365,141 @@ namespace AdvancedHUD
             }
 
             // ── Настройки ─────────────────────────────────────────────────────
+            static string T(string text)
+            {
+                switch (text)
+                {
+                    case "Simple Speedometer": return LegacyLocalizer.Text(text, "Простой спидометр");
+                    case "Health": return LegacyLocalizer.Text(text, "Здоровье");
+                    case "Weapons": return LegacyLocalizer.Text(text, "Оружие");
+                    case "Position": return LegacyLocalizer.Text(text, "Координаты");
+                    case "Performance": return LegacyLocalizer.Text(text, "Производительность");
+                    case "Session": return LegacyLocalizer.Text(text, "Время сессии");
+                    case "Clock": return LegacyLocalizer.Text(text, "Часы");
+                    case "Custom Speedometer": return LegacyLocalizer.Text(text, "Круглый спидометр");
+                    case "CompassHUD": return LegacyLocalizer.Text(text, "Компас");
+                    case "Widget appearance": return LegacyLocalizer.Text(text, "Внешний вид виджетов");
+                    case "Backdrop Blur": return LegacyLocalizer.Text(text, "Размытие фона");
+                    case "Background opacity": return LegacyLocalizer.Text(text, "Непрозрачность фона");
+                    case "Toggle widgets:": return LegacyLocalizer.Text(text, "Виджеты");
+                    case "Compass Settings": return LegacyLocalizer.Text(text, "Настройки компаса");
+                    case "— Display —": return LegacyLocalizer.Text(text, "— Отображение —");
+                    case "Degrees on bar": return LegacyLocalizer.Text(text, "Градусы на шкале");
+                    case "N / E / S / W": return LegacyLocalizer.Text(text, "С / В / Ю / З");
+                    case "Center marker": return LegacyLocalizer.Text(text, "Центральная метка");
+                    case "Current degree": return LegacyLocalizer.Text(text, "Текущий угол");
+                    case "Tick lines": return LegacyLocalizer.Text(text, "Деления");
+                    case "Border": return LegacyLocalizer.Text(text, "Рамка");
+                    case "— Position & Size —": return LegacyLocalizer.Text(text, "— Положение и размер —");
+                    case "Offset X": return LegacyLocalizer.Text(text, "Смещение по X");
+                    case "Width": return LegacyLocalizer.Text(text, "Ширина");
+                    case "Height": return LegacyLocalizer.Text(text, "Высота");
+                    case "Degree step": return LegacyLocalizer.Text(text, "Шаг делений");
+                    case "FOV": return LegacyLocalizer.Text(text, "Угол обзора");
+                    case "— Fonts —": return LegacyLocalizer.Text(text, "— Шрифты —");
+                    case "N/E/S/W size": return LegacyLocalizer.Text(text, "Размер букв сторон света");
+                    case "Degree size": return LegacyLocalizer.Text(text, "Размер подписей углов");
+                    case "Current deg size": return LegacyLocalizer.Text(text, "Размер текущего угла");
+                    case "— Colors —": return LegacyLocalizer.Text(text, "— Цвета —");
+                    case "North (N)": return LegacyLocalizer.Text(text, "Север (С)");
+                    case "Cardinals E/S/W": return LegacyLocalizer.Text(text, "Восток, юг и запад");
+                    case "Degrees": return LegacyLocalizer.Text(text, "Градусы");
+                    case "Ticks big": return LegacyLocalizer.Text(text, "Крупные деления");
+                    case "Ticks small": return LegacyLocalizer.Text(text, "Мелкие деления");
+                    case "Custom Speedometer Settings": return LegacyLocalizer.Text(text, "Настройки круглого спидометра");
+                    case "— Mode —": return LegacyLocalizer.Text(text, "— Режим —");
+                    case "Hide when on foot": return LegacyLocalizer.Text(text, "Скрывать вне автомобиля");
+                    case "Miles per hour (mph)": return LegacyLocalizer.Text(text, "Мили в час");
+                    case "Arcade mode": return LegacyLocalizer.Text(text, "Аркадный режим");
+                    case "Speed multipliers: ×1.05 → ×1.35 by threshold": return LegacyLocalizer.Text(text, "Множители скорости от ×1,05 до ×1,35");
+                    case "— Display elements —": return LegacyLocalizer.Text(text, "— Элементы —");
+                    case "Red zone (>80%)": return LegacyLocalizer.Text(text, "Красная зона (>80%)");
+                    case "Gear indicator": return LegacyLocalizer.Text(text, "Индикатор передачи");
+                    case "Unit label": return LegacyLocalizer.Text(text, "Единица измерения");
+                    case "Tick marks": return LegacyLocalizer.Text(text, "Деления");
+                    case "Speed numbers": return LegacyLocalizer.Text(text, "Подписи скорости");
+                    case "— Size & Shape —": return LegacyLocalizer.Text(text, "— Размер и форма —");
+                    case "Diameter": return LegacyLocalizer.Text(text, "Диаметр");
+                    case "Max speed": return LegacyLocalizer.Text(text, "Максимальная скорость");
+                    case "Arc start": return LegacyLocalizer.Text(text, "Начало дуги");
+                    case "Arc sweep": return LegacyLocalizer.Text(text, "Угол дуги");
+                    case "Track thickness": return LegacyLocalizer.Text(text, "Толщина шкалы");
+                    case "Background": return LegacyLocalizer.Text(text, "Фон");
+                    case "Outer ring": return LegacyLocalizer.Text(text, "Внешнее кольцо");
+                    case "Track bg": return LegacyLocalizer.Text(text, "Фон шкалы");
+                    case "Speed arc fill": return LegacyLocalizer.Text(text, "Заполнение шкалы скорости");
+                    case "Red zone": return LegacyLocalizer.Text(text, "Красная зона");
+                    case "Needle": return LegacyLocalizer.Text(text, "Стрелка");
+                    case "Needle hub": return LegacyLocalizer.Text(text, "Ось стрелки");
+                    case "Major ticks": return LegacyLocalizer.Text(text, "Крупные деления");
+                    case "Minor ticks": return LegacyLocalizer.Text(text, "Мелкие деления");
+                    case "Numbers": return LegacyLocalizer.Text(text, "Цифры");
+                    case "Gear circle": return LegacyLocalizer.Text(text, "Фон индикатора передачи");
+                    case "Gear text": return LegacyLocalizer.Text(text, "Текст индикатора передачи");
+                    case "Background alpha": return LegacyLocalizer.Text(text, "Непрозрачность фона спидометра");
+                    case "— Position (drag or sliders) —": return LegacyLocalizer.Text(text, "— Перемещение —");
+                    case "RPM Arc": return LegacyLocalizer.Text(text, "Тахометр");
+                    case "Show RPM arc": return LegacyLocalizer.Text(text, "Показывать тахометр");
+                    case "RPM red zone": return LegacyLocalizer.Text(text, "Красная зона тахометра");
+                    case "Max RPM": return LegacyLocalizer.Text(text, "Максимальные обороты");
+                    case "Gap from ring": return LegacyLocalizer.Text(text, "Отступ от кольца");
+                    case "Thickness": return LegacyLocalizer.Text(text, "Толщина");
+                    case "Start offset": return LegacyLocalizer.Text(text, "Смещение начала");
+                    case "Sweep": return LegacyLocalizer.Text(text, "Угол дуги");
+                    case "RPM track bg": return LegacyLocalizer.Text(text, "Фон тахометра");
+                    case "RPM arc fill": return LegacyLocalizer.Text(text, "Заполнение тахометра");
+                    case "Crosshair": return LegacyLocalizer.Text(text, "Прицел");
+                    case "Enable Crosshair": return LegacyLocalizer.Text(text, "Включить прицел");
+                    case "Hide when unarmed": return LegacyLocalizer.Text(text, "Скрывать без оружия");
+                    case "— Presets —": return LegacyLocalizer.Text(text, "— Пресеты —");
+                    case "— Custom —": return LegacyLocalizer.Text(text, "— Настройка —");
+                    case "Style": return LegacyLocalizer.Text(text, "Стиль");
+                    case "Cross": return LegacyLocalizer.Text(text, "Крест");
+                    case "Dot": return LegacyLocalizer.Text(text, "Точка");
+                    case "Circle": return LegacyLocalizer.Text(text, "Круг");
+                    case "Cross+Dot": return LegacyLocalizer.Text(text, "Крест с точкой");
+                    case "Cross+Circle": return LegacyLocalizer.Text(text, "Крест с кругом");
+                    case "T-Shape": return LegacyLocalizer.Text(text, "Т-образный");
+                    case "Sniper": return LegacyLocalizer.Text(text, "Снайперский");
+                    case "Size": return LegacyLocalizer.Text(text, "Размер");
+                    case "Gap": return LegacyLocalizer.Text(text, "Разрыв");
+                    case "Center dot": return LegacyLocalizer.Text(text, "Точка в центре");
+                    case "Color": return LegacyLocalizer.Text(text, "Цвет");
+                    case "↺  Reset Positions": return LegacyLocalizer.Text(text, "↺  Сбросить положение");
+                    case "↺  Reset to Default": return LegacyLocalizer.Text(text, "↺  Сбросить настройки");
+                    case "Default": return LegacyLocalizer.Text(text, "По умолчанию");
+                    case "Small Cross": return LegacyLocalizer.Text(text, "Малый крест");
+                    case "Large Cross": return LegacyLocalizer.Text(text, "Большой крест");
+                    case "Thick Cross": return LegacyLocalizer.Text(text, "Толстый крест");
+                    case "Circle + Dot": return LegacyLocalizer.Text(text, "Круг с точкой");
+                    case "Cross + Dot": return LegacyLocalizer.Text(text, "Крест с точкой");
+                    case "Cross + Circle": return LegacyLocalizer.Text(text, "Крест с кругом");
+                    case "Tactical": return LegacyLocalizer.Text(text, "Тактический");
+                    case "Red Dot": return LegacyLocalizer.Text(text, "Красная точка");
+                    case "Blue Cross": return LegacyLocalizer.Text(text, "Синий крест");
+                    case "White Circle": return LegacyLocalizer.Text(text, "Белый круг");
+                    case "CS Classic": return LegacyLocalizer.Text(text, "Классика CS");
+                    case "Minimal": return LegacyLocalizer.Text(text, "Минималистичный");
+                    case "Player": return LegacyLocalizer.Text(text, "Игрок");
+                    case "Car": return LegacyLocalizer.Text(text, "Машина");
+                    case "Camera": return LegacyLocalizer.Text(text, "Камера");
+                    case "Free Camera": return LegacyLocalizer.Text(text, "Свободная камера");
+                    case "No player": return LegacyLocalizer.Text(text, "Игрок недоступен");
+                    case "No data": return LegacyLocalizer.Text(text, "Нет данных");
+                    case "Gear": return LegacyLocalizer.Text(text, "Передача");
+                    case "Engine": return LegacyLocalizer.Text(text, "Двигатель");
+                    case "Nitro": return LegacyLocalizer.Text(text, "Нитро");
+                    case "RPM": return LegacyLocalizer.Text(text, "Об/мин");
+                    case "Frame ms": return LegacyLocalizer.Text(text, "Время кадра, мс");
+                    case "Low FPS%": return LegacyLocalizer.Text(text, "Просадки FPS, %");
+                    case "Mono MB": return LegacyLocalizer.Text(text, "Память Mono, МБ");
+                    case "Off": return LegacyLocalizer.Text(text, "Выключен");
+                    case "Starting": return LegacyLocalizer.Text(text, "Запускается");
+                    case "On": return LegacyLocalizer.Text(text, "Работает");
+                    default: return text;
+                }
+            }
+
             void DrawSettings(Rect content)
             {
                 _settingsScroll.ViewRect = content;
@@ -1212,112 +1507,112 @@ namespace AdvancedHUD
                 {
                     LegacyUILayout ui = new LegacyUILayout(inner, 6f);
 
-                    LegacyUI.Title(ui.Row(20f), "Widget appearance");
-                    bool blur = LegacyUI.Toggle(ui.Row(22f), _blur.Value, "Backdrop Blur");
+                    LegacyUI.Title(ui.Row(20f), T("Widget appearance"));
+                    bool blur = LegacyUI.Toggle(ui.Row(22f), _blur.Value, T("Backdrop Blur"));
                     if (blur != _blur.Value) _blur.Value = blur;
                     ConfigEntry<float> alpha = blur ? _blurAlpha : _plainAlpha;
-                    LegacyUI.Label(ui.Row(20f), $"Background opacity: {alpha.Value:0.00}");
+                    LegacyUI.Label(ui.Row(20f), T("Background opacity") + $": {alpha.Value:0.00}");
                     float nextAlpha = LegacyUI.HorizontalSlider(ui.Row(18f), alpha.Value, 0f, 1f);
                     if (!Mathf.Approximately(nextAlpha, alpha.Value)) alpha.Value = nextAlpha;
                     ui.Space(6f);
 
-                    LegacyUI.Title(ui.Row(20f), "Toggle widgets:");
+                    LegacyUI.Title(ui.Row(20f), T("Toggle widgets:"));
                     ui.Space(2f); LegacyUI.Separator(ui.Row(1f)); ui.Space(4f);
-                    bool speedoVis = LegacyUI.Toggle(ui.Row(22f), _speedoVisible, "Custom Speedometer");
+                    bool speedoVis = LegacyUI.Toggle(ui.Row(22f), _speedoVisible, T("Custom Speedometer"));
                     if (speedoVis != _speedoVisible) _speedoVisible = speedoVis;
                     for (int i = 0; i < WIDGET_COUNT; i++)
                     {
                         if (i == W_SPEEDO) continue;
-                        bool cur = _windows[i].Visible, next = LegacyUI.Toggle(ui.Row(22f), cur, WIDGET_NAMES[i]);
+                        bool cur = _windows[i].Visible, next = LegacyUI.Toggle(ui.Row(22f), cur, T(WIDGET_NAMES[i]));
                         if (next != cur) _windows[i].Visible = next;
                     }
                     ui.Space(6f); LegacyUI.Separator(ui.Row(1f)); ui.Space(6f);
 
                     // Компас
-                    _compassVisible = LegacyUI.Toggle(ui.Row(22f), _compassVisible, "CompassHUD");
-                    if (LegacyUI.Button(ui.Row(22f), (_compassSettingsExpanded ? "▼" : "▶") + "  Compass Settings")) _compassSettingsExpanded = !_compassSettingsExpanded;
+                    _compassVisible = LegacyUI.Toggle(ui.Row(22f), _compassVisible, T("CompassHUD"));
+                    if (LegacyUI.Button(ui.Row(22f), (_compassSettingsExpanded ? "▼" : "▶") + "  " + T("Compass Settings"))) _compassSettingsExpanded = !_compassSettingsExpanded;
                     if (_compassSettingsExpanded)
                     {
                         ui.Space(2f);
-                        LegacyUI.MiniHint(ui.Row(14f), "— Display —");
-                        _showDegrees = LegacyUI.Toggle(ui.Row(20f), _showDegrees, "Degrees on bar");
-                        _showCardinals = LegacyUI.Toggle(ui.Row(20f), _showCardinals, "N / E / S / W");
-                        _showMarkerLine = LegacyUI.Toggle(ui.Row(20f), _showMarkerLine, "Center marker");
-                        _showCurrentDeg = LegacyUI.Toggle(ui.Row(20f), _showCurrentDeg, "Current degree");
-                        _showTickLines = LegacyUI.Toggle(ui.Row(20f), _showTickLines, "Tick lines");
-                        _showBorder = LegacyUI.Toggle(ui.Row(20f), _showBorder, "Border");
+                        LegacyUI.MiniHint(ui.Row(14f), T("— Display —"));
+                        _showDegrees = LegacyUI.Toggle(ui.Row(20f), _showDegrees, T("Degrees on bar"));
+                        _showCardinals = LegacyUI.Toggle(ui.Row(20f), _showCardinals, T("N / E / S / W"));
+                        _showMarkerLine = LegacyUI.Toggle(ui.Row(20f), _showMarkerLine, T("Center marker"));
+                        _showCurrentDeg = LegacyUI.Toggle(ui.Row(20f), _showCurrentDeg, T("Current degree"));
+                        _showTickLines = LegacyUI.Toggle(ui.Row(20f), _showTickLines, T("Tick lines"));
+                        _showBorder = LegacyUI.Toggle(ui.Row(20f), _showBorder, T("Border"));
                         ui.Space(4f);
-                        LegacyUI.MiniHint(ui.Row(14f), "— Position & Size —");
+                        LegacyUI.MiniHint(ui.Row(14f), T("— Position & Size —"));
                         LegacyUI.Label(ui.Row(16f), $"Y: {_compassY:F0}"); _compassY = LegacyUI.HorizontalSlider(ui.Row(14f), _compassY, 0f, 400f);
-                        LegacyUI.Label(ui.Row(16f), $"Offset X: {_compassX:F0}"); _compassX = LegacyUI.HorizontalSlider(ui.Row(14f), _compassX, -400f, 400f);
-                        LegacyUI.Label(ui.Row(16f), $"Width: {_compassWidth:F0}"); _compassWidth = LegacyUI.HorizontalSlider(ui.Row(14f), _compassWidth, 150f, Screen.width);
-                        LegacyUI.Label(ui.Row(16f), $"Height: {_compassHeight:F0}"); _compassHeight = LegacyUI.HorizontalSlider(ui.Row(14f), _compassHeight, 20f, 80f);
-                        LegacyUI.Label(ui.Row(16f), $"Degree step: {_degreeStep:F0}"); _degreeStep = LegacyUI.HorizontalSlider(ui.Row(14f), _degreeStep, 10f, 90f);
-                        LegacyUI.Label(ui.Row(16f), $"FOV: {_fieldOfView:F0}"); _fieldOfView = LegacyUI.HorizontalSlider(ui.Row(14f), _fieldOfView, 30f, 180f);
+                        LegacyUI.Label(ui.Row(16f), T("Offset X") + $": {_compassX:F0}"); _compassX = LegacyUI.HorizontalSlider(ui.Row(14f), _compassX, -400f, 400f);
+                        LegacyUI.Label(ui.Row(16f), T("Width") + $": {_compassWidth:F0}"); _compassWidth = LegacyUI.HorizontalSlider(ui.Row(14f), _compassWidth, 150f, Screen.width);
+                        LegacyUI.Label(ui.Row(16f), T("Height") + $": {_compassHeight:F0}"); _compassHeight = LegacyUI.HorizontalSlider(ui.Row(14f), _compassHeight, 20f, 80f);
+                        LegacyUI.Label(ui.Row(16f), T("Degree step") + $": {_degreeStep:F0}"); _degreeStep = LegacyUI.HorizontalSlider(ui.Row(14f), _degreeStep, 10f, 90f);
+                        LegacyUI.Label(ui.Row(16f), T("FOV") + $": {_fieldOfView:F0}"); _fieldOfView = LegacyUI.HorizontalSlider(ui.Row(14f), _fieldOfView, 30f, 180f);
                         ui.Space(4f);
-                        LegacyUI.MiniHint(ui.Row(14f), "— Fonts —");
-                        LegacyUI.Label(ui.Row(16f), $"N/E/S/W size: {_fontSizeBig:F0}"); _fontSizeBig = LegacyUI.HorizontalSlider(ui.Row(14f), _fontSizeBig, 8f, 36f);
-                        LegacyUI.Label(ui.Row(16f), $"Degree size: {_fontSizeSmall:F0}"); _fontSizeSmall = LegacyUI.HorizontalSlider(ui.Row(14f), _fontSizeSmall, 6f, 28f);
-                        LegacyUI.Label(ui.Row(16f), $"Current deg size: {_fontSizeDeg:F0}"); _fontSizeDeg = LegacyUI.HorizontalSlider(ui.Row(14f), _fontSizeDeg, 8f, 30f);
-                        LegacyUI.Label(ui.Row(16f), $"Border: {_borderThickness:F0}"); _borderThickness = LegacyUI.HorizontalSlider(ui.Row(14f), _borderThickness, 1f, 6f);
+                        LegacyUI.MiniHint(ui.Row(14f), T("— Fonts —"));
+                        LegacyUI.Label(ui.Row(16f), T("N/E/S/W size") + $": {_fontSizeBig:F0}"); _fontSizeBig = LegacyUI.HorizontalSlider(ui.Row(14f), _fontSizeBig, 8f, 36f);
+                        LegacyUI.Label(ui.Row(16f), T("Degree size") + $": {_fontSizeSmall:F0}"); _fontSizeSmall = LegacyUI.HorizontalSlider(ui.Row(14f), _fontSizeSmall, 6f, 28f);
+                        LegacyUI.Label(ui.Row(16f), T("Current deg size") + $": {_fontSizeDeg:F0}"); _fontSizeDeg = LegacyUI.HorizontalSlider(ui.Row(14f), _fontSizeDeg, 8f, 30f);
+                        LegacyUI.Label(ui.Row(16f), T("Border") + $": {_borderThickness:F0}"); _borderThickness = LegacyUI.HorizontalSlider(ui.Row(14f), _borderThickness, 1f, 6f);
                         ui.Space(4f);
-                        LegacyUI.MiniHint(ui.Row(14f), "— Colors —");
-                        DrawColorSliders(ref ui, "North (N)", ref _colorNorth);
-                        DrawColorSliders(ref ui, "Cardinals E/S/W", ref _colorCardinal);
-                        DrawColorSliders(ref ui, "Degrees", ref _colorDegree);
-                        DrawColorSliders(ref ui, "Center marker", ref _colorMarker);
-                        DrawColorSliders(ref ui, "Ticks big", ref _colorTickBig);
-                        DrawColorSliders(ref ui, "Ticks small", ref _colorTickSmall);
-                        DrawColorSliders(ref ui, "Current degree", ref _colorCurrentDeg);
-                        DrawColorSliders(ref ui, "Border", ref _colorBorder);
+                        LegacyUI.MiniHint(ui.Row(14f), T("— Colors —"));
+                        DrawColorSliders(ref ui, T("North (N)"), ref _colorNorth);
+                        DrawColorSliders(ref ui, T("Cardinals E/S/W"), ref _colorCardinal);
+                        DrawColorSliders(ref ui, T("Degrees"), ref _colorDegree);
+                        DrawColorSliders(ref ui, T("Center marker"), ref _colorMarker);
+                        DrawColorSliders(ref ui, T("Ticks big"), ref _colorTickBig);
+                        DrawColorSliders(ref ui, T("Ticks small"), ref _colorTickSmall);
+                        DrawColorSliders(ref ui, T("Current degree"), ref _colorCurrentDeg);
+                        DrawColorSliders(ref ui, T("Border"), ref _colorBorder);
                         ui.Space(4f);
                     }
 
                     // Спидометр
                     ui.Space(4f); LegacyUI.Separator(ui.Row(1f)); ui.Space(6f);
-                    if (LegacyUI.Button(ui.Row(22f), (_speedoSettingsExpanded ? "▼" : "▶") + " Custom Speedometer Settings")) _speedoSettingsExpanded = !_speedoSettingsExpanded;
+                    if (LegacyUI.Button(ui.Row(22f), (_speedoSettingsExpanded ? "▼" : "▶") + " " + T("Custom Speedometer Settings"))) _speedoSettingsExpanded = !_speedoSettingsExpanded;
                     if (_speedoSettingsExpanded)
                     {
                         ui.Space(2f);
-                        LegacyUI.MiniHint(ui.Row(14f), "— Mode —");
-                        bool hof = LegacyUI.Toggle(ui.Row(20f), _speedoHideOnFoot, "Hide when on foot"); if (hof != _speedoHideOnFoot) _speedoHideOnFoot = hof;
-                        bool mph = LegacyUI.Toggle(ui.Row(20f), _speedoUseMph, "Miles per hour (mph)"); if (mph != _speedoUseMph) { _speedoUseMph = mph; _speedoCachedSize = -1f; }
-                        bool arc = LegacyUI.Toggle(ui.Row(20f), _speedoArcadeMode, "Arcade mode"); if (arc != _speedoArcadeMode) _speedoArcadeMode = arc;
-                        if (_speedoArcadeMode) LegacyUI.MiniHint(ui.Row(14f), "Speed multipliers: ×1.05 → ×1.35 by threshold");
+                        LegacyUI.MiniHint(ui.Row(14f), T("— Mode —"));
+                        bool hof = LegacyUI.Toggle(ui.Row(20f), _speedoHideOnFoot, T("Hide when on foot")); if (hof != _speedoHideOnFoot) _speedoHideOnFoot = hof;
+                        bool mph = LegacyUI.Toggle(ui.Row(20f), _speedoUseMph, T("Miles per hour (mph)")); if (mph != _speedoUseMph) { _speedoUseMph = mph; _speedoCachedSize = -1f; }
+                        bool arc = LegacyUI.Toggle(ui.Row(20f), _speedoArcadeMode, T("Arcade mode")); if (arc != _speedoArcadeMode) _speedoArcadeMode = arc;
+                        if (_speedoArcadeMode) LegacyUI.MiniHint(ui.Row(14f), T("Speed multipliers: ×1.05 → ×1.35 by threshold"));
                         ui.Space(4f);
-                        LegacyUI.MiniHint(ui.Row(14f), "— Display elements —");
-                        _speedoShowRedZone = LegacyUI.Toggle(ui.Row(20f), _speedoShowRedZone, "Red zone (>80%)");
-                        _speedoShowGear = LegacyUI.Toggle(ui.Row(20f), _speedoShowGear, "Gear indicator");
-                        _speedoShowUnit = LegacyUI.Toggle(ui.Row(20f), _speedoShowUnit, "Unit label");
-                        _speedoShowTicks = LegacyUI.Toggle(ui.Row(20f), _speedoShowTicks, "Tick marks");
-                        _speedoShowNumbers = LegacyUI.Toggle(ui.Row(20f), _speedoShowNumbers, "Speed numbers");
+                        LegacyUI.MiniHint(ui.Row(14f), T("— Display elements —"));
+                        _speedoShowRedZone = LegacyUI.Toggle(ui.Row(20f), _speedoShowRedZone, T("Red zone (>80%)"));
+                        _speedoShowGear = LegacyUI.Toggle(ui.Row(20f), _speedoShowGear, T("Gear indicator"));
+                        _speedoShowUnit = LegacyUI.Toggle(ui.Row(20f), _speedoShowUnit, T("Unit label"));
+                        _speedoShowTicks = LegacyUI.Toggle(ui.Row(20f), _speedoShowTicks, T("Tick marks"));
+                        _speedoShowNumbers = LegacyUI.Toggle(ui.Row(20f), _speedoShowNumbers, T("Speed numbers"));
                         ui.Space(4f);
-                        LegacyUI.MiniHint(ui.Row(14f), "— Size & Shape —");
-                        LegacyUI.Label(ui.Row(16f), $"Diameter: {_speedoSize:F0}px");
+                        LegacyUI.MiniHint(ui.Row(14f), T("— Size & Shape —"));
+                        LegacyUI.Label(ui.Row(16f), T("Diameter") + $": {_speedoSize:F0}px");
                         float ns = LegacyUI.HorizontalSlider(ui.Row(14f), _speedoSize, 100f, 400f); if (!Mathf.Approximately(ns, _speedoSize)) { _speedoSize = ns; _speedoCachedSize = -1f; }
-                        LegacyUI.Label(ui.Row(16f), $"Max speed: {_speedoMaxSpeed:F0} km/h"); _speedoMaxSpeed = LegacyUI.HorizontalSlider(ui.Row(14f), _speedoMaxSpeed, 60f, 400f);
-                        LegacyUI.Label(ui.Row(16f), $"Arc start: {_speedoArcStart:F0}°"); _speedoArcStart = LegacyUI.HorizontalSlider(ui.Row(14f), _speedoArcStart, 90f, 270f);
-                        LegacyUI.Label(ui.Row(16f), $"Arc sweep: {_speedoArcEnd:F0}°"); _speedoArcEnd = LegacyUI.HorizontalSlider(ui.Row(14f), _speedoArcEnd, 90f, 350f);
-                        LegacyUI.Label(ui.Row(16f), $"Track thickness: {_speedoThickness:F0}px"); _speedoThickness = LegacyUI.HorizontalSlider(ui.Row(14f), _speedoThickness, 4f, 30f);
+                        LegacyUI.Label(ui.Row(16f), T("Max speed") + $": {_speedoMaxSpeed:F0} km/h"); _speedoMaxSpeed = LegacyUI.HorizontalSlider(ui.Row(14f), _speedoMaxSpeed, 60f, 400f);
+                        LegacyUI.Label(ui.Row(16f), T("Arc start") + $": {_speedoArcStart:F0}°"); _speedoArcStart = LegacyUI.HorizontalSlider(ui.Row(14f), _speedoArcStart, 90f, 270f);
+                        LegacyUI.Label(ui.Row(16f), T("Arc sweep") + $": {_speedoArcEnd:F0}°"); _speedoArcEnd = LegacyUI.HorizontalSlider(ui.Row(14f), _speedoArcEnd, 90f, 350f);
+                        LegacyUI.Label(ui.Row(16f), T("Track thickness") + $": {_speedoThickness:F0}px"); _speedoThickness = LegacyUI.HorizontalSlider(ui.Row(14f), _speedoThickness, 4f, 30f);
                         ui.Space(4f);
-                        LegacyUI.MiniHint(ui.Row(14f), "— Colors —");
-                        DrawColorSliders(ref ui, "Background", ref _speedoBg);
-                        DrawColorSliders(ref ui, "Outer ring", ref _speedoRingOuter);
-                        DrawColorSliders(ref ui, "Track bg", ref _speedoTrackBg);
-                        DrawColorSliders(ref ui, "Speed arc fill", ref _speedoTrackFill);
-                        DrawColorSliders(ref ui, "Red zone", ref _speedoRedZone);
-                        DrawColorSliders(ref ui, "Needle", ref _speedoNeedle);
-                        DrawColorSliders(ref ui, "Needle hub", ref _speedoNeedleBase);
-                        DrawColorSliders(ref ui, "Major ticks", ref _speedoTickMaj);
-                        DrawColorSliders(ref ui, "Minor ticks", ref _speedoTickMin);
-                        DrawColorSliders(ref ui, "Numbers", ref _speedoNumbers);
-                        DrawColorSliders(ref ui, "Unit label", ref _speedoUnit);
-                        DrawColorSliders(ref ui, "Gear circle", ref _speedoGearBg);
-                        DrawColorSliders(ref ui, "Gear text", ref _speedoGearText);
-                        LegacyUI.Label(ui.Row(16f), $"Background alpha: {_speedoBg.a:F2}");
+                        LegacyUI.MiniHint(ui.Row(14f), T("— Colors —"));
+                        DrawColorSliders(ref ui, T("Background"), ref _speedoBg);
+                        DrawColorSliders(ref ui, T("Outer ring"), ref _speedoRingOuter);
+                        DrawColorSliders(ref ui, T("Track bg"), ref _speedoTrackBg);
+                        DrawColorSliders(ref ui, T("Speed arc fill"), ref _speedoTrackFill);
+                        DrawColorSliders(ref ui, T("Red zone"), ref _speedoRedZone);
+                        DrawColorSliders(ref ui, T("Needle"), ref _speedoNeedle);
+                        DrawColorSliders(ref ui, T("Needle hub"), ref _speedoNeedleBase);
+                        DrawColorSliders(ref ui, T("Major ticks"), ref _speedoTickMaj);
+                        DrawColorSliders(ref ui, T("Minor ticks"), ref _speedoTickMin);
+                        DrawColorSliders(ref ui, T("Numbers"), ref _speedoNumbers);
+                        DrawColorSliders(ref ui, T("Unit label"), ref _speedoUnit);
+                        DrawColorSliders(ref ui, T("Gear circle"), ref _speedoGearBg);
+                        DrawColorSliders(ref ui, T("Gear text"), ref _speedoGearText);
+                        LegacyUI.Label(ui.Row(16f), T("Background alpha") + $": {_speedoBg.a:F2}");
                         _speedoBg.a = LegacyUI.HorizontalSlider(ui.Row(14f), _speedoBg.a, 0f, 1f);
                         ui.Space(4f);
-                        LegacyUI.MiniHint(ui.Row(14f), "— Position (drag or sliders) —");
+                        LegacyUI.MiniHint(ui.Row(14f), T("— Position (drag or sliders) —"));
                         float sw = Screen.width / (LegacyUI.Scale > 0 ? LegacyUI.Scale : 1f), sh = Screen.height / (LegacyUI.Scale > 0 ? LegacyUI.Scale : 1f);
                         LegacyUI.Label(ui.Row(16f), $"X: {_speedoX:F0}"); _speedoX = LegacyUI.HorizontalSlider(ui.Row(14f), _speedoX, 0f, sw - _speedoSize);
                         LegacyUI.Label(ui.Row(16f), $"Y: {_speedoY:F0}"); _speedoY = LegacyUI.HorizontalSlider(ui.Row(14f), _speedoY, 0f, sh - _speedoSize);
@@ -1325,47 +1620,47 @@ namespace AdvancedHUD
 
                         // RPM Arc
                         LegacyUI.Separator(ui.Row(1f)); ui.Space(4f);
-                        if (LegacyUI.Button(ui.Row(22f), (_rpmArcSettingsExpanded ? "▼" : "▶") + "  RPM Arc")) _rpmArcSettingsExpanded = !_rpmArcSettingsExpanded;
+                        if (LegacyUI.Button(ui.Row(22f), (_rpmArcSettingsExpanded ? "▼" : "▶") + "  " + T("RPM Arc"))) _rpmArcSettingsExpanded = !_rpmArcSettingsExpanded;
                         if (_rpmArcSettingsExpanded)
                         {
                             ui.Space(2f);
-                            _rpmArcVisible = LegacyUI.Toggle(ui.Row(20f), _rpmArcVisible, "Show RPM arc");
-                            _rpmArcShowRedZone = LegacyUI.Toggle(ui.Row(20f), _rpmArcShowRedZone, "RPM red zone");
+                            _rpmArcVisible = LegacyUI.Toggle(ui.Row(20f), _rpmArcVisible, T("Show RPM arc"));
+                            _rpmArcShowRedZone = LegacyUI.Toggle(ui.Row(20f), _rpmArcShowRedZone, T("RPM red zone"));
                             ui.Space(4f);
-                            LegacyUI.Label(ui.Row(16f), $"Max RPM: {_rpmMax:F0}"); _rpmMax = LegacyUI.HorizontalSlider(ui.Row(14f), _rpmMax, 3000f, 15000f);
-                            LegacyUI.Label(ui.Row(16f), $"Gap from ring: {_rpmArcGap:F0}px"); _rpmArcGap = LegacyUI.HorizontalSlider(ui.Row(14f), _rpmArcGap, 2f, 30f);
-                            LegacyUI.Label(ui.Row(16f), $"Thickness: {_rpmArcThickness:F0}px"); _rpmArcThickness = LegacyUI.HorizontalSlider(ui.Row(14f), _rpmArcThickness, 2f, 20f);
-                            LegacyUI.Label(ui.Row(16f), $"Start offset: {_rpmArcStartOffset:F0}°"); _rpmArcStartOffset = LegacyUI.HorizontalSlider(ui.Row(14f), _rpmArcStartOffset, -180f, 180f);
-                            LegacyUI.Label(ui.Row(16f), $"Sweep: {_rpmArcSweep:F0}°"); _rpmArcSweep = LegacyUI.HorizontalSlider(ui.Row(14f), _rpmArcSweep, 90f, 360f);
+                            LegacyUI.Label(ui.Row(16f), T("Max RPM") + $": {_rpmMax:F0}"); _rpmMax = LegacyUI.HorizontalSlider(ui.Row(14f), _rpmMax, 3000f, 15000f);
+                            LegacyUI.Label(ui.Row(16f), T("Gap from ring") + $": {_rpmArcGap:F0}px"); _rpmArcGap = LegacyUI.HorizontalSlider(ui.Row(14f), _rpmArcGap, 2f, 30f);
+                            LegacyUI.Label(ui.Row(16f), T("Thickness") + $": {_rpmArcThickness:F0}px"); _rpmArcThickness = LegacyUI.HorizontalSlider(ui.Row(14f), _rpmArcThickness, 2f, 20f);
+                            LegacyUI.Label(ui.Row(16f), T("Start offset") + $": {_rpmArcStartOffset:F0}°"); _rpmArcStartOffset = LegacyUI.HorizontalSlider(ui.Row(14f), _rpmArcStartOffset, -180f, 180f);
+                            LegacyUI.Label(ui.Row(16f), T("Sweep") + $": {_rpmArcSweep:F0}°"); _rpmArcSweep = LegacyUI.HorizontalSlider(ui.Row(14f), _rpmArcSweep, 90f, 360f);
                             ui.Space(4f);
-                            LegacyUI.MiniHint(ui.Row(14f), "— Colors —");
-                            DrawColorSliders(ref ui, "RPM track bg", ref _rpmArcBg);
-                            DrawColorSliders(ref ui, "RPM arc fill", ref _rpmArcFill);
-                            DrawColorSliders(ref ui, "RPM red zone", ref _rpmArcRedZone);
+                            LegacyUI.MiniHint(ui.Row(14f), T("— Colors —"));
+                            DrawColorSliders(ref ui, T("RPM track bg"), ref _rpmArcBg);
+                            DrawColorSliders(ref ui, T("RPM arc fill"), ref _rpmArcFill);
+                            DrawColorSliders(ref ui, T("RPM red zone"), ref _rpmArcRedZone);
                             ui.Space(4f);
                         }
                     }
 
                     // ── Прицел ───────────────────────────────────────────────
                     LegacyUI.Separator(ui.Row(1f)); ui.Space(4f);
-                    if (LegacyUI.Button(ui.Row(22f), (_crosshairSettingsExpanded ? "▼" : "▶") + "  Crosshair"))
+                    if (LegacyUI.Button(ui.Row(22f), (_crosshairSettingsExpanded ? "▼" : "▶") + "  " + T("Crosshair")))
                         _crosshairSettingsExpanded = !_crosshairSettingsExpanded;
                     if (_crosshairSettingsExpanded)
                     {
                         ui.Space(2f);
-                        _crosshairEnabled = LegacyUI.Toggle(ui.Row(20f), _crosshairEnabled, "Enable Crosshair");
-                        _crosshairHideWhenUnarmed = LegacyUI.Toggle(ui.Row(20f), _crosshairHideWhenUnarmed, "Hide when unarmed");
+                        _crosshairEnabled = LegacyUI.Toggle(ui.Row(20f), _crosshairEnabled, T("Enable Crosshair"));
+                        _crosshairHideWhenUnarmed = LegacyUI.Toggle(ui.Row(20f), _crosshairHideWhenUnarmed, T("Hide when unarmed"));
                         ui.Space(4f);
 
                         // Пресеты
-                        LegacyUI.MiniHint(ui.Row(14f), "— Presets —");
+                        LegacyUI.MiniHint(ui.Row(14f), T("— Presets —"));
                         for (int pi = 0; pi < _presets.Length; pi++)
                         {
                             bool sel = _crosshairPreset == pi;
                             Rect pr = ui.Row(22f);
                             // Подсветка выбранного
                             if (sel) { GUI.color = new Color(0.2f, 0.5f, 0.2f, 0.4f); GUI.DrawTexture(pr, Texture2D.whiteTexture); GUI.color = Color.white; }
-                            if (LegacyUI.Button(pr, (sel ? "✓ " : "   ") + _presets[pi].name))
+                            if (LegacyUI.Button(pr, (sel ? "✓ " : "   ") + T(_presets[pi].name)))
                             {
                                 _crosshairPreset = pi;
                                 _crosshairStyle = _presets[pi].style;
@@ -1379,9 +1674,9 @@ namespace AdvancedHUD
 
                         // Настройка вручную
                         ui.Space(4f);
-                        LegacyUI.MiniHint(ui.Row(14f), "— Custom —");
-                        string[] styleNames = { "Cross", "Dot", "Circle", "Cross+Dot", "Cross+Circle", "T-Shape", "Sniper" };
-                        LegacyUI.Label(ui.Row(16f), "Style: " + styleNames[Mathf.Clamp(_crosshairStyle, 0, styleNames.Length - 1)]);
+                        LegacyUI.MiniHint(ui.Row(14f), T("— Custom —"));
+                        string[] styleNames = { T("Cross"), T("Dot"), T("Circle"), T("Cross+Dot"), T("Cross+Circle"), T("T-Shape"), T("Sniper") };
+                        LegacyUI.Label(ui.Row(16f), T("Style") + ": " + styleNames[Mathf.Clamp(_crosshairStyle, 0, styleNames.Length - 1)]);
                         {
                             Rect row = ui.Row(20f); float bw = (row.width - 4f) / styleNames.Length;
                             for (int si = 0; si < styleNames.Length; si++)
@@ -1389,27 +1684,25 @@ namespace AdvancedHUD
                                     _crosshairStyle = si;
                         }
                         ui.Space(2f);
-                        LegacyUI.Label(ui.Row(16f), $"Size: {_crosshairSize:F0}px");
+                        LegacyUI.Label(ui.Row(16f), T("Size") + $": {_crosshairSize:F0}px");
                         _crosshairSize = LegacyUI.HorizontalSlider(ui.Row(14f), _crosshairSize, 2f, 80f);
-                        LegacyUI.Label(ui.Row(16f), $"Thickness: {_crosshairThickness:F1}px");
+                        LegacyUI.Label(ui.Row(16f), T("Thickness") + $": {_crosshairThickness:F1}px");
                         _crosshairThickness = LegacyUI.HorizontalSlider(ui.Row(14f), _crosshairThickness, 1f, 10f);
-                        LegacyUI.Label(ui.Row(16f), $"Gap: {_crosshairGap:F0}px");
+                        LegacyUI.Label(ui.Row(16f), T("Gap") + $": {_crosshairGap:F0}px");
                         _crosshairGap = LegacyUI.HorizontalSlider(ui.Row(14f), _crosshairGap, 0f, 30f);
-                        _crosshairDot = LegacyUI.Toggle(ui.Row(20f), _crosshairDot, "Center dot");
+                        _crosshairDot = LegacyUI.Toggle(ui.Row(20f), _crosshairDot, T("Center dot"));
                         ui.Space(4f);
-                        DrawColorSliders(ref ui, "Color", ref _crosshairColor);
+                        DrawColorSliders(ref ui, T("Color"), ref _crosshairColor);
                         ui.Space(4f);
                     }
 
                     // Кнопки
                     LegacyUI.Separator(ui.Row(1f)); ui.Space(6f);
-                    if (LegacyUI.Button(ui.Row(26f), "↺  Reset Positions")) ResetPositions();
+                    if (LegacyUI.Button(ui.Row(26f), T("↺  Reset Positions"))) ResetPositions();
                     ui.Space(4f);
-                    if (LegacyUI.Button(ui.Row(26f), "💾  Save Settings")) SaveSettings();
                     ui.Space(4f);
-                    if (LegacyUI.Button(ui.Row(26f), "↺  Reset to Default")) ResetSettingsToDefault();
+                    if (LegacyUI.Button(ui.Row(26f), T("↺  Reset to Default"))) ResetSettingsToDefault();
                     ui.Space(4f);
-                    LegacyUI.MiniHint(ui.Row(18f), "Alt+X — toggle this menu");
                 });
             }
 
@@ -1540,5 +1833,12 @@ namespace AdvancedHUD
                 _speedoY = sh - _speedoSize - 20f;
             }
         }
-    }
+
+        private void OnDestroy()
+        {
+            api?.Dispose();
+            if (active) OnActivationChanged(false);
+        }
+
+}
 }

@@ -1,0 +1,29 @@
+{
+  "manifestVersion": 1,
+  "type": "plugin",
+  "name": "Wheel Speed Repair",
+  "guid": "com.mcnb1.mdmp.wheelspeedfix",
+  "version": "1.2.1",
+  "author": "一只 car",
+  "minimumBclVersion": "1.5.0",
+  "dependencies": [
+    "com.bigcitylegacy.baseplugin"
+  ],
+  "featureLevel": "ClientOnly",
+  "apiProtocolVersion": 1,
+  "size": 6924,
+  "updatedAt": 1797721922,
+  "website": "https://github.com/LxgacyTeam/community-plugins/tree/main/plugins/Wheel_speed_repair",
+  "readmeRu": "plugins/Wheel_speed_repair/manager/readme-ru.md",
+  "readmeEn": "plugins/Wheel_speed_repair/manager/readme-en.md",
+  "preview": "",
+  "platforms": [
+    "universal"
+  ],
+  "github": {
+    "universal": "plugins/Wheel_speed_repair/releases/Wheel_speed_repair-1.2.1.zip"
+  },
+  "codeberg": {
+    "universal": "plugins/Wheel_speed_repair/releases/Wheel_speed_repair-1.2.1.zip"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 1,
+  "type": "vehicle",
+  "name": "NISSAN-GT-R",
+  "guid": "vehicle.GT-R",
+  "prefab": "GT-R",
+  "fallback": "Muscle_Ford_Mustang",
+  "version": "1.0.0",
+  "author": "UserRP",
+  "website": "",
+  "platforms": [
+    "win",
+    "linux"
+  ],
+  "github": {
+    "win": "vehicles/GT-R/GT-R-win.zip",
+    "linux": "vehicles/GT-R/GT-R-linux.zip"
+  },
+  "codeberg": {
+    "win": "vehicles/GT-R/GT-R-win.zip",
+    "linux": "vehicles/GT-R/GT-R-linux.zip"
+  },
+  "size": 4582632,
+  "updatedAt": 315532800,
+  "preview": "vehicles/GT-R/manager/preview.png",
+  "readmeRu": "",
+  "readmeEn": ""
+}

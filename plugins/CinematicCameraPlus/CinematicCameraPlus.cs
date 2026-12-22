@@ -1,3 +1,4 @@
+using BigCityLegacy.Api;
 using BepInEx;
 using BigCityLegacy.UI;
 using UnityEngine;
@@ -11,10 +12,35 @@ using HarmonyLib;
 //  Alt + C — открыть/закрыть
 // ============================================================
 
-[BepInPlugin("com.mrdodep.cinematiccameraplus", "Cinematic Camera Plus", "5.0.0")]
-[BepInDependency("com.bigcitylegacy.baseplugin", BepInDependency.DependencyFlags.HardDependency)]
-public class CinematicCameraPlus : BaseUnityPlugin
+[BepInPlugin("com.mrdodep.cinematiccameraplus", "Cinematic Camera Plus", "5.0.1")]
+[BepInDependency("com.bigcitylegacy.baseplugin", "1.5.0")]
+[LegacyPluginApi(1, LegacyPluginFeatureLevel.ClientOnly)]
+[LegacyPluginActivation(RequiresRestart = false)]
+public class CinematicCameraPlus : BaseUnityPlugin, ILegacyPluginActivation
 {
+    private ILegacyPluginContext api;
+    private BepInEx.Configuration.ConfigEntry<bool> activation;
+    private bool active;
+    public bool IsEnabled => active;
+    private bool initialized;
+    public void Enable() => SetActivation(true);
+    public void Disable() => SetActivation(false);
+
+    private void SetActivation(bool value)
+    {
+        if (!initialized || active == value) return;
+        ApplyActivation(value);
+        activation.Value = value;
+    }
+
+    private void ApplyActivation(bool value)
+    {
+        bool previous = active;
+        active = value;
+        try { OnActivationChanged(value); }
+        catch { active = previous; throw; }
+    }
+
     // ── Камера ───────────────────────────────────────────────
     private float _fov = 60f;
     private float _defaultFov = 60f;
@@ -79,12 +105,17 @@ public class CinematicCameraPlus : BaseUnityPlugin
 
     // ── Harmony ──────────────────────────────────────────────
     private Harmony _harmony;
+    private CinematicGUI gui;
 
     // ═══════════════════════════════════════════════════════════
     //  Awake
     // ═══════════════════════════════════════════════════════════
     void Awake()
     {
+        api = LegacyPluginApi.CreateContext(this);
+        activation = api.Settings.Bind("Activation", "Enabled", true);
+        if (api.IsDedicatedServer) return;
+
         Logger.LogInfo("Cinematic Camera Plus v5.0  Alt+C=открыть");
         _instance = this;
         DontDestroyOnLoad(gameObject);
@@ -97,7 +128,7 @@ public class CinematicCameraPlus : BaseUnityPlugin
             new LegacyUIWindowOptions
             {
                 ShowCloseButton = true,
-                RightHint = "[Alt + C]",
+
                 FadeWhileDragging = true,
                 DragAlpha = 0.55f,
                 BackgroundAlpha = 0.85f,
@@ -107,22 +138,19 @@ public class CinematicCameraPlus : BaseUnityPlugin
         _window.Visible = false;
 
         // Регистрация в OnGuiGlobal
-        var gui = gameObject.AddComponent<CinematicGUI>();
+        gui = gameObject.AddComponent<CinematicGUI>();
         gui.plugin = this;
-        var fi2 = typeof(OnGuiGlobal).GetField("items",
-            BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic);
-        if (fi2 != null)
-        {
-            var list = fi2.GetValue(null);
-            list?.GetType().GetMethod("Add")?.Invoke(list, new object[] { gui });
-        }
+        OnGuiGlobal.items.Add(gui);
 
         BuildTextures();
 
         // Патч на сеттер Camera.fieldOfView — перехватываем любую запись FOV
         _harmony = new Harmony("com.mods.cinematiccameraplus");
-        _harmony.PatchAll(typeof(CinematicCameraPlus).Assembly);
-        Logger.LogInfo("CCP: Harmony PatchAll применён");
+
+        api.UI.RegisterHotkey("menu", "Cinematic Camera Plus controls", ToggleMenu, KeyCode.LeftAlt, KeyCode.C);
+        api.UI.RegisterLauncher("Cinematic Camera Plus", ToggleMenu);
+        initialized = true;
+        ApplyActivation(activation.Value);
     }
 
     // ── Текстуры ─────────────────────────────────────────────
@@ -188,11 +216,7 @@ public class CinematicCameraPlus : BaseUnityPlugin
     // ── Update ───────────────────────────────────────────────
     void Update()
     {
-        if ((LegacyInput.GetKey("left alt") || LegacyInput.GetKey("right alt")) && LegacyInput.GetKeyDown("c"))
-        {
-            _window.Visible = !_window.Visible;
-            _window.SavePrefs();
-        }
+        if (!active) return;
 
         // Поиск камеры раз в секунду
         _camRetryTimer += Time.deltaTime;
@@ -804,11 +828,41 @@ public class CinematicCameraPlus : BaseUnityPlugin
     public class CinematicGUI : MonoBehaviour, OnGuiGlobal.IOnGuiNeed
     {
         public CinematicCameraPlus plugin;
-        public bool isNeedOnGUI() => plugin != null;
+        public bool isNeedOnGUI() => plugin != null && plugin.active;
         public void OnGUI_Manual()
         {
             try { plugin?.DrawAll(); }
             catch (System.Exception e) { GUI.Box(new Rect(10, 80, 600, 50), "CCP ERR: " + e.Message); }
         }
+    }
+
+    private void ToggleMenu()
+    {
+        if (!active) return;
+        _window.ToggleVisible();
+        _window.SavePrefs();
+    }
+
+    private void OnActivationChanged(bool value)
+    {
+        if (value)
+        {
+            try { _harmony.PatchAll(typeof(CinematicCameraPlus).Assembly); }
+            catch { _harmony.UnpatchSelf(); throw; }
+        }
+        else
+        {
+            _harmony.UnpatchSelf();
+            _window.Visible = false;
+            _window.SavePrefs();
+            if (_gameCamera && _fovFound) _gameCamera.fieldOfView = _defaultFov;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        api?.Dispose();
+        if (gui) OnGuiGlobal.items.Remove(gui);
+        if (active) OnActivationChanged(false);
     }
 }

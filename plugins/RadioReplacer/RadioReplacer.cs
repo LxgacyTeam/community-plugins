@@ -1,3 +1,4 @@
+using BigCityLegacy.Api;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -19,10 +20,19 @@ using UnityEngine.SceneManagement;
 //  Привязки сохраняются автоматически
 // ============================================================
 
-[BepInPlugin("com.mrdodep.radioreplacer", "Radio Replacer", "3.0.0")]
-[BepInDependency("com.bigcitylegacy.baseplugin", BepInDependency.DependencyFlags.HardDependency)]
-public class RadioReplacerPlugin : BaseUnityPlugin
+[BepInPlugin("com.mrdodep.radioreplacer", "Radio Replacer", "3.0.1")]
+[BepInDependency("com.bigcitylegacy.baseplugin", "1.5.0")]
+[LegacyPluginApi(1, LegacyPluginFeatureLevel.ClientOnly)]
+[LegacyPluginActivation(RequiresRestart = true)]
+public class RadioReplacerPlugin : BaseUnityPlugin, ILegacyPluginActivation
 {
+    private ILegacyPluginContext api;
+    private BepInEx.Configuration.ConfigEntry<bool> activation;
+    private bool active;
+    public bool IsEnabled => active;
+    public void Enable() => activation.Value = true;
+    public void Disable() => activation.Value = false;
+
     public static ManualLogSource Log;
     public static ConfigFile Cfg;
 
@@ -35,6 +45,11 @@ public class RadioReplacerPlugin : BaseUnityPlugin
 
     private void Awake()
     {
+        api = LegacyPluginApi.CreateContext(this);
+        activation = api.Settings.Bind("Activation", "Enabled", true);
+        if (api.IsDedicatedServer) return;
+        if (!activation.Value) return;
+
         Log = Logger;
         Cfg = Config;
 
@@ -51,8 +66,18 @@ public class RadioReplacerPlugin : BaseUnityPlugin
 
         var go = new GameObject("RadioReplacerGui");
         DontDestroyOnLoad(go);
-        go.AddComponent<RadioReplacerMenu>();
+        var menu = go.AddComponent<RadioReplacerMenu>();
+
+        api.UI.RegisterHotkey("menu", "Radio Replacer controls", menu.ToggleMenu, KeyCode.LeftAlt, KeyCode.M);
+        api.UI.RegisterLauncher("Radio Replacer", menu.ToggleMenu);
+        active = true;
     }
+
+    private void OnDestroy()
+    {
+        api?.Dispose();
+    }
+
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -152,7 +177,7 @@ public class RadioReplacerMenu : MonoBehaviour
                 FadeWhileDragging = true,
                 DragAlpha = 0.6f,
                 BackgroundAlpha = 0.95f,
-                RightHint = "[Alt + M]",
+
                 InputBlockMode = LegacyUIInputBlockMode.Window,
                 PlayerPrefsKey = "RadioReplacer.Window",
             });
@@ -299,15 +324,7 @@ public class RadioReplacerMenu : MonoBehaviour
     }
 
     // ── Update ────────────────────────────────────────────────────────────────
-    private void Update()
-    {
-        if ((LegacyInput.GetKey("left alt") || LegacyInput.GetKey("right alt")) && LegacyInput.GetKeyDown("m"))
-        {
-            _window.Visible = !_window.Visible;
-            if (_window.Visible) RefreshStations();
-            _window.SavePrefs();
-        }
-    }
+
 
     private void RefreshStations()
     {
@@ -602,5 +619,12 @@ public class RadioReplacerMenu : MonoBehaviour
         globalStatus = applied > 0
             ? $"✓ Применено {applied} привязок"
             : "Нет активных привязок";
+    }
+
+    internal void ToggleMenu()
+    {
+        _window.Visible = !_window.Visible;
+        if (_window.Visible) RefreshStations();
+        _window.SavePrefs();
     }
 }

@@ -2,10 +2,10 @@
   "manifestVersion": 1,
   "name": "EnhancedChaseCamera",
   "guid": "com.madout.enhancedcamera",
-  "version": "2.3.1",
-  "author": "LegacyTeam",
-  "size": 36536,
-  "updatedAt": 1796026112,
+  "version": "2.3.2",
+  "author": "Reki, LegacyTeam",
+  "size": 18134,
+  "updatedAt": 1797721913,
   "website": "https://github.com/LxgacyTeam/community-plugins/tree/main/plugins/EnhancedChaseCamera",
   "readmeRu": "plugins/EnhancedChaseCamera/manager/readme-ru.md",
   "readmeEn": "plugins/EnhancedChaseCamera/manager/readme-en.md",
@@ -14,15 +14,16 @@
     "universal"
   ],
   "github": {
-    "universal": "https://raw.githubusercontent.com/LxgacyTeam/community-plugins/refs/heads/main/plugins/EnhancedChaseCamera/releases/EnhancedChaseCamera-2.3.1.zip",
-    "win": "",
-    "linux": "",
-    "macos": ""
+    "universal": "plugins/EnhancedChaseCamera/releases/EnhancedChaseCamera-2.3.2.zip"
   },
   "codeberg": {
-    "universal": "https://codeberg.org/LxgacyTeam/community-plugins/raw/branch/main/plugins/EnhancedChaseCamera/releases/EnhancedChaseCamera-2.3.1.zip",
-    "win": "",
-    "linux": "",
-    "macos": ""
-  }
+    "universal": "plugins/EnhancedChaseCamera/releases/EnhancedChaseCamera-2.3.2.zip"
+  },
+  "type": "plugin",
+  "minimumBclVersion": "1.5.0",
+  "dependencies": [
+    "com.bigcitylegacy.baseplugin"
+  ],
+  "featureLevel": "ClientOnly",
+  "apiProtocolVersion": 1
 }

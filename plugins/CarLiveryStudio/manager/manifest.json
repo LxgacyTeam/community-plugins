@@ -1,0 +1,29 @@
+{
+  "manifestVersion": 1,
+  "type": "plugin",
+  "name": "Car Livery Studio",
+  "guid": "com.yourname.imageoverlay",
+  "version": "22.0.10",
+  "author": "一只 car",
+  "minimumBclVersion": "1.5.0",
+  "dependencies": [
+    "com.bigcitylegacy.baseplugin"
+  ],
+  "featureLevel": "ClientOnly",
+  "apiProtocolVersion": 1,
+  "size": 11491,
+  "updatedAt": 1797721912,
+  "website": "https://github.com/LxgacyTeam/community-plugins/tree/main/plugins/CarLiveryStudio",
+  "readmeRu": "plugins/CarLiveryStudio/manager/readme-ru.md",
+  "readmeEn": "plugins/CarLiveryStudio/manager/readme-en.md",
+  "preview": "",
+  "platforms": [
+    "universal"
+  ],
+  "github": {
+    "universal": "plugins/CarLiveryStudio/releases/CarLiveryStudio-22.0.10.zip"
+  },
+  "codeberg": {
+    "universal": "plugins/CarLiveryStudio/releases/CarLiveryStudio-22.0.10.zip"
+  }
+}
