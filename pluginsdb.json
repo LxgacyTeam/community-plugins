@@ -2,6 +2,20 @@
   "version": 1,
   "plugins": [
     {
+      "name": "ADS",
+      "guid": "com.mcnb1.mdmp.adssystem",
+      "author": "一只 car",
+      "version": "1.0.1",
+      "platforms": [
+        "universal"
+      ],
+      "manifest": "plugins/ADS/manager/manifest.json",
+      "type": "plugin",
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOnly",
+      "apiProtocolVersion": 1
+    },
+    {
       "name": "AdvancedHUD",
       "guid": "com.mods.advancedhud",
       "author": "Mr_Dodep",
@@ -10,6 +24,20 @@
         "universal"
       ],
       "manifest": "plugins/AdvancedHUD/manager/manifest.json",
+      "type": "plugin",
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOnly",
+      "apiProtocolVersion": 1
+    },
+    {
+      "name": "Car Livery Studio",
+      "guid": "com.yourname.imageoverlay",
+      "author": "一只 car",
+      "version": "22.0.10",
+      "platforms": [
+        "universal"
+      ],
+      "manifest": "plugins/CarLiveryStudio/manager/manifest.json",
       "type": "plugin",
       "minimumBclVersion": "1.5.0",
       "featureLevel": "ClientOnly",
@@ -61,12 +89,69 @@
     {
       "name": "EnhancedChaseCamera",
       "guid": "com.madout.enhancedcamera",
-      "author": "LegacyTeam",
+      "author": "Reki, LegacyTeam",
       "version": "2.3.2",
       "platforms": [
         "universal"
       ],
       "manifest": "plugins/EnhancedChaseCamera/manager/manifest.json",
+      "type": "plugin",
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOnly",
+      "apiProtocolVersion": 1
+    },
+    {
+      "name": "Enhanced Chat",
+      "guid": "com.you.madout2.newchat",
+      "author": "一只 car",
+      "version": "0.4.1",
+      "platforms": [
+        "universal"
+      ],
+      "manifest": "plugins/EnhancedChat/manager/manifest.json",
+      "type": "plugin",
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOnly",
+      "apiProtocolVersion": 1
+    },
+    {
+      "name": "Follow the camera",
+      "guid": "com.mdmp.freecam",
+      "author": "一只 car",
+      "version": "1.0.1",
+      "platforms": [
+        "universal"
+      ],
+      "manifest": "plugins/Followthecamera/manager/manifest.json",
+      "type": "plugin",
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOnly",
+      "apiProtocolVersion": 1
+    },
+    {
+      "name": "FusionSky",
+      "guid": "com.bigcitylegacy.fusionsky",
+      "author": "LegacyTeam",
+      "version": "0.7.2",
+      "platforms": [
+        "win",
+        "linux"
+      ],
+      "manifest": "plugins/FusionSky/manager/manifest.json",
+      "type": "plugin",
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOnly",
+      "apiProtocolVersion": 1
+    },
+    {
+      "name": "LegacyEventEditor",
+      "guid": "com.bigcitylegacy.eventeditor",
+      "author": "LegacyTeam",
+      "version": "1.0.1",
+      "platforms": [
+        "universal"
+      ],
+      "manifest": "plugins/LegacyEventEditor/manager/manifest.json",
       "type": "plugin",
       "minimumBclVersion": "1.5.0",
       "featureLevel": "ClientOnly",
@@ -88,6 +173,20 @@
       "apiProtocolVersion": 1
     },
     {
+      "name": "ParkingUnlocker",
+      "guid": "com.bigcitylegacy.parkingunlocker",
+      "author": "LegacyTeam",
+      "version": "1.0.1",
+      "platforms": [
+        "universal"
+      ],
+      "manifest": "plugins/ParkingUnlocker/manager/manifest.json",
+      "type": "plugin",
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOnly",
+      "apiProtocolVersion": 1
+    },
+    {
       "name": "RadioReplacer",
       "guid": "com.mrdodep.radioreplacer",
       "author": "Mr_Dodep",
@@ -96,6 +195,20 @@
         "universal"
       ],
       "manifest": "plugins/RadioReplacer/manager/manifest.json",
+      "type": "plugin",
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOnly",
+      "apiProtocolVersion": 1
+    },
+    {
+      "name": "SkyBalance",
+      "guid": "com.yourname.airbornevehiclecontrol",
+      "author": "一只 car",
+      "version": "1.0.1",
+      "platforms": [
+        "universal"
+      ],
+      "manifest": "plugins/SkyBalance/manager/manifest.json",
       "type": "plugin",
       "minimumBclVersion": "1.5.0",
       "featureLevel": "ClientOnly",
@@ -116,6 +229,20 @@
       "apiProtocolVersion": 1
     },
     {
+      "name": "Wheel Speed Repair",
+      "guid": "com.mcnb1.mdmp.wheelspeedfix",
+      "author": "一只 car",
+      "version": "1.2.1",
+      "platforms": [
+        "universal"
+      ],
+      "manifest": "plugins/Wheel_speed_repair/manager/manifest.json",
+      "type": "plugin",
+      "minimumBclVersion": "1.5.0",
+      "featureLevel": "ClientOnly",
+      "apiProtocolVersion": 1
+    },
+    {
       "name": "WinterPack",
       "guid": "com.dvwhrf.winterpack",
       "author": "dvwhrf",
@@ -130,133 +257,6 @@
       "apiProtocolVersion": 1
     },
     {
-      "name": "ADS",
-      "guid": "com.mcnb1.mdmp.adssystem",
-      "author": "一只 car",
-      "version": "1.0.1",
-      "platforms": [
-        "universal"
-      ],
-      "type": "plugin",
-      "minimumBclVersion": "1.5.0",
-      "featureLevel": "ClientOnly",
-      "apiProtocolVersion": 1,
-      "manifest": "plugins/ADS/manager/manifest.json"
-    },
-    {
-      "name": "Car Livery Studio",
-      "guid": "com.yourname.imageoverlay",
-      "author": "一只 car",
-      "version": "22.0.10",
-      "platforms": [
-        "universal"
-      ],
-      "type": "plugin",
-      "minimumBclVersion": "1.5.0",
-      "featureLevel": "ClientOnly",
-      "apiProtocolVersion": 1,
-      "manifest": "plugins/CarLiveryStudio/manager/manifest.json"
-    },
-    {
-      "name": "Enhanced Chat",
-      "guid": "com.you.madout2.newchat",
-      "author": "一只 car",
-      "version": "0.4.1",
-      "platforms": [
-        "universal"
-      ],
-      "type": "plugin",
-      "minimumBclVersion": "1.5.0",
-      "featureLevel": "ClientOnly",
-      "apiProtocolVersion": 1,
-      "manifest": "plugins/EnhancedChat/manager/manifest.json"
-    },
-    {
-      "name": "Follow the camera",
-      "guid": "com.mdmp.freecam",
-      "author": "一只 car",
-      "version": "1.0.1",
-      "platforms": [
-        "universal"
-      ],
-      "type": "plugin",
-      "minimumBclVersion": "1.5.0",
-      "featureLevel": "ClientOnly",
-      "apiProtocolVersion": 1,
-      "manifest": "plugins/Followthecamera/manager/manifest.json"
-    },
-    {
-      "name": "FusionSky",
-      "guid": "com.bigcitylegacy.fusionsky",
-      "author": "LegacyTeam",
-      "version": "0.7.2",
-      "platforms": [
-        "win",
-        "linux"
-      ],
-      "type": "plugin",
-      "minimumBclVersion": "1.5.0",
-      "featureLevel": "ClientOnly",
-      "apiProtocolVersion": 1,
-      "manifest": "plugins/FusionSky/manager/manifest.json"
-    },
-    {
-      "name": "LegacyEventEditor",
-      "guid": "com.bigcitylegacy.eventeditor",
-      "author": "LegacyTeam",
-      "version": "1.0.1",
-      "platforms": [
-        "universal"
-      ],
-      "type": "plugin",
-      "minimumBclVersion": "1.5.0",
-      "featureLevel": "ClientOnly",
-      "apiProtocolVersion": 1,
-      "manifest": "plugins/LegacyEventEditor/manager/manifest.json"
-    },
-    {
-      "name": "ParkingUnlocker",
-      "guid": "com.bigcitylegacy.parkingunlocker",
-      "author": "LegacyTeam",
-      "version": "1.0.1",
-      "platforms": [
-        "universal"
-      ],
-      "type": "plugin",
-      "minimumBclVersion": "1.5.0",
-      "featureLevel": "ClientOnly",
-      "apiProtocolVersion": 1,
-      "manifest": "plugins/ParkingUnlocker/manager/manifest.json"
-    },
-    {
-      "name": "SkyBalance",
-      "guid": "com.yourname.airbornevehiclecontrol",
-      "author": "一只 car",
-      "version": "1.0.1",
-      "platforms": [
-        "universal"
-      ],
-      "type": "plugin",
-      "minimumBclVersion": "1.5.0",
-      "featureLevel": "ClientOnly",
-      "apiProtocolVersion": 1,
-      "manifest": "plugins/SkyBalance/manager/manifest.json"
-    },
-    {
-      "name": "Wheel Speed Repair",
-      "guid": "com.mcnb1.mdmp.wheelspeedfix",
-      "author": "一只 car",
-      "version": "1.2.1",
-      "platforms": [
-        "universal"
-      ],
-      "type": "plugin",
-      "minimumBclVersion": "1.5.0",
-      "featureLevel": "ClientOnly",
-      "apiProtocolVersion": 1,
-      "manifest": "plugins/Wheel_speed_repair/manager/manifest.json"
-    },
-    {
       "name": "Porsche 918 Spyder",
       "guid": "vehicle.918_Spyder",
       "author": "LegacyTeam",
@@ -269,6 +269,19 @@
       "minimumBclVersion": ""
     },
     {
+      "name": "Audi-R8",
+      "guid": "vehicle.Audi-R88",
+      "author": "UserRP",
+      "version": "1.0.0",
+      "platforms": [
+        "win",
+        "linux"
+      ],
+      "manifest": "vehicles/Audi-R88/manager/manifest.json",
+      "type": "vehicle",
+      "minimumBclVersion": ""
+    },
+    {
       "name": "BMW M5 E34",
       "guid": "vehicle.BMW_M5_E34",
       "author": "",
@@ -277,6 +290,45 @@
         "win"
       ],
       "manifest": "vehicles/BMW_M5_E34/manager/manifest.json",
+      "type": "vehicle",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "Dodge-Charger-1969",
+      "guid": "vehicle.Dodge-Charger-1969",
+      "author": "UserRP",
+      "version": "1.0.0",
+      "platforms": [
+        "win",
+        "linux"
+      ],
+      "manifest": "vehicles/Dodge-Charger-1969/manager/manifest.json",
+      "type": "vehicle",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "FORD-GT40",
+      "guid": "vehicle.FORD-GT40",
+      "author": "UserRP",
+      "version": "1.0.0",
+      "platforms": [
+        "win",
+        "linux"
+      ],
+      "manifest": "vehicles/FORD-GT40/manager/manifest.json",
+      "type": "vehicle",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "NISSAN-GT-R",
+      "guid": "vehicle.GT-R",
+      "author": "UserRP",
+      "version": "1.0.0",
+      "platforms": [
+        "win",
+        "linux"
+      ],
+      "manifest": "vehicles/GT-R/manager/manifest.json",
       "type": "vehicle",
       "minimumBclVersion": ""
     },
@@ -329,6 +381,19 @@
       "minimumBclVersion": ""
     },
     {
+      "name": "Porsche 911 gt3 rs",
+      "guid": "vehicle.Porsche_911_gt3_rs",
+      "author": "一只car",
+      "version": "1.0.0",
+      "platforms": [
+        "win",
+        "linux"
+      ],
+      "manifest": "vehicles/Porsche_911_gt3_rs/manager/manifest.json",
+      "type": "vehicle",
+      "minimumBclVersion": ""
+    },
+    {
       "name": "Toyota Supra A80",
       "guid": "vehicle.Supra_A80",
       "author": "LegacyTeam",
@@ -362,6 +427,19 @@
         "win"
       ],
       "manifest": "vehicles/bmw_m4_gt3/manager/manifest.json",
+      "type": "vehicle",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "Cobra-Nitro",
+      "guid": "vehicle.cobra3x1",
+      "author": "UserRP",
+      "version": "1.0.0",
+      "platforms": [
+        "win",
+        "linux"
+      ],
+      "manifest": "vehicles/cobra/manager/manifest.json",
       "type": "vehicle",
       "minimumBclVersion": ""
     },
