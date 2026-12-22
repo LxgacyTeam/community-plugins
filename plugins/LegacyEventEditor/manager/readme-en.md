@@ -1,5 +1,3 @@
-# LegacyEventEditor
-
 Create and edit races, parkour, CS, and CS Survival events. The editor works in single-player mode. PointTool is also available online.
 
 Requires BigCityLegacy 1.5.0 or later.

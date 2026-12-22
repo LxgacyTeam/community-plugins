@@ -1,5 +1,3 @@
-# Enhanced Chat
-
 Adds a configurable chat window with additional translation tools.
 
 Requires BigCityLegacy 1.5.0 or later.

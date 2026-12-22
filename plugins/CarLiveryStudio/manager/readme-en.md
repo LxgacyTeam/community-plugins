@@ -1,5 +1,3 @@
-# Car Livery Studio
-
 Overlays reference images on the game while you work on liveries. You can adjust each image’s position, size, and opacity.
 
 ## Usage

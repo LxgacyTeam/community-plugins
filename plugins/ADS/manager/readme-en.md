@@ -1,5 +1,3 @@
-# ADS
-
 Adds hold and toggle aiming modes. You can change the aiming mode and panel language in the settings.
 
 ## Controls

@@ -1,5 +1,3 @@
-# SkyBalance
-
 Adds pitch and roll control while the car is airborne and improves control during a rollover.
 
 Requires BigCityLegacy 1.5.0 or later.
