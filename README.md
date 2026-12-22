@@ -62,7 +62,11 @@ Download plugin zip and extract it to root game folder (MadOut2 PC 9.4 with BigC
 
 ## Plugin development
 
-Start with [Basic](./templates/Basic/README.md) for a plugin without UI, [ApiUI](./templates/ApiUI/README.md) for a window with Native UI registration, or [Network](./templates/Network/README.md) for GEAPI events and PTAPI synchronization. Each template includes a Plugin Manager manifest.
+Developer documentation for creating plugins and using the Plugin API is available on the [BigCityLegacy Wiki](https://github.com/LxgacyTeam/BigCityLegacy/wiki).
+
+The repository includes plugin templates with examples of API usage at various levels:
+
+Start with [Basic](./examples/Basic/README.md) for a plugin without UI, [ApiUI](./examples/ApiUI/README.md) for a window with Native UI registration, or [Network](./examples/Network/README.md) for GEAPI events and PTAPI synchronization. Each template includes a Plugin Manager manifest.
 
 ### Publication requirements
 
@@ -72,9 +76,4 @@ Start with [Basic](./templates/Basic/README.md) for a plugin without UI, [ApiUI]
 - Register gameplay hotkeys through Native UI's `RegisterHotkey` when they open the plugin UI or change plugin state. Shortcuts scoped to an already open plugin interface, such as editor commands, may be handled locally.
 - Use PTAPI for plugins that synchronize data over the network.
 
-Use the other BCL APIs where they fit your plugin. See the [template setup and packaging guide](./templates/README.md).
-
-
-## In-game manager catalog
-
-Each plugin has a `manager/manifest.json`, localized `readme-ru.md` / `readme-en.md`, and optional `preview.png`. Download URLs may refer to external repositories. The root `pluginsdb.json` is generated with `python tools/build_pluginsdb.py`; CI regenerates it after manager metadata changes. `python tools/build_pluginsdb.py --check` validates freshness. GUID/version must match the actual plugin DLL, rather than the archive filename.
+Use the other BCL APIs where they fit your plugin. See the [template setup and packaging guide](./examples/README.md).
