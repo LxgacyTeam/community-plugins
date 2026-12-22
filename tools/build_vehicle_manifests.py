@@ -6,6 +6,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zipfile import BadZipFile, ZipFile
 
+from manifest_media import with_media_urls
+
 
 ROOT = Path(__file__).resolve().parents[1]
 PLATFORMS = ("win", "linux", "macos")
@@ -114,7 +116,7 @@ def plan_vehicle(directory):
         manifest[key] = path.relative_to(ROOT).as_posix() if filename in assets or path.is_file() else ""
     outputs = {manager / filename: data for filename, data in assets.items()}
     outputs[manager / "manifest.json"] = (
-        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
+        json.dumps(with_media_urls(manifest), ensure_ascii=False, indent=2) + "\n"
     ).encode("utf-8")
     return outputs
 
