@@ -14,10 +14,10 @@
     "universal"
   ],
   "github": {
-    "universal": "plugins/AdvancedHUD/releases/AdvancedHUD-1.6.7.zip"
+    "universal": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/plugins/AdvancedHUD/releases/AdvancedHUD-1.6.7.zip"
   },
   "codeberg": {
-    "universal": "plugins/AdvancedHUD/releases/AdvancedHUD-1.6.7.zip"
+    "universal": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/plugins/AdvancedHUD/releases/AdvancedHUD-1.6.7.zip"
   },
   "type": "plugin",
   "minimumBclVersion": "1.5.0",

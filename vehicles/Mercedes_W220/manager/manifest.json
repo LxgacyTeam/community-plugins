@@ -12,10 +12,10 @@
     "win"
   ],
   "github": {
-    "win": "vehicles/Mercedes_W220/releases/Mercedes_W220-win.zip"
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Mercedes_W220/releases/Mercedes_W220-win.zip"
   },
   "codeberg": {
-    "win": "vehicles/Mercedes_W220/releases/Mercedes_W220-win.zip"
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Mercedes_W220/releases/Mercedes_W220-win.zip"
   },
   "size": 7585965,
   "updatedAt": 315532800,

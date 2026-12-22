@@ -13,12 +13,12 @@
     "linux"
   ],
   "github": {
-    "win": "vehicles/FORD-GT40/FORD-GT40-win.zip",
-    "linux": "vehicles/FORD-GT40/FORD-GT40-linux.zip"
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/FORD-GT40/FORD-GT40-win.zip",
+    "linux": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/FORD-GT40/FORD-GT40-linux.zip"
   },
   "codeberg": {
-    "win": "vehicles/FORD-GT40/FORD-GT40-win.zip",
-    "linux": "vehicles/FORD-GT40/FORD-GT40-linux.zip"
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/FORD-GT40/FORD-GT40-win.zip",
+    "linux": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/FORD-GT40/FORD-GT40-linux.zip"
   },
   "size": 10070730,
   "updatedAt": 315532800,

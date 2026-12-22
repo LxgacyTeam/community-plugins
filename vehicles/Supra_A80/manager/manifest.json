@@ -12,10 +12,10 @@
     "win"
   ],
   "github": {
-    "win": "vehicles/Supra_A80/Supra_A80-win.zip"
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Supra_A80/Supra_A80-win.zip"
   },
   "codeberg": {
-    "win": "vehicles/Supra_A80/Supra_A80-win.zip"
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Supra_A80/Supra_A80-win.zip"
   },
   "size": 44931301,
   "updatedAt": 315532800,

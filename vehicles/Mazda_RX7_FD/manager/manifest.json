@@ -12,10 +12,10 @@
     "win"
   ],
   "github": {
-    "win": "vehicles/Mazda_RX7_FD/Mazda_RX7_FD-win.zip"
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Mazda_RX7_FD/Mazda_RX7_FD-win.zip"
   },
   "codeberg": {
-    "win": "vehicles/Mazda_RX7_FD/Mazda_RX7_FD-win.zip"
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Mazda_RX7_FD/Mazda_RX7_FD-win.zip"
   },
   "size": 12078455,
   "updatedAt": 315532800,

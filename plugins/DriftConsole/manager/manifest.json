@@ -14,10 +14,10 @@
     "universal"
   ],
   "github": {
-    "universal": "plugins/DriftConsole/releases/DriftConsole-1.2.3.zip"
+    "universal": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/plugins/DriftConsole/releases/DriftConsole-1.2.3.zip"
   },
   "codeberg": {
-    "universal": "plugins/DriftConsole/releases/DriftConsole-1.2.3.zip"
+    "universal": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/plugins/DriftConsole/releases/DriftConsole-1.2.3.zip"
   },
   "type": "plugin",
   "minimumBclVersion": "1.5.0",

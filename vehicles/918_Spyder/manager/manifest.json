@@ -12,10 +12,10 @@
     "win"
   ],
   "github": {
-    "win": "vehicles/918_Spyder/918_Spyder-win.zip"
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/918_Spyder/918_Spyder-win.zip"
   },
   "codeberg": {
-    "win": "vehicles/918_Spyder/918_Spyder-win.zip"
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/918_Spyder/918_Spyder-win.zip"
   },
   "size": 17694372,
   "updatedAt": 315532800,

@@ -12,10 +12,10 @@
     "win"
   ],
   "github": {
-    "win": "vehicles/Murcielago_LP640/Murcielago_LP640-win.zip"
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Murcielago_LP640/Murcielago_LP640-win.zip"
   },
   "codeberg": {
-    "win": "vehicles/Murcielago_LP640/Murcielago_LP640-win.zip"
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Murcielago_LP640/Murcielago_LP640-win.zip"
   },
   "size": 11753384,
   "updatedAt": 315532800,

@@ -13,12 +13,12 @@
     "linux"
   ],
   "github": {
-    "win": "vehicles/Audi-R88/Audi-R88-win.zip",
-    "linux": "vehicles/Audi-R88/Audi-R88-linux.zip"
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Audi-R88/Audi-R88-win.zip",
+    "linux": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Audi-R88/Audi-R88-linux.zip"
   },
   "codeberg": {
-    "win": "vehicles/Audi-R88/Audi-R88-win.zip",
-    "linux": "vehicles/Audi-R88/Audi-R88-linux.zip"
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Audi-R88/Audi-R88-win.zip",
+    "linux": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Audi-R88/Audi-R88-linux.zip"
   },
   "size": 4993982,
   "updatedAt": 315532800,

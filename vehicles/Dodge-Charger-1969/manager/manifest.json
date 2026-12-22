@@ -13,12 +13,12 @@
     "linux"
   ],
   "github": {
-    "win": "vehicles/Dodge-Charger-1969/Dodge-Charger-1969-win.zip",
-    "linux": "vehicles/Dodge-Charger-1969/Dodge-Charger-1969-linux.zip"
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Dodge-Charger-1969/Dodge-Charger-1969-win.zip",
+    "linux": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Dodge-Charger-1969/Dodge-Charger-1969-linux.zip"
   },
   "codeberg": {
-    "win": "vehicles/Dodge-Charger-1969/Dodge-Charger-1969-win.zip",
-    "linux": "vehicles/Dodge-Charger-1969/Dodge-Charger-1969-linux.zip"
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Dodge-Charger-1969/Dodge-Charger-1969-win.zip",
+    "linux": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Dodge-Charger-1969/Dodge-Charger-1969-linux.zip"
   },
   "size": 4553889,
   "updatedAt": 315532800,

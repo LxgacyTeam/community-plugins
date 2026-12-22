@@ -21,9 +21,9 @@
     "universal"
   ],
   "github": {
-    "universal": "plugins/CarLiveryStudio/releases/CarLiveryStudio-22.0.10.zip"
+    "universal": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/plugins/CarLiveryStudio/releases/CarLiveryStudio-22.0.10.zip"
   },
   "codeberg": {
-    "universal": "plugins/CarLiveryStudio/releases/CarLiveryStudio-22.0.10.zip"
+    "universal": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/plugins/CarLiveryStudio/releases/CarLiveryStudio-22.0.10.zip"
   }
 }

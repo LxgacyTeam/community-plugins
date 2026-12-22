@@ -12,10 +12,10 @@
     "win"
   ],
   "github": {
-    "win": "vehicles/BMW_M5_E34/BMW_M5_E34-win.zip"
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/BMW_M5_E34/BMW_M5_E34-win.zip"
   },
   "codeberg": {
-    "win": "vehicles/BMW_M5_E34/BMW_M5_E34-win.zip"
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/BMW_M5_E34/BMW_M5_E34-win.zip"
   },
   "size": 20308522,
   "updatedAt": 315532800,

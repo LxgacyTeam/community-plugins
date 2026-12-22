@@ -13,12 +13,12 @@
     "linux"
   ],
   "github": {
-    "win": "vehicles/cobra/cobra-win.zip",
-    "linux": "vehicles/cobra/cobra-linux.zip"
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/cobra/cobra-win.zip",
+    "linux": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/cobra/cobra-linux.zip"
   },
   "codeberg": {
-    "win": "vehicles/cobra/cobra-win.zip",
-    "linux": "vehicles/cobra/cobra-linux.zip"
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/cobra/cobra-win.zip",
+    "linux": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/cobra/cobra-linux.zip"
   },
   "size": 5143491,
   "updatedAt": 315532800,

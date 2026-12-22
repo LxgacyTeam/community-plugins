@@ -21,9 +21,9 @@
     "universal"
   ],
   "github": {
-    "universal": "plugins/Wheel_speed_repair/releases/Wheel_speed_repair-1.2.1.zip"
+    "universal": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/plugins/Wheel_speed_repair/releases/Wheel_speed_repair-1.2.1.zip"
   },
   "codeberg": {
-    "universal": "plugins/Wheel_speed_repair/releases/Wheel_speed_repair-1.2.1.zip"
+    "universal": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/plugins/Wheel_speed_repair/releases/Wheel_speed_repair-1.2.1.zip"
   }
 }

@@ -13,12 +13,12 @@
     "linux"
   ],
   "github": {
-    "win": "vehicles/VAZ_2101/VAZ_2101-win.zip",
-    "linux": "vehicles/VAZ_2101/VAZ_2101-linux.zip"
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/VAZ_2101/VAZ_2101-win.zip",
+    "linux": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/VAZ_2101/VAZ_2101-linux.zip"
   },
   "codeberg": {
-    "win": "vehicles/VAZ_2101/VAZ_2101-win.zip",
-    "linux": "vehicles/VAZ_2101/VAZ_2101-linux.zip"
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/VAZ_2101/VAZ_2101-win.zip",
+    "linux": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/VAZ_2101/VAZ_2101-linux.zip"
   },
   "size": 89121225,
   "updatedAt": 315532800,

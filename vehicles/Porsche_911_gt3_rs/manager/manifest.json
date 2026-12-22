@@ -13,12 +13,12 @@
     "linux"
   ],
   "github": {
-    "win": "vehicles/Porsche_911_gt3_rs/Porsche_911_gt3_rs-win.zip",
-    "linux": "vehicles/Porsche_911_gt3_rs/Porsche_911_gt3_rs-linux.zip"
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Porsche_911_gt3_rs/Porsche_911_gt3_rs-win.zip",
+    "linux": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Porsche_911_gt3_rs/Porsche_911_gt3_rs-linux.zip"
   },
   "codeberg": {
-    "win": "vehicles/Porsche_911_gt3_rs/Porsche_911_gt3_rs-win.zip",
-    "linux": "vehicles/Porsche_911_gt3_rs/Porsche_911_gt3_rs-linux.zip"
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Porsche_911_gt3_rs/Porsche_911_gt3_rs-win.zip",
+    "linux": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Porsche_911_gt3_rs/Porsche_911_gt3_rs-linux.zip"
   },
   "size": 20686542,
   "updatedAt": 315532800,

@@ -14,10 +14,10 @@
     "win"
   ],
   "github": {
-    "win": "plugins/WinterPack/releases/WinterPack-1.0.4-windows.zip"
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/plugins/WinterPack/releases/WinterPack-1.0.4-windows.zip"
   },
   "codeberg": {
-    "win": "plugins/WinterPack/releases/WinterPack-1.0.4-windows.zip"
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/plugins/WinterPack/releases/WinterPack-1.0.4-windows.zip"
   },
   "type": "plugin",
   "minimumBclVersion": "1.5.0",

@@ -14,10 +14,10 @@
     "universal"
   ],
   "github": {
-    "universal": "plugins/SpeedometerMod/releases/SpeedometerMod-1.3.2.zip"
+    "universal": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/plugins/SpeedometerMod/releases/SpeedometerMod-1.3.2.zip"
   },
   "codeberg": {
-    "universal": "plugins/SpeedometerMod/releases/SpeedometerMod-1.3.2.zip"
+    "universal": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/plugins/SpeedometerMod/releases/SpeedometerMod-1.3.2.zip"
   },
   "type": "plugin",
   "minimumBclVersion": "1.5.0",

@@ -12,10 +12,10 @@
     "win"
   ],
   "github": {
-    "win": "vehicles/bmw_m4_gt3/bmw_m4_gt3-win.zip"
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/bmw_m4_gt3/bmw_m4_gt3-win.zip"
   },
   "codeberg": {
-    "win": "vehicles/bmw_m4_gt3/bmw_m4_gt3-win.zip"
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/bmw_m4_gt3/bmw_m4_gt3-win.zip"
   },
   "size": 7152174,
   "updatedAt": 315532800,

@@ -12,10 +12,10 @@
     "win"
   ],
   "github": {
-    "win": "vehicles/Mercedes_W210_E50/Mercedes_W210_E50-win.zip"
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Mercedes_W210_E50/Mercedes_W210_E50-win.zip"
   },
   "codeberg": {
-    "win": "vehicles/Mercedes_W210_E50/Mercedes_W210_E50-win.zip"
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Mercedes_W210_E50/Mercedes_W210_E50-win.zip"
   },
   "size": 16866174,
   "updatedAt": 315532800,

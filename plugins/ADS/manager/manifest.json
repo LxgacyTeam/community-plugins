@@ -21,9 +21,9 @@
     "universal"
   ],
   "github": {
-    "universal": "plugins/ADS/releases/ADS-1.0.1.zip"
+    "universal": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/plugins/ADS/releases/ADS-1.0.1.zip"
   },
   "codeberg": {
-    "universal": "plugins/ADS/releases/ADS-1.0.1.zip"
+    "universal": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/plugins/ADS/releases/ADS-1.0.1.zip"
   }
 }
