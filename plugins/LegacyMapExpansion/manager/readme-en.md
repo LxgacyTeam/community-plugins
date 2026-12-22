@@ -1,11 +1,5 @@
-# LegacyMapExpansion
+A standalone BepInEx plugin for MadOut2 PC 9.4. It ports the static map geometry from 10.18 and selected locations from 10.24, including the driving school, City Plaza, and DonerChick near the Ferris wheel park. The new restaurant from 10.24 is excluded.
 
-By zzest().
+The plugin includes the ported locations, updated terrain, materials, and restored object behavior. All required assets are embedded in a single DLL.
 
-[Project website](https://github.com/zzest-dev/LegacyMapExpansion)
-
-## BigCityLegacy 1.5.0
-
-Requires BigCityLegacy 1.5.0 or later. Restart the game after enabling or disabling this plugin.
-
-Use Plugin Manager to enable or disable the map expansion.
+Requires BigCityLegacy 1.5.0 or later.

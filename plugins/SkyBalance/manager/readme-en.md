@@ -1,9 +1,7 @@
 # SkyBalance
 
-Adds pitch and roll control for airborne cars, with stronger recovery when a car is upside down.
+Adds pitch and roll control while the car is airborne and improves control during a rollover.
 
-## BigCityLegacy 1.5.0
+Requires BigCityLegacy 1.5.0 or later.
 
-Requires BigCityLegacy 1.5.0 or later. Enabling or disabling takes effect immediately.
-
-Use the driving controls to adjust pitch and roll in the air. Plugin Launcher toggles the status overlay.
+Use the driving controls to tilt the car in the air. Use the option in the plugin menu to show or hide the indicator.

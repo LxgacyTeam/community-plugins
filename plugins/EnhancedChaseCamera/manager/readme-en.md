@@ -1,48 +1,26 @@
-### [Русский](./README_RU.md) | [> English <](./README.md) | [简体中文](./README_ZH.md)
-
----
-
-# Enhanced Chase Camera
-
-### Plugin authors: Reki, LegacyDEVV
-
-An arcade-style chase camera with speed effects and flexible settings:
+An arcade-style chase camera with speed effects and customizable settings.
 
 - Dynamic FOV
-
-- Cornering roll
-
-- Jump response
-
-- High-speed shake
+- Camera roll when cornering
+- Camera response to jumps
+- Camera shake at high speeds
 
 ## Usage
 
-Activate the camera using the game's standard camera switch: the C key or the radial menu. It works only while driving a vehicle.
+Use the game’s camera controls to select this camera with C or the radial menu. It is available while in a vehicle.
 
+Shift+C opens the settings. In a vehicle, Enhanced Chase is available when cycling through the camera modes. You can change the shortcuts in the plugin’s settings in Plugin Manager.
 
 ## Settings
 
-Available settings include:
+- Base FOV, camera distance, and height
+- Pitch during acceleration and jumps, roll when cornering, camera lag while drifting, and shake at speed
+- How quickly the camera pulls back during acceleration and returns during braking
 
-- Base FOV, camera distance and height
+Save your own settings in the **Presets** tab. The **Information** tab provides a quick usage guide.
 
-- Pitch during acceleration and jumps, cornering roll, drift lag and speed shake
+The interface uses the language selected in the game settings.
 
-- How quickly the camera pulls back and returns during acceleration and braking
+---
 
-The **Presets** tab lets you save your own settings.
-
-The **Info** tab provides a brief usage guide.
-
-The interface follows the language selected in the game's settings.
-
-## Compatibility
-
-Requires MadOut2 PC 9.4 with BigCityLegacy 1.4.0+.
-
-## BigCityLegacy 1.5.0
-
-Requires BigCityLegacy 1.5.0 or later. Enabling or disabling takes effect immediately.
-
-Shift+C opens settings. Select Enhanced Chase through the game’s camera cycle while driving. Rebind shortcuts in the plugin’s settings in Plugin Manager.
+Requires BigCityLegacy 1.5.0 or later.

@@ -1,71 +1,46 @@
-### [Русский](./README_RU.md) | [> English <](./README.md) | [简体中文](./README_ZH.md)
-
----
-
-# AdvancedHUD
-
-### Plugin author: [Mr_Dodep](https://t.me/MrDodep_1337)
-
-Customizable HUD widgets.
+Customizable HUD widgets
 
 ## Controls
 
-| Shortcut | Action |
-|---|---|
+Alt+X opens the settings. All widgets are hidden on first launch. Visibility, position, and appearance are saved automatically. You can change the shortcuts in the plugin’s settings in Plugin Manager.
 
 ## Features
 
 ### Compass
 
-A horizontal compass bar at the top of the screen shows the camera's direction in real time.
+A horizontal compass bar at the top of the screen shows the camera’s heading in real time.
 
-- Cardinal directions: N / E / S / W
-
-- Degree labels with adjustable spacing
-
-- Minor ticks every 10°
-
-- Central arrow marking the current heading
-
-- Numeric heading below the bar
-
-- Customizable position, size, font sizes, field of view, colors and border
+- Cardinal directions (N / E / S / W)
+- Degree labels at configurable intervals
+- Small tick marks every 10°
+- Center arrow showing the current heading
+- Numeric heading in degrees below the bar
+- Customizable position, size, font sizes, field of view, colors, and border
 
 ### HUD widgets
 
-Seven independent floating windows: each can be **dragged**, has a **translucent background**, and can be enabled or disabled separately.
+Seven independent floating windows. Each is **draggable**, **semi-transparent**, and can be shown or hidden separately.
 
-| Widget | Contents |
-|---|---|
-| **Vehicle** | Large speed display (km/h), gear (R/N/1–6), RPM and progress bar, nitro multiplier, engine status |
-| **Health** | Player HP and progress bar; vehicle HP and progress bar |
-| **Weapons** | Scrollable weapon list with ammunition counts; the active weapon is highlighted in yellow with `▶` |
-| **Position** | Player and camera X/Y/Z coordinates; click a button to copy coordinates to the clipboard |
-| **Performance** | FPS, frame time (ms), low-FPS percentage, Mono memory usage (MB), FPS progress bar |
-| **Session** | Time elapsed since the game started (`HH:MM:SS`) |
-| **Clock** | Current local time on your PC (`HH:MM:SS`) |
+- **Vehicle** — large speed readout (km/h), gear (R/N/1–6), RPM and gauge, nitro multiplier, and engine condition
+- **Health** — player and vehicle HP, each with a health bar
+- **Weapons** — scrollable list of all weapons and their ammunition, with the active weapon highlighted in yellow and marked with `▶`
+- **Position** — player and camera X/Y/Z coordinates, with a button to copy them to the clipboard
+- **Performance** — FPS, frame time (ms), low-FPS percentage, Mono memory usage (MB), and an FPS gauge
+- **Session** — time elapsed since the game was launched (`HH:MM:SS`)
+- **Clock** — current local time on the PC (`HH:MM:SS`)
 
+The scrollable settings panel provides the following controls.
 
-A scrollable settings panel provides:
-
-- Individual widget visibility toggles
-
-- A compass visibility toggle
-
-- Global widget background opacity and Backdrop Blur controls
-
-- A collapsible **Compass Settings** section with visibility toggles for degrees, cardinal directions, the center marker, numeric heading, ticks and border
-
-- Sliders for Y position, X offset, width, height, degree spacing and field of view
-
-- Sliders for cardinal, degree and heading font sizes, and border thickness
-
-- RGB sliders for each compass element
-
-- **Reset Positions** to return all widgets to their default locations
+- Visibility toggles for each widget
+- Compass visibility toggle
+- Shared widget background opacity and a Backdrop Blur toggle
+- **Compass settings** (collapsible section)
+  - Toggles for degree labels, cardinal directions (N/E/S/W), center marker, current heading, tick marks, and border
+  - Sliders for Y position, X offset, width, height, degree label interval, and field of view
+  - Sliders for the font sizes of cardinal directions, degree labels, and current heading, plus border thickness
+  - RGB color sliders for each compass element
+- **Reset Positions** returns all widgets to their default locations.
 
 ## BigCityLegacy 1.5.0
 
-Requires BigCityLegacy 1.5.0 or later. Enabling or disabling takes effect immediately.
-
-Alt+X opens settings. All widgets start hidden on a fresh configuration. Changes to visibility, position and appearance are saved automatically. Rebind shortcuts in the plugin’s settings in Plugin Manager.
+Requires BigCityLegacy 1.5.0 or later.

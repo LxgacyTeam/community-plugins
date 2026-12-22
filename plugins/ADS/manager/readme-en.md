@@ -1,9 +1,11 @@
 # ADS
 
-Adds weapon aiming with hold and toggle modes. The panel controls the aiming behaviour and language.
+Adds hold and toggle aiming modes. You can change the aiming mode and panel language in the settings.
 
-## BigCityLegacy 1.5.0
+## Controls
 
-Requires BigCityLegacy 1.5.0 or later. Enabling or disabling takes effect immediately.
+Alt+A opens the settings. In toggle mode, Mouse Button 4 toggles aiming by default. The hold-mode input is configured separately in ADS. You can change the shortcuts in the plugin’s settings in Plugin Manager.
 
-Alt+A opens the controls. Mouse Button 4 toggles aiming by default in toggle mode. Hold mode has its own held input in the ADS panel. Rebind shortcuts in the plugin’s settings in Plugin Manager.
+---
+
+Requires BigCityLegacy 1.5.0 or later.

@@ -1,11 +1,27 @@
-# EnhancedCarTuning
+## Advanced car customization from newer mobile versions of the game, with additional improvements
 
-By LegacyTeam.
+---
 
-[Project website](https://github.com/LxgacyTeam/EnhancedCarTuning)
+## Features
 
-## BigCityLegacy 1.5.0
+* Engine and drivetrain selection (RWD, FWD, AWD)
+* Individual paint colors for body parts (bumper, hood, trunk, and doors)
+* Removable body parts
+* Adjustable suspension, including ride height, wheel offset, travel, stiffness, and camber
+* Adjustable wheel radius and width
+* 41 rim models with separate colors for the inner and outer sections
+* Adjustable tire profiles for stock wheels and replacement rims
+* Tinting for windows, headlights, and taillights
+* Vinyl decals for windows
+* Custom SVG images as vinyl decals
+* License plates with selectable shapes and fonts
+* Independent front and rear axle settings
+* Text decals with selectable fonts
+* View, copy, and enter HEX codes in the color picker
+* Decal symmetry
+* Improved shape textures
+* Higher vinyl canvas resolution with an adjustable setting
+* Police skins for **Bob**, **Gelik**, and **Baklajan**, with emergency lights synced online
+* Full online synchronization of car customization
 
-Requires BigCityLegacy 1.5.0 or later. Restart the game after enabling or disabling this plugin.
-
-Vehicle tuning is available in the garage. F9 opens the license plate editor. Rebind shortcuts in the plugin’s settings in Plugin Manager.
+Requires BigCityLegacy 1.5.0 or later.

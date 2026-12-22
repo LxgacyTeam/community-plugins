@@ -1,89 +1,55 @@
-### [Русский](./README_RU.md) | [> English <](./README.md) | [简体中文](./README_ZH.md)
+A mod for cinematic camera adjustments and in-game visual effects. All changes apply locally to your game.
 
----
-
-# Cinematic Camera Plus
-
-### Plugin author: [Mr_Dodep](https://t.me/MrDodep_1337)
-
-A mod for cinematic camera adjustments and visual effects. All changes are local and visible only to you.
-
----
-
-## Installation
-
-1. Copy `CinematicCameraPlus.dll` to `BepInEx/plugins/`.
-2. Launch the game.
-
----
+Alt+C opens the settings. You can change the shortcuts in the plugin’s settings in Plugin Manager.
 
 ## Menu tabs
 
 ### Camera
 
-- **FOV** — camera field of view (20°–120°), with shortcuts for 60°, 75°, 90°, 45° Cinematic and 35° Portrait
-
-- **Camera roll** — left/right tilt (-45° to +45°), with -15° / 0° / +15° buttons
-
-- **Letterbox** — cinematic black bars in 2.39:1 / 2.35:1 / 1.85:1 aspect ratios
+- **FOV** — camera field of view (20° to 120°), with quick settings for 60°, 75°, 90°, 45° Cinematic, and 35° Portrait.
+- **Roll** — tilt the camera left or right (−45° to +45°), with buttons for −15°, 0°, and +15°.
+- **Letterbox** — cinematic black bars in 2.39:1, 2.35:1, or 1.85:1.
 
 ### Color
 
-- **Brightness** — -1.0 to +1.0
-
+- **Brightness** — −1.0 to +1.0
 - **Contrast** — 0.5 to 2.0
-
-- **Saturation** — 0.0 to 2.0 (0 = black and white)
-
+- **Saturation** — 0.0 to 2.0 (0 is black and white)
 - **Gamma** — 0.5 to 2.0
 
 ### Effects
 
-- **Vignette** — darkened screen edges
-
-- **Chromatic aberration** — color shifts around the edges
-
-- **Scanlines** — horizontal lines resembling an old monitor
-
-- **Film grain** — random noise each frame
-
-- **Night vision** — green tint and darkening
-
-- **Sepia** — brown and yellow tones
-
-- **Infrared** — red tint simulating an IR camera
-
-- **Fog / haze** — a milky-white overlay
-
-- **Old TV** — interference lines, a rolling scanline and yellowing
-
-- **Sunset** — a warm orange → gold → purple gradient
+- **Vignette** — darkens the edges of the screen.
+- **Chromatic aberration** — shifts colors near the edges.
+- **Scanlines** — adds horizontal lines like those on an old monitor.
+- **Film grain** — adds random noise to each frame.
+- **Night vision** — adds a green tint and darkens the image.
+- **Sepia** — adds a yellow-brown tint.
+- **Infrared** — adds a red tint to mimic an IR camera.
+- **Fog/Haze** — adds a milky white overlay.
+- **Old TV** — adds interference bands, a rolling line, and a yellow tint.
+- **Sunset** — adds a warm gradient from orange through gold to purple.
 
 ### Presets
 
-Built-in presets change FOV, color and effects together:
+Presets adjust FOV, color, and effects together.
 
-| Preset | Description |
-|---|---|
-| Cinematic | FOV 50, increased contrast, vignette, letterbox |
-| Noir | Black and white, high contrast, grain |
-| Sunset | Warm tones, increased saturation |
-| Cold Night | Blue tint, darkening, chromatic aberration |
-| Vintage | Grain, scanlines, old-film look |
-| Horror | Dark green tint, vignette |
-| Vivid | Bright colors, increased saturation |
-| Default | Reset all settings |
+- **Cinematic** — 50° FOV, increased contrast, vignette, and letterbox
+- **Noir** — black and white, high contrast, and grain
+- **Sunset** — warm tones and increased saturation
+- **Cold Night** — dark blue tones and chromatic aberration
+- **Vintage** — grain, scanlines, and an old-film look
+- **Horror** — dark green tones and vignette
+- **Vivid** — a bright image with increased saturation
+- **Default** — resets all settings
 
 ---
 
 ## Notes
 
-- FOV adjustments work even if another plugin tries to overwrite them.
+- FOV works even if another plugin tries to override it.
+- Use **Disable All Effects** to turn off all effects at once.
 
-- All effects can be disabled with the "Disable all effects" button.
+---
 
-## BigCityLegacy 1.5.0
-
-Requires BigCityLegacy 1.5.0 or later. Enabling or disabling takes effect immediately.
-
-Alt+C opens settings. Rebind shortcuts in the plugin’s settings in Plugin Manager.
+Requires BigCityLegacy 1.5.0 or later.
