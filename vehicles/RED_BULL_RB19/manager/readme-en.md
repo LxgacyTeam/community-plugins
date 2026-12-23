@@ -1,0 +1,3 @@
+Red Bull RB19 ’23
+ 
+The ground-effect Formula 1 car that took RB18’s foundation and pushed it to its absolute limit. A stable floor, clean airflow and finely tuned chassis balance gave it an almost unshakable edge over the field. Max Verstappen drove it to 19 victories, while Red Bull took 21 of the 22 races, securing both the drivers’ and constructors’ titles. It wasn’t merely fast over one lap; it stayed consistent through full race distances and seemed at home on almost every circuit.

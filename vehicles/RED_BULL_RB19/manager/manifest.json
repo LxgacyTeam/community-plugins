@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 1,
+  "type": "vehicle",
+  "name": "RED BULL RB19",
+  "guid": "vehicle.RED_BULL_RB19",
+  "prefab": "RED_BULL_RB19",
+  "fallback": "Supra",
+  "version": "1.0.0",
+  "author": "一只car",
+  "website": "",
+  "platforms": [
+    "win",
+    "linux"
+  ],
+  "github": {
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/RED_BULL_RB19/RED_BULL_RB19-win.zip",
+    "linux": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/RED_BULL_RB19/RED_BULL_RB19-linux.zip"
+  },
+  "codeberg": {
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/RED_BULL_RB19/RED_BULL_RB19-win.zip",
+    "linux": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/RED_BULL_RB19/RED_BULL_RB19-linux.zip"
+  },
+  "size": 15889322,
+  "updatedAt": 315532800,
+  "preview": "vehicles/RED_BULL_RB19/manager/preview.png",
+  "readmeRu": "vehicles/RED_BULL_RB19/manager/readme-ru.md",
+  "readmeEn": "vehicles/RED_BULL_RB19/manager/readme-en.md"
+}

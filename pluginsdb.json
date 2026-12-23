@@ -262,7 +262,8 @@
       "author": "LegacyTeam",
       "version": "1.0.2",
       "platforms": [
-        "win"
+        "win",
+        "linux"
       ],
       "manifest": "vehicles/918_Spyder/manager/manifest.json",
       "type": "vehicle",
@@ -282,14 +283,15 @@
       "minimumBclVersion": ""
     },
     {
-      "name": "BMW M5 E34",
-      "guid": "vehicle.BMW_M5_E34",
+      "name": "Audi S8 D3 ",
+      "guid": "vehicle.Audi_S8_D3_LOD0",
       "author": "",
-      "version": "1.1.0",
+      "version": "1.0.0",
       "platforms": [
-        "win"
+        "win",
+        "linux"
       ],
-      "manifest": "vehicles/BMW_M5_E34/manager/manifest.json",
+      "manifest": "vehicles/Audi_S8_D3/manager/manifest.json",
       "type": "vehicle",
       "minimumBclVersion": ""
     },
@@ -333,54 +335,6 @@
       "minimumBclVersion": ""
     },
     {
-      "name": "Mazda RX7 FD",
-      "guid": "vehicle.Mazda_RX7_FD",
-      "author": "",
-      "version": "1.1.0",
-      "platforms": [
-        "win"
-      ],
-      "manifest": "vehicles/Mazda_RX7_FD/manager/manifest.json",
-      "type": "vehicle",
-      "minimumBclVersion": ""
-    },
-    {
-      "name": "W210 E50 AMG",
-      "guid": "vehicle.Mercedes_W210_E50_LOD0",
-      "author": "",
-      "version": "1.0.0",
-      "platforms": [
-        "win"
-      ],
-      "manifest": "vehicles/Mercedes_W210_E50/manager/manifest.json",
-      "type": "vehicle",
-      "minimumBclVersion": ""
-    },
-    {
-      "name": "Mercedes-Benz S-Class W220",
-      "guid": "vehicle.Mercedes_W220",
-      "author": "",
-      "version": "1.1.0",
-      "platforms": [
-        "win"
-      ],
-      "manifest": "vehicles/Mercedes_W220/manager/manifest.json",
-      "type": "vehicle",
-      "minimumBclVersion": ""
-    },
-    {
-      "name": "Lamborghini Murcielago LP640",
-      "guid": "vehicle.Murcielago_LP640_LOD0",
-      "author": "",
-      "version": "1.1.0",
-      "platforms": [
-        "win"
-      ],
-      "manifest": "vehicles/Murcielago_LP640/manager/manifest.json",
-      "type": "vehicle",
-      "minimumBclVersion": ""
-    },
-    {
       "name": "Porsche 911 gt3 rs",
       "guid": "vehicle.Porsche_911_gt3_rs",
       "author": "一只car",
@@ -394,37 +348,39 @@
       "minimumBclVersion": ""
     },
     {
+      "name": "RED BULL RB19",
+      "guid": "vehicle.RED_BULL_RB19",
+      "author": "一只car",
+      "version": "1.0.0",
+      "platforms": [
+        "win",
+        "linux"
+      ],
+      "manifest": "vehicles/RED_BULL_RB19/manager/manifest.json",
+      "type": "vehicle",
+      "minimumBclVersion": ""
+    },
+    {
       "name": "Toyota Supra A80",
       "guid": "vehicle.Supra_A80",
       "author": "LegacyTeam",
       "version": "1.0.2",
       "platforms": [
-        "win"
+        "win",
+        "linux"
       ],
       "manifest": "vehicles/Supra_A80/manager/manifest.json",
       "type": "vehicle",
       "minimumBclVersion": ""
     },
     {
-      "name": "ВАЗ 2101",
-      "guid": "vehicle.VAZ_2101",
-      "author": "",
+      "name": "BMW M4 GT3",
+      "guid": "vehicle.bmw_m4_gt3",
+      "author": "一只car",
       "version": "1.0.0",
       "platforms": [
         "win",
         "linux"
-      ],
-      "manifest": "vehicles/VAZ_2101/manager/manifest.json",
-      "type": "vehicle",
-      "minimumBclVersion": ""
-    },
-    {
-      "name": "bmw m4 gt3",
-      "guid": "vehicle.bmw_m4_gt3",
-      "author": "",
-      "version": "1.0.0",
-      "platforms": [
-        "win"
       ],
       "manifest": "vehicles/bmw_m4_gt3/manager/manifest.json",
       "type": "vehicle",
@@ -440,18 +396,6 @@
         "linux"
       ],
       "manifest": "vehicles/cobra/manager/manifest.json",
-      "type": "vehicle",
-      "minimumBclVersion": ""
-    },
-    {
-      "name": "koenigsegg-agera-2011",
-      "guid": "vehicle.koenigsegg-agera-201",
-      "author": "",
-      "version": "1.0.0",
-      "platforms": [
-        "win"
-      ],
-      "manifest": "vehicles/koenigsegg-agera-201/manager/manifest.json",
       "type": "vehicle",
       "minimumBclVersion": ""
     }
