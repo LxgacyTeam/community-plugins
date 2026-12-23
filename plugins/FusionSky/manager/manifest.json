@@ -11,7 +11,7 @@
   ],
   "featureLevel": "ClientOnly",
   "apiProtocolVersion": 1,
-  "size": 0,
+  "size": 125952,
   "updatedAt": 1797721913,
   "website": "https://github.com/LxgacyTeam/FusionSky",
   "readmeRu": "plugins/FusionSky/manager/readme-ru.md",
@@ -25,5 +25,8 @@
     "win": "https://github.com/LxgacyTeam/FusionSky/releases/download/0.7.2/FusionSky-0.7.2-windows.zip",
     "linux": "https://github.com/LxgacyTeam/FusionSky/releases/download/0.7.2/FusionSky-0.7.2-linux.zip"
   },
-  "codeberg": {}
+  "codeberg": {
+    "win": "https://codeberg.org/LxgacyTeam/FusionSky/releases/download/0.7.2/FusionSky-0.7.2-windows.zip",
+    "linux": "https://codeberg.org/LxgacyTeam/FusionSky/releases/download/0.7.2/FusionSky-0.7.2-linux.zip"
+  }
 }

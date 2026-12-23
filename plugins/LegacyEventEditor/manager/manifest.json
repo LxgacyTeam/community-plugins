@@ -23,5 +23,7 @@
   "github": {
     "universal": "https://github.com/LxgacyTeam/LegacyEventEditor/releases/download/1.0.1/LegacyEventEditor-1.0.1.zip"
   },
-  "codeberg": {}
+  "codeberg": {
+    "universal": "https://codeberg.org/LxgacyTeam/LegacyEventEditor/releases/download/1.0.1/LegacyEventEditor-1.0.1.zip"
+  }
 }
