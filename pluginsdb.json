@@ -374,12 +374,13 @@
       "minimumBclVersion": ""
     },
     {
-      "name": "bmw m4 gt3",
+      "name": "BMW M4 GT3",
       "guid": "vehicle.bmw_m4_gt3",
-      "author": "",
+      "author": "一只car",
       "version": "1.0.0",
       "platforms": [
-        "win"
+        "win",
+        "linux"
       ],
       "manifest": "vehicles/bmw_m4_gt3/manager/manifest.json",
       "type": "vehicle",

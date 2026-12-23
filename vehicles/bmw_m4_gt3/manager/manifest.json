@@ -1,25 +1,28 @@
 {
   "manifestVersion": 1,
   "type": "vehicle",
-  "name": "bmw m4 gt3",
+  "name": "BMW M4 GT3",
   "guid": "vehicle.bmw_m4_gt3",
   "prefab": "bmw_m4_gt3",
   "fallback": "BMW_M4",
   "version": "1.0.0",
-  "author": "",
+  "author": "一只car",
   "website": "",
   "platforms": [
-    "win"
+    "win",
+    "linux"
   ],
   "github": {
-    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/bmw_m4_gt3/bmw_m4_gt3-win.zip"
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/bmw_m4_gt3/bmw_m4_gt3-win.zip",
+    "linux": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/bmw_m4_gt3/bmw_m4_gt3-linux.zip"
   },
   "codeberg": {
-    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/bmw_m4_gt3/bmw_m4_gt3-win.zip"
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/bmw_m4_gt3/bmw_m4_gt3-win.zip",
+    "linux": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/bmw_m4_gt3/bmw_m4_gt3-linux.zip"
   },
-  "size": 7152174,
-  "updatedAt": 315532800,
+  "size": 7153715,
+  "updatedAt": 1798069104,
   "preview": "vehicles/bmw_m4_gt3/manager/preview.png",
-  "readmeRu": "",
-  "readmeEn": ""
+  "readmeRu": "vehicles/bmw_m4_gt3/manager/readme-ru.md",
+  "readmeEn": "vehicles/bmw_m4_gt3/manager/readme-en.md"
 }
