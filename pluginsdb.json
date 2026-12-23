@@ -365,7 +365,8 @@
       "author": "LegacyTeam",
       "version": "1.0.2",
       "platforms": [
-        "win"
+        "win",
+        "linux"
       ],
       "manifest": "vehicles/Supra_A80/manager/manifest.json",
       "type": "vehicle",
