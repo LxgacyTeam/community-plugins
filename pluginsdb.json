@@ -334,6 +334,19 @@
       "minimumBclVersion": ""
     },
     {
+      "name": "RED BULL RB19",
+      "guid": "vehicle.RED_BULL_RB19",
+      "author": "一只car",
+      "version": "1.0.0",
+      "platforms": [
+        "win",
+        "linux"
+      ],
+      "manifest": "vehicles/RED_BULL_RB19/manager/manifest.json",
+      "type": "vehicle",
+      "minimumBclVersion": ""
+    },
+    {
       "name": "Toyota Supra A80",
       "guid": "vehicle.Supra_A80",
       "author": "LegacyTeam",
