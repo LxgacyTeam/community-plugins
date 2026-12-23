@@ -282,6 +282,19 @@
       "minimumBclVersion": ""
     },
     {
+      "name": "Audi S8 D3 ",
+      "guid": "vehicle.Audi_S8_D3_LOD0",
+      "author": "",
+      "version": "1.0.0",
+      "platforms": [
+        "win",
+        "linux"
+      ],
+      "manifest": "vehicles/Audi_S8_D3/manager/manifest.json",
+      "type": "vehicle",
+      "minimumBclVersion": ""
+    },
+    {
       "name": "Dodge-Charger-1969",
       "guid": "vehicle.Dodge-Charger-1969",
       "author": "UserRP",

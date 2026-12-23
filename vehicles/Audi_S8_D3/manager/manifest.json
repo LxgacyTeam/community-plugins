@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 1,
+  "type": "vehicle",
+  "name": "Audi S8 D3 ",
+  "guid": "vehicle.Audi_S8_D3_LOD0",
+  "prefab": "Audi_S8_D3_LOD0",
+  "fallback": "R8",
+  "version": "1.0.0",
+  "author": "",
+  "website": "",
+  "platforms": [
+    "win",
+    "linux"
+  ],
+  "github": {
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Audi_S8_D3/Audi_S8_D3-win.zip",
+    "linux": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Audi_S8_D3/Audi_S8_D3-linux.zip"
+  },
+  "codeberg": {
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Audi_S8_D3/Audi_S8_D3-win.zip",
+    "linux": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Audi_S8_D3/Audi_S8_D3-linux.zip"
+  },
+  "size": 19426407,
+  "updatedAt": 315532800,
+  "preview": "",
+  "readmeRu": "",
+  "readmeEn": ""
+}

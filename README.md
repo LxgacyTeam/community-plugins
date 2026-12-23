@@ -36,6 +36,7 @@ Want to add your plugin here? Contact us in [Telegram](https://t.me/BigCityLegac
 
 | Vehicle name | Author | Version | Supported platforms | About | Download |
 | --- | --- | --- | --- | --- | --- |
+| Audi S8 D3 | — | 1.0.0 | Windows, Linux | — | [Windows](https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Audi_S8_D3/Audi_S8_D3-win.zip), [Linux](https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Audi_S8_D3/Audi_S8_D3-linux.zip) |
 | Audi-R8 | UserRP | 1.0.0 | Windows, Linux | — | [Windows](https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Audi-R88/Audi-R88-win.zip), [Linux](https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Audi-R88/Audi-R88-linux.zip) |
 | bmw m4 gt3 | — | 1.0.0 | Windows | — | [Windows](https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/bmw_m4_gt3/bmw_m4_gt3-win.zip) |
 | Cobra-Nitro | UserRP | 1.0.0 | Windows, Linux | — | [Windows](https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/cobra/cobra-win.zip), [Linux](https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/cobra/cobra-linux.zip) |
