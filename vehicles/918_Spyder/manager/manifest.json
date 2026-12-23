@@ -9,15 +9,18 @@
   "author": "LegacyTeam",
   "website": "",
   "platforms": [
-    "win"
+    "win",
+    "linux"
   ],
   "github": {
-    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/918_Spyder/918_Spyder-win.zip"
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/918_Spyder/918_Spyder-win.zip",
+    "linux": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/918_Spyder/918_Spyder-linux.zip"
   },
   "codeberg": {
-    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/918_Spyder/918_Spyder-win.zip"
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/918_Spyder/918_Spyder-win.zip",
+    "linux": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/918_Spyder/918_Spyder-linux.zip"
   },
-  "size": 17694372,
+  "size": 18180504,
   "updatedAt": 315532800,
   "preview": "vehicles/918_Spyder/manager/preview.png",
   "readmeRu": "",
