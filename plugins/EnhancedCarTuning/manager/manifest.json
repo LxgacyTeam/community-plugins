@@ -2,7 +2,7 @@
   "manifestVersion": 1,
   "name": "EnhancedCarTuning",
   "guid": "com.bigcitylegacy.enhancedcartuning",
-  "version": "1.2.1",
+  "version": "1.2.0",
   "author": "LegacyTeam",
   "size": 0,
   "updatedAt": 1797721913,
@@ -15,12 +15,12 @@
     "linux"
   ],
   "github": {
-    "win": "https://github.com/LxgacyTeam/EnhancedCarTuning/releases/download/1.2.1/EnhancedCarTuning-1.2.1-windows.zip",
-    "linux": "https://github.com/LxgacyTeam/EnhancedCarTuning/releases/download/1.2.1/EnhancedCarTuning-1.2.1-linux.zip"
+    "win": "https://github.com/LxgacyTeam/EnhancedCarTuning/releases/download/1.2.0/EnhancedCarTuning-1.2.0-windows.zip",
+    "linux": "https://github.com/LxgacyTeam/EnhancedCarTuning/releases/download/1.2.0/EnhancedCarTuning-1.2.0-linux.zip"
   },
   "codeberg": {
-    "win": "https://codeberg.org/LxgacyTeam/EnhancedCarTuning/releases/download/1.2.1/EnhancedCarTuning-1.2.1-windows.zip",
-    "linux": "https://codeberg.org/LxgacyTeam/EnhancedCarTuning/releases/download/1.2.1/EnhancedCarTuning-1.2.1-linux.zip"
+    "win": "https://codeberg.org/LxgacyTeam/EnhancedCarTuning/releases/download/1.2.0/EnhancedCarTuning-1.2.0-windows.zip",
+    "linux": "https://codeberg.org/LxgacyTeam/EnhancedCarTuning/releases/download/1.2.0/EnhancedCarTuning-1.2.0-linux.zip"
   },
   "type": "plugin",
   "minimumBclVersion": "1.5.0",
