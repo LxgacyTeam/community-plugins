@@ -283,10 +283,10 @@
       "minimumBclVersion": ""
     },
     {
-      "name": "Audi S8 D3 ",
+      "name": "Audi S8 D3",
       "guid": "vehicle.Audi_S8_D3_LOD0",
       "author": "",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "platforms": [
         "win",
         "linux"
@@ -331,6 +331,19 @@
         "linux"
       ],
       "manifest": "vehicles/GT-R/manager/manifest.json",
+      "type": "vehicle",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "Mercedes W210 E50",
+      "guid": "vehicle.Mercedes_W210_E50",
+      "author": "zzest()",
+      "version": "1.0.0",
+      "platforms": [
+        "win",
+        "linux"
+      ],
+      "manifest": "vehicles/Mercedes_W210_E50/manager/manifest.json",
       "type": "vehicle",
       "minimumBclVersion": ""
     },
