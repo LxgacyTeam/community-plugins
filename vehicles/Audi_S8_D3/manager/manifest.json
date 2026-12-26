@@ -1,11 +1,11 @@
 {
   "manifestVersion": 1,
   "type": "vehicle",
-  "name": "Audi S8 D3 ",
+  "name": "Audi S8 D3",
   "guid": "vehicle.Audi_S8_D3_LOD0",
   "prefab": "Audi_S8_D3_LOD0",
-  "fallback": "R8",
-  "version": "1.0.0",
+  "fallback": "LexusGS350",
+  "version": "1.1.0",
   "author": "",
   "website": "",
   "platforms": [
@@ -13,16 +13,16 @@
     "linux"
   ],
   "github": {
-    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Audi_S8_D3/Audi_S8_D3-win.zip",
-    "linux": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Audi_S8_D3/Audi_S8_D3-linux.zip"
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Audi_S8_D3/Audi_S8_D3_LOD0-win.zip",
+    "linux": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Audi_S8_D3/Audi_S8_D3_LOD0-linux.zip"
   },
   "codeberg": {
-    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Audi_S8_D3/Audi_S8_D3-win.zip",
-    "linux": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Audi_S8_D3/Audi_S8_D3-linux.zip"
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Audi_S8_D3/Audi_S8_D3_LOD0-win.zip",
+    "linux": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Audi_S8_D3/Audi_S8_D3_LOD0-linux.zip"
   },
-  "size": 19426407,
+  "size": 18833163,
   "updatedAt": 315532800,
-  "preview": "",
+  "preview": "vehicles/Audi_S8_D3/manager/preview.png",
   "readmeRu": "",
   "readmeEn": ""
 }

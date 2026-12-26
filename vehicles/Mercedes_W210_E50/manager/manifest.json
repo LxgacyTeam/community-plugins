@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 1,
+  "type": "vehicle",
+  "name": "Mercedes W210 E50",
+  "guid": "vehicle.Mercedes_W210_E50",
+  "prefab": "Mercedes_W210_E50",
+  "fallback": "Mercedes_600",
+  "version": "1.0.0",
+  "author": "zzest()",
+  "website": "",
+  "platforms": [
+    "win",
+    "linux"
+  ],
+  "github": {
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Mercedes_W210_E50/Mercedes_W210_E50-win.zip",
+    "linux": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Mercedes_W210_E50/Mercedes_W210_E50-linux.zip"
+  },
+  "codeberg": {
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Mercedes_W210_E50/Mercedes_W210_E50-win.zip",
+    "linux": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Mercedes_W210_E50/Mercedes_W210_E50-linux.zip"
+  },
+  "size": 17963452,
+  "updatedAt": 315532800,
+  "preview": "vehicles/Mercedes_W210_E50/manager/preview.png",
+  "readmeRu": "",
+  "readmeEn": ""
+}
