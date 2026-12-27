@@ -1,9 +1,9 @@
 {
   "manifestVersion": 1,
   "type": "vehicle",
-  "name": "Lanos-T150",
+  "name": "Chevrolet Lanos T150",
   "guid": "vehicle.Lanos-T150",
-  "prefab": "Chevrolet Lanos T150",
+  "prefab": "Lanos-T150",
   "fallback": "Lada_Priora",
   "version": "1.0.0",
   "author": "UserRP",
