@@ -335,6 +335,19 @@
       "minimumBclVersion": ""
     },
     {
+      "name": "Chevrolet Lanos T150",
+      "guid": "vehicle.Lanos-T150",
+      "author": "UserRP",
+      "version": "1.0.0",
+      "platforms": [
+        "win",
+        "linux"
+      ],
+      "manifest": "vehicles/Lanos-T150/manager/manifest.json",
+      "type": "vehicle",
+      "minimumBclVersion": ""
+    },
+    {
       "name": "Mercedes W210 E50",
       "guid": "vehicle.Mercedes_W210_E50",
       "author": "zzest()",
