@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 1,
+  "type": "vehicle",
+  "name": "Lanos-T150",
+  "guid": "vehicle.Lanos-T150",
+  "prefab": "Chevrolet Lanos T150",
+  "fallback": "Lada_Priora",
+  "version": "1.0.0",
+  "author": "UserRP",
+  "website": "",
+  "platforms": [
+    "win",
+    "linux"
+  ],
+  "github": {
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Lanos-T150/Lanos-T150-win.zip",
+    "linux": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Lanos-T150/Lanos-T150-linux.zip"
+  },
+  "codeberg": {
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Lanos-T150/Lanos-T150-win.zip",
+    "linux": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Lanos-T150/Lanos-T150-linux.zip"
+  },
+  "size": 15635361,
+  "updatedAt": 315532800,
+  "preview": "vehicles/Lanos-T150/manager/preview.png",
+  "readmeRu": "",
+  "readmeEn": ""
+}
