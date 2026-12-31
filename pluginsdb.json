@@ -75,7 +75,7 @@
       "name": "EnhancedCarTuning",
       "guid": "com.bigcitylegacy.enhancedcartuning",
       "author": "LegacyTeam",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "platforms": [
         "win",
         "linux"
