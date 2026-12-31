@@ -25,3 +25,12 @@
 * Full online synchronization of car customization
 
 Requires BigCityLegacy 1.5.0 or later.
+
+---
+
+## Changelog:
+### 1.2.1:
+- Added CarXml size display in vinyl editor
+- Removed 128kb per SVG layer and 1024kb for all CarXml hard limits
+
+Now the size of vinyl in a singleplayer is not limited, in online mode it depends on the server’s own settings
