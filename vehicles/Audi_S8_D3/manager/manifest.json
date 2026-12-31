@@ -13,12 +13,12 @@
     "linux"
   ],
   "github": {
-    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Audi_S8_D3/Audi_S8_D3_LOD0-win.zip",
-    "linux": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Audi_S8_D3/Audi_S8_D3_LOD0-linux.zip"
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Audi_S8_D3/Audi_S8_D3-win.zip",
+    "linux": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Audi_S8_D3/Audi_S8_D3-linux.zip"
   },
   "codeberg": {
-    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Audi_S8_D3/Audi_S8_D3_LOD0-win.zip",
-    "linux": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Audi_S8_D3/Audi_S8_D3_LOD0-linux.zip"
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Audi_S8_D3/Audi_S8_D3-win.zip",
+    "linux": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Audi_S8_D3/Audi_S8_D3-linux.zip"
   },
   "size": 18833163,
   "updatedAt": 315532800,
