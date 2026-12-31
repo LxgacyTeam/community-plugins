@@ -1,0 +1,1 @@
+The BMW M3 GTR (E46 body) is not a mass‑produced sports car, but a radical racing prototype created by the BMW M division to compete in the American Le Mans Series (ALMS) in the GT class.

@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 1,
+  "type": "vehicle",
+  "name": "BMW M3 GTR",
+  "guid": "vehicle.BMW-M3-GTR",
+  "prefab": "BMW-M3-GTR",
+  "fallback": "BMW_M4",
+  "version": "1.0.0",
+  "author": "UserRP",
+  "website": "",
+  "platforms": [
+    "win",
+    "linux"
+  ],
+  "github": {
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/BMW-M3-GTR/BMW-M3-GTR-win.zip",
+    "linux": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/BMW-M3-GTR/BMW-M3-GTR-linux.zip"
+  },
+  "codeberg": {
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/BMW-M3-GTR/BMW-M3-GTR-win.zip",
+    "linux": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/BMW-M3-GTR/BMW-M3-GTR-linux.zip"
+  },
+  "size": 4601816,
+  "updatedAt": 315532800,
+  "preview": "vehicles/BMW-M3-GTR/manager/preview.png",
+  "readmeRu": "vehicles/BMW-M3-GTR/manager/readme-ru.md",
+  "readmeEn": "vehicles/BMW-M3-GTR/manager/readme-en.md"
+}

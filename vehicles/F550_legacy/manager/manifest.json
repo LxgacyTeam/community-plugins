@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 1,
+  "type": "vehicle",
+  "name": "F550 Legacy",
+  "guid": "vehicle.F550_legacy",
+  "prefab": "F550_legacy",
+  "fallback": "F550",
+  "version": "1.0.2",
+  "author": "Fortepian",
+  "website": "",
+  "platforms": [
+    "win",
+    "linux"
+  ],
+  "github": {
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/F550_legacy/F550_legacy-win.zip",
+    "linux": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/F550_legacy/F550_legacy-linux.zip"
+  },
+  "codeberg": {
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/F550_legacy/F550_legacy-win.zip",
+    "linux": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/F550_legacy/F550_legacy-linux.zip"
+  },
+  "size": 11563881,
+  "updatedAt": 1798766870,
+  "preview": "vehicles/F550_legacy/manager/preview.png",
+  "readmeRu": "",
+  "readmeEn": ""
+}

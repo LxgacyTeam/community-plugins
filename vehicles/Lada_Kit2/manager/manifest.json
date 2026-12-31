@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 1,
+  "type": "vehicle",
+  "name": "Lada_Kit2",
+  "guid": "vehicle.Lada_Kit2",
+  "prefab": "Lada_Kit2",
+  "fallback": "Vaz2112",
+  "version": "1.0.1",
+  "author": "Fortepian",
+  "website": "",
+  "platforms": [
+    "win",
+    "linux"
+  ],
+  "github": {
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Lada_Kit2/Lada_Kit2-win.zip",
+    "linux": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Lada_Kit2/Lada_Kit2-linux.zip"
+  },
+  "codeberg": {
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Lada_Kit2/Lada_Kit2-win.zip",
+    "linux": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Lada_Kit2/Lada_Kit2-linux.zip"
+  },
+  "size": 8413362,
+  "updatedAt": 1798766936,
+  "preview": "vehicles/Lada_Kit2/manager/preview.png",
+  "readmeRu": "",
+  "readmeEn": ""
+}

@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 1,
+  "type": "vehicle",
+  "name": "Lada 2110",
+  "guid": "vehicle.Lada-2110",
+  "prefab": "Lada-2110",
+  "fallback": "Lada_Priora",
+  "version": "1.0.0",
+  "author": "UserRP",
+  "website": "",
+  "platforms": [
+    "win",
+    "linux"
+  ],
+  "github": {
+    "win": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Lada-2110/Lada-2110-win.zip",
+    "linux": "https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/vehicles/Lada-2110/Lada-2110-linux.zip"
+  },
+  "codeberg": {
+    "win": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Lada-2110/Lada-2110-win.zip",
+    "linux": "https://codeberg.org/LxgacyTeam/community-plugins/media/branch/main/vehicles/Lada-2110/Lada-2110-linux.zip"
+  },
+  "size": 6903830,
+  "updatedAt": 315532800,
+  "preview": "vehicles/Lada-2110/manager/preview.png",
+  "readmeRu": "vehicles/Lada-2110/manager/readme-ru.md",
+  "readmeEn": ""
+}
