@@ -338,7 +338,7 @@
       "name": "Chevrolet Lanos T150",
       "guid": "vehicle.Lanos-T150",
       "author": "UserRP",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "platforms": [
         "win",
         "linux"
