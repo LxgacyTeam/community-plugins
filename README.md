@@ -30,7 +30,7 @@ Want to add your plugin here? Contact us in [Telegram](https://t.me/BigCityLegac
 | SkyBalance | 一只 car | 1.0.1 | Universal | [About](https://github.com/LxgacyTeam/community-plugins/tree/main/plugins/SkyBalance) | [Universal](https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/plugins/SkyBalance/releases/SkyBalance-1.0.1.zip) |
 | SpeedometerMod | UserRP, 一只 car | 1.3.2 | Universal | [About](https://github.com/LxgacyTeam/community-plugins/tree/main/plugins/SpeedometerMod) | [Universal](https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/plugins/SpeedometerMod/releases/SpeedometerMod-1.3.2.zip) |
 | Wheel Speed Repair | 一只 car | 1.2.1 | Universal | [About](https://github.com/LxgacyTeam/community-plugins/tree/main/plugins/Wheel_speed_repair) | [Universal](https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/plugins/Wheel_speed_repair/releases/Wheel_speed_repair-1.2.1.zip) |
-| WinterPack | dvwhrf | 1.0.4 | Windows | [About](https://github.com/LxgacyTeam/community-plugins/tree/main/plugins/WinterPack) | [Windows](https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/plugins/WinterPack/releases/WinterPack-1.0.4-windows.zip) |
+| WinterPack | dvwhrf | 1.0.2 | Windows | [About](https://github.com/LxgacyTeam/community-plugins/tree/main/plugins/WinterPack) | [Windows](https://media.githubusercontent.com/media/LxgacyTeam/community-plugins/refs/heads/main/plugins/WinterPack/releases/WinterPack-1.0.2-windows.zip) |
 
 ## Vehicles list
 
