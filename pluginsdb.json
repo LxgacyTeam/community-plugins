@@ -296,6 +296,19 @@
       "minimumBclVersion": ""
     },
     {
+      "name": "BMW M3 GTR",
+      "guid": "vehicle.BMW-M3-GTR",
+      "author": "UserRP",
+      "version": "1.0.0",
+      "platforms": [
+        "win",
+        "linux"
+      ],
+      "manifest": "vehicles/BMW-M3-GTR/manager/manifest.json",
+      "type": "vehicle",
+      "minimumBclVersion": ""
+    },
+    {
       "name": "Dodge-Charger-1969",
       "guid": "vehicle.Dodge-Charger-1969",
       "author": "UserRP",
@@ -305,6 +318,19 @@
         "linux"
       ],
       "manifest": "vehicles/Dodge-Charger-1969/manager/manifest.json",
+      "type": "vehicle",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "F550 Legacy",
+      "guid": "vehicle.F550_legacy",
+      "author": "Fortepian",
+      "version": "1.0.2",
+      "platforms": [
+        "win",
+        "linux"
+      ],
+      "manifest": "vehicles/F550_legacy/manager/manifest.json",
       "type": "vehicle",
       "minimumBclVersion": ""
     },
@@ -331,6 +357,32 @@
         "linux"
       ],
       "manifest": "vehicles/GT-R/manager/manifest.json",
+      "type": "vehicle",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "Lada 2110",
+      "guid": "vehicle.Lada-2110",
+      "author": "UserRP",
+      "version": "1.0.0",
+      "platforms": [
+        "win",
+        "linux"
+      ],
+      "manifest": "vehicles/Lada-2110/manager/manifest.json",
+      "type": "vehicle",
+      "minimumBclVersion": ""
+    },
+    {
+      "name": "Lada_Kit2",
+      "guid": "vehicle.Lada_Kit2",
+      "author": "Fortepian",
+      "version": "1.0.1",
+      "platforms": [
+        "win",
+        "linux"
+      ],
+      "manifest": "vehicles/Lada_Kit2/manager/manifest.json",
       "type": "vehicle",
       "minimumBclVersion": ""
     },
